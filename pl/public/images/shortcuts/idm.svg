@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <filter id="pie-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#pie-shadow)">
+    <!-- Main Coral/Red Section (takes up left and bottom, approx 240 degrees) -->
+    <!-- Center (23, 25), Radius 15. Angle from -180 deg to 45 deg, etc. -->
+    <path d="M23,25 L23,10 A15,15 0 1,0 37.8,28.5 Z" fill="#ff6b6b"/>
+
+    <!-- Bottom-right Cyan / Sky Blue Section (takes up 45 deg to 90 deg) -->
+    <path d="M23,25 L37.8,28.5 A15,15 0 0,0 38,25 L23,25 Z" fill="#48dbfb"/>
+
+    <!-- Top-Right Dark Navy / Slate Section (Exploded / Pulled outward slightly) -->
+    <!-- Offset by dx=3.5, dy=-3.5 -->
+    <g transform="translate(3.5, -3.5)">
+      <path d="M24,24 L39,24 A15,15 0 0,0 24,9 Z" fill="#2c3e50"/>
+      <!-- Subtle 3D bevel edge on the dark slice -->
+      <path d="M24,24 L39,24 L39,25.5 L24,25.5 Z" fill="#1a252f" opacity="0.5"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+## =====================================================
+## ENDURANCE TESTING - Artillery Configuration
+## Beban konstan 20 users/sec selama 10 menit
+## Mengukur memory leak, connection pool stability
+## =====================================================
+
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+      name: "Warm-up"
+    - duration: 60
+      arrivalRate: 20
+      name: "Sustained Load: 20 users/sec (1 menit)"
+    - duration: 30
+      arrivalRate: 5
+      name: "Cool-down"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Mixed Workload"
+    weight: 40
+    flow:
+      - get:
+          url: "/"
+      - think: 3
+      - get:
+          url: "/api/penduduk?page=1&limit=20"
+      - think: 2
+      - get:
+          url: "/api/berita"
+      - think: 2
+      - get:
+          url: "/api/agenda"
+
+  - name: "Database Queries"
+    weight: 30
+    flow:
+      - get:
+          url: "/api/penduduk/stats"
+      - think: 2
+      - get:
+          url: "/api/bank-sampah/stats"
+      - think: 2
+      - get:
+          url: "/api/bansos/stats"
+
+  - name: "Write + Read"
+    weight: 20
+    flow:
+      - post:
+          url: "/api/surat"
+          json:
+            jenis: "SK Endurance"
+            pemohon: "Endurance User"
+            nik: "3210150701900001"
+      - think: 3
+      - get:
+          url: "/api/surat"
+
+  - name: "Auth Flow"
+    weight: 10
+    flow:
+      - post:
+          url: "/api/login"
+          json:
+            username: "admin"
+            password: "admin123"
+      - think: 2
+      - get:
+          url: "/api/auth/status"
+      - think: 1
+      - post:
+          url: "/api/logout"

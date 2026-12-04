@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <filter id="arsip-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <g filter="url(#arsip-shadow)">
+    <!-- Yellow folders sticking out -->
+    <!-- Back folder -->
+    <path d="M12,17 L17,17 L19,14 L31,14 L36,14 L36,26 L12,26 Z" fill="#f39c12"/>
+    <!-- Middle folder -->
+    <path d="M14,19 L21,19 L23,16 L34,16 L34,28 L14,28 Z" fill="#f1c40f"/>
+    <!-- Front folder -->
+    <path d="M16,21 L23,21 L25,18 L36,18 L36,30 L16,30 Z" fill="#fed330"/>
+
+    <!-- Blue Storage Box / File Tub -->
+    <path d="M8,23 L40,23 L37.5,41 C37.3,42.2 36.3,43 35.1,43 L12.9,43 C11.7,43 10.7,42.2 10.5,41 Z" fill="#3b5998"/>
+    <!-- Darker front lid/fold -->
+    <polygon points="8,23 40,23 41,27 7,27" fill="#4c669f"/>
+    <!-- Metal handle / label holder -->
+    <rect x="20" y="30" width="8" height="5" rx="1.5" fill="#f5f6fa"/>
+    <rect x="21" y="31.2" width="6" height="2.6" rx="0.5" fill="#2f3542"/>
+  </g>
+</svg>

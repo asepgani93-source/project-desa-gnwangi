@@ -1,0 +1,46 @@
+{
+  "name": "desa-gunungwangi",
+  "version": "1.0.0",
+  "description": "Website Resmi Desa Gunungwangi - Backend Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon -e js,html,css server.js",
+    "mysql:start": "powershell -Command \"Start-Process -FilePath 'C:\\xampp\\mysql\\bin\\mysqld.exe' -ArgumentList '--defaults-file=C:\\xampp\\mysql\\bin\\my.ini --standalone' -WorkingDirectory 'C:\\xampp' -WindowStyle Hidden\"",
+    "mysql:stop": "taskkill /F /IM mysqld.exe",
+    "test": "jest --verbose --forceExit --detectOpenHandles",
+    "test:whitebox": "jest tests/whitebox --verbose",
+    "test:blackbox": "jest tests/blackbox --verbose --forceExit --detectOpenHandles",
+    "test:security": "jest tests/security --verbose --forceExit --detectOpenHandles",
+    "test:integration": "jest tests/integration --verbose --forceExit --detectOpenHandles",
+    "test:regression": "jest tests/regression --verbose --forceExit --detectOpenHandles",
+    "test:coverage": "jest --coverage --verbose --forceExit --detectOpenHandles"
+  },
+  "keywords": [
+    "desa",
+    "gunungwangi",
+    "website"
+  ],
+  "author": "Desa Gunungwangi",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.6.2",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "mammoth": "^1.12.3",
+    "multer": "^2.3.0",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "connect-livereload": "^0.6.1",
+    "jest": "^30.5.2",
+    "livereload": "^0.10.3",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2"
+  }
+}

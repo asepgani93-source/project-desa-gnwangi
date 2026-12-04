@@ -1,0 +1,58 @@
+.directory-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin: 1rem 0;
+}
+.directory-controls[hidden] { display: none; }
+.directory-controls label { min-width: 0; max-width: 100%; }
+.directory-controls :is(select, button), .agenda-tools input[type="month"] {
+  max-width: 100%;
+  padding: .45rem .65rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+.directory-controls button:not(:disabled) { cursor: pointer; }
+.directory-controls button:disabled { opacity: .55; }
+.list-summary { margin: .75rem 0; color: var(--text-secondary); }
+.main-content > *, .chart-card { min-width: 0; }
+.nav-item:nth-last-child(-n+3) .nav-dropdown { left: auto; right: 0; }
+
+@media screen and (max-width: 480px) {
+  #statsRow.stats-row { grid-template-columns: minmax(0, 1fr); }
+  .chart-card-header { flex-wrap: wrap; }
+  .chart-card canvas { max-width: 100%; }
+  #trackInput { min-width: 0; }
+  .info-table { overflow-wrap: anywhere; }
+}
+
+@media screen and (max-width: 700px) {
+  :where(main, section, article, fieldset, .card, .container, .filter-bar, .search-box, .search-input-wrap) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(input, textarea, select, video, iframe, dialog) { max-inline-size: 100%; }
+  :where(.topbar, .toolbar, .agenda-tools, .chips) { flex-wrap: wrap; }
+  .directory-controls { align-items: stretch; }
+  .directory-controls label:has(select) { flex: 1 1 10rem; }
+  .directory-controls select { display: block; width: 100%; }
+  .directory-controls :is(button,select), .agenda-tools :is(select,input[type="month"]),
+  .cat-chips button, .chips button, .agenda-actions button, .layer-btn { min-height: 44px; }
+  .search-input-wrap, .search-box, .directory-controls select { min-width: 0; }
+  .map-container { height: clamp(16rem, 60vh, 32rem); }
+  .peta-wrap { grid-template-columns: minmax(0,1fr); }
+  .poi-list { max-height: 40vh; overflow: auto; }
+  .apb-card-body, .table-wrapper, .tbl-wrap { max-width: 100%; overflow-x: auto; }
+  .admin-bar .brand { white-space: normal; }
+  .paper { padding: 1.1rem; min-height: auto; overflow-wrap: anywhere; }
+  .paper .kop { gap: .65rem; }
+  .paper .kop img { width: 44px; }
+  .paper .data-table { margin-inline: 0; }
+  .paper .data-table td:first-child { width: 35%; }
+  .paper .ttd-wrap { flex-wrap: wrap; gap: 1.5rem; }
+  .paper .ttd-box { min-width: 0; margin-left: auto; }
+}

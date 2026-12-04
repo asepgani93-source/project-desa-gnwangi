@@ -1,0 +1,21 @@
+{
+  "name": "Desa Gunungwangi",
+  "short_name": "Gunungwangi",
+  "description": "Portal Resmi Desa Gunungwangi, Kabupaten Majalengka",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#155e75",
+  "icons": [
+    {
+      "src": "images/hero-bg.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/hero-bg.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

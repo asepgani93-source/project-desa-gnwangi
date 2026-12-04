@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Pembangunan Desa - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <style>
+    body{background:var(--bg-page);color:var(--text-primary)}
+    .container{max-width:1140px;margin:-2.5rem auto 3rem;padding:0 1.25rem;position:relative;z-index:10}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.35rem}
+    @media(max-width:768px){.kpi-grid{grid-template-columns:1fr}}
+    .kpi-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.25rem 1.35rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:1rem}
+    .kpi-ic{width:48px;height:48px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+    .kpi-val{font-family:var(--font-heading);font-size:1.38rem;font-weight:800;color:var(--text-heading);line-height:1.15;font-variant-numeric:tabular-nums}
+    .kpi-lbl{font-size:.78rem;color:var(--text-secondary);margin-top:.15rem}
+    .filter-bar{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:.95rem 1.2rem;margin-bottom:1.35rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm)}
+    .search-box{flex:1 1 240px;display:flex;align-items:center;gap:.5rem;background:var(--bg-page);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:.48rem .85rem}
+    .search-box input{border:none;background:transparent;color:var(--text-heading);font-family:var(--font-body);font-size:.88rem;width:100%;outline:none}
+    .chips{display:flex;gap:.4rem;flex-wrap:wrap}
+    .chip{border:1px solid var(--border-color);background:var(--bg-page);color:var(--text-secondary);padding:.4rem .85rem;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+    .chip.active,.chip:hover{background:var(--primary-solid);color:#fff;border-color:var(--primary-solid)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 320px),1fr));gap:1.25rem}
+    .pmb-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:1.35rem;transition:var(--transition);display:flex;flex-direction:column}
+    .pmb-card:hover{transform:translateY(-2px);border-color:var(--primary);box-shadow:var(--shadow-md)}
+    .pmb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;margin-bottom:.65rem}
+    .card-title{font-family:var(--font-heading);font-weight:700;font-size:1.02rem;color:var(--text-heading);margin:0}
+    .st-pill{padding:.2rem .6rem;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+    .st-done{background:#dcfce7;color:#15803d}
+    .st-run{background:#fef3c7;color:#b45309}
+    [data-theme="dark"] .st-done{background:rgba(74,222,128,.16);color:#86efac}
+    [data-theme="dark"] .st-run{background:rgba(251,191,36,.16);color:#fde68a}
+    .card-meta{font-size:.83rem;color:var(--text-secondary);margin-bottom:.32rem;display:flex;align-items:center;gap:.4rem}
+    .card-meta i{color:var(--primary)}
+    .progress-wrap{margin-top:auto;padding-top:1.1rem}
+    .progress-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--text-secondary);margin-bottom:.42rem}
+    .progress-bar{width:100%;height:8px;background:var(--bg-subtle);border-radius:999px;overflow:hidden}
+    .progress-fill{height:100%;background:var(--primary-solid);border-radius:999px;transition:width .5s ease}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <div class="page-hero"><h1><i class="ti ti-hammer"></i> Pembangunan Desa</h1><p>Transparansi Pelaksanaan Pembangunan Infrastruktur &amp; Sarana Desa Gunungwangi</p></div>
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-ic" style="background:var(--primary-soft);color:var(--primary)"><i class="ti ti-building-community"></i></div><div><div class="kpi-val" id="kTotal">0</div><div class="kpi-lbl">Total Kegiatan Pembangunan</div></div></div>
+      <div class="kpi-card"><div class="kpi-ic" style="background:rgba(217,119,6,0.14);color:#d97706"><i class="ti ti-coin"></i></div><div><div class="kpi-val" id="kAngg">Rp 0</div><div class="kpi-lbl">Total Pagu Anggaran</div></div></div>
+      <div class="kpi-card"><div class="kpi-ic" style="background:rgba(15,118,110,0.14);color:#0f766e"><i class="ti ti-chart-bar"></i></div><div><div class="kpi-val" id="kAvg">0%</div><div class="kpi-lbl">Rata-rata Progres Fisik</div></div></div>
+    </div>
+    <div class="filter-bar">
+      <div class="search-box"><i class="ti ti-search" style="color:var(--text-muted)"></i><input type="text" id="qPmb" placeholder="Cari nama proyek, lokasi, atau sumber dana..." oninput="renderPmb()"></div>
+      <div class="chips">
+        <button type="button" class="chip active" data-st="" onclick="setSt('')">Semua</button>
+        <button type="button" class="chip" data-st="done" onclick="setSt('done')">Selesai (100%)</button>
+        <button type="button" class="chip" data-st="run" onclick="setSt('run')">Dalam Pengerjaan</button>
+      </div>
+    </div>
+    <div class="directory-controls">
+      <label>Tahun <select id="projectYear" onchange="renderPmb()"><option value="">Semua tahun</option></select></label>
+      <label>Sumber dana <select id="projectFund" onchange="renderPmb()"><option value="">Semua sumber</option></select></label>
+      <label>Urutan <select id="projectSort" onchange="renderPmb()"><option value="">Urutan awal</option><option value="anggaran">Anggaran terbesar</option><option value="progres">Progres tertinggi</option></select></label>
+    </div>
+    <p class="list-summary" id="projectSummary" role="status"></p>
+    <div class="grid" id="dataList"></div>
+  </div>
+  <script src="/js/list-filters.js"></script>
+  <script>
+    let pmbData = [], stFilter = '';
+    const esc = s => { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+    function setSt(st) {
+      stFilter = st;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.st === st));
+      renderPmb();
+    }
+    function renderPmb() {
+      const q = (document.getElementById('qPmb').value || '').toLowerCase().trim();
+      const list = pmbData.filter(i => {
+        const year = document.getElementById('projectYear').value;
+        const fund = document.getElementById('projectFund').value;
+        if (year && String(i.tahun) !== year || fund && i.sumber_dana !== fund) return false;
+        const prog = Number(i.progres || 0);
+        if (stFilter === 'done' && prog < 100) return false;
+        if (stFilter === 'run' && prog >= 100) return false;
+        if (!q) return true;
+        return `${i.nama || ''} ${i.lokasi || ''} ${i.sumber_dana || ''} ${i.tahun || ''}`.toLowerCase().includes(q);
+      });
+      const sort = document.getElementById('projectSort').value;
+      if (sort) list.sort((a, b) => Number(b[sort] || 0) - Number(a[sort] || 0));
+      const budget = list.reduce((sum, row) => sum + Number(row.anggaran || 0), 0);
+      document.getElementById('projectSummary').textContent = list.length + ' proyek ditampilkan · Total anggaran Rp ' + budget.toLocaleString('id-ID');
+      document.getElementById('dataList').innerHTML = list.map(i => {
+        const prog = Math.min(100, Math.max(0, Number(i.progres || 0)));
+        const isDone = prog >= 100;
+        return `<article class="pmb-card">
+          <div class="pmb-top">
+            <h3 class="card-title">${esc(i.nama)}</h3>
+            <span class="st-pill ${isDone ? 'st-done' : 'st-run'}">${isDone ? 'Selesai' : 'Berjalan'}</span>
+          </div>
+          <div class="card-meta"><i class="ti ti-map-pin"></i> Lokasi: ${esc(i.lokasi)}</div>
+          <div class="card-meta"><i class="ti ti-wallet"></i> Sumber Dana: ${esc(i.sumber_dana)} (${esc(i.tahun)})</div>
+          <div class="card-meta"><i class="ti ti-coin"></i> Anggaran: Rp ${Number(i.anggaran || 0).toLocaleString('id-ID')}</div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Progres Pengerjaan</span><span>${prog}%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${prog}%"></div></div>
+          </div>
+        </article>`;
+      }).join('') || '<div style="grid-column:1/-1;text-align:center;padding:2.5rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);color:var(--text-secondary);">Belum ada data pembangunan yang sesuai filter.</div>';
+    }
+    fetch('/api/pembangunan').then(r => r.json()).then(d => {
+      pmbData = d.data || [];
+      populateFilter(document.getElementById('projectYear'), pmbData.map(x => x.tahun), true);
+      populateFilter(document.getElementById('projectFund'), pmbData.map(x => x.sumber_dana));
+      const total = pmbData.length;
+      const totAngg = pmbData.reduce((acc, x) => acc + Number(x.anggaran || 0), 0);
+      const avgProg = total ? Math.round(pmbData.reduce((acc, x) => acc + Number(x.progres || 0), 0) / total) : 0;
+      document.getElementById('kTotal').textContent = total;
+      document.getElementById('kAngg').textContent = 'Rp ' + totAngg.toLocaleString('id-ID');
+      document.getElementById('kAvg').textContent = avgProg + '%';
+      renderPmb();
+    });
+  </script>
+</body>
+</html>

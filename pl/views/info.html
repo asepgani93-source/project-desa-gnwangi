@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Info Publik - Desa Gunungwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .info-main { width: min(100% - 2rem, 66rem); margin: 1.5rem auto 4rem; }
+    .info-cover { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1rem; color: white;
+      background: linear-gradient(90deg, #163e30 8%, rgba(22,62,48,.94) 43%, rgba(22,62,48,.22)), #204935 url('/images/galeri/terasering-gunung.jpeg') center 48% / cover; }
+    .info-cover h1 { color: white; font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.2; }
+    .info-cover p { color: #eef6ef; margin-top: .4rem; }
+    .info-filters { display: grid; grid-template-columns: minmax(12rem,2fr) auto minmax(10rem,1fr) auto; gap: .9rem; align-items: end; padding: 1.5rem 0; }
+    .info-filters label { color: var(--text-secondary); font-size: .82rem; font-weight: 600; }
+    .info-filters :is(select,input[type=search]) { display:block; width:100%; min-width:0; min-height:44px; margin-top:.3rem; padding:.6rem .75rem; background:var(--bg-card); color:var(--text-heading); border:1px solid var(--border-strong); border-radius:.5rem; font:inherit; }
+    .info-filters .online { display:flex; align-items:center; gap:.4rem; min-height:44px; }
+    #dataList { list-style:none; padding:0; border-top:2px solid var(--primary); }
+    .doc-row { display:flex; align-items:center; gap:1rem; padding:1.15rem .3rem; border-bottom:1px solid var(--border-color); }
+    .doc-row img { width:2.5rem; height:2.5rem; flex:none; }
+    .doc-name { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .doc-name h2 { font-size:1.05rem; line-height:1.4; color:var(--text-heading); }
+    .doc-name p, .info-message { color:var(--text-secondary); font-size:.88rem; }
+    .doc-access { color:var(--primary); background:transparent; border:0; cursor:pointer; font:600 .86rem var(--font-body); min-height:44px; display:inline-flex; align-items:center; gap:.4rem; }
+    .doc-access:hover { text-decoration:underline; }
+    .info-message { padding:1.25rem 0; }
+    @media(max-width:800px) {
+      .info-filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem .75rem; }
+      .info-filters label:first-child, .online { grid-column:1/-1; }
+    }
+    @media(max-width:560px) {
+      .doc-row { display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.2rem .65rem; }
+      .doc-row img { width:2rem; height:2rem; align-self:start; }
+      .doc-access { grid-column:2; justify-self:start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <main class="info-main">
+    <header class="info-cover"><h1>Info Publik</h1><p>Dokumen publik Desa Gunungwangi</p></header>
+      <div class="info-filters">
+        <label>Cari dokumen<input type="search" id="searchInfo" placeholder="Judul atau kategori" oninput="renderInfo()"></label>
+        <label>Tahun <select id="docYear" onchange="renderInfo()"><option value="">Semua tahun</option></select></label>
+        <label>Kategori <select id="docCategory" onchange="renderInfo()"><option value="">Semua kategori</option></select></label>
+        <label class="online"><input type="checkbox" id="docOnline" onchange="renderInfo()"> Bisa diunduh</label>
+      </div>
+    <ul id="dataList" aria-label="Dokumen publik"><li class="info-message">Memuat dokumen…</li></ul>
+  </main>
+  <script src="/js/list-filters.js"></script>
+  <script>
+    let infoList = [];
+    function renderInfo(){
+      const q = (document.getElementById('searchInfo').value||'').toLowerCase();
+      const year = document.getElementById('docYear').value;
+      const category = document.getElementById('docCategory').value;
+      const online = document.getElementById('docOnline').checked;
+      const filtered = infoList.filter(i => (!year || String(i.tahun) === year)
+        && (!category || i.kategori === category) && (!online || (i.file && i.file !== '#'))
+        && [i.judul, i.kategori].some(text => String(text || '').toLowerCase().includes(q)));
+      const list = document.getElementById('dataList');
+      if (!filtered.length) {
+        list.innerHTML = '<li class="info-message">Tidak ada dokumen yang sesuai dengan filter.</li>';
+        return;
+      }
+      list.replaceChildren(...filtered.map(doc => {
+        const row = document.createElement('li');
+        row.className = 'doc-row';
+        row.innerHTML = '<img src="/images/shortcuts/info.svg" alt=""><div class="doc-name"><h2></h2><p></p></div>';
+        row.querySelector('h2').textContent = doc.judul;
+        row.querySelector('p').textContent = [doc.kategori, doc.tahun].filter(Boolean).join(' · ');
+        const downloadable = doc.file && doc.file !== '#';
+        const action = document.createElement(downloadable ? 'a' : 'button');
+        action.className = 'doc-access';
+        if (downloadable) {
+          action.href = doc.file;
+          action.target = '_blank';
+          action.rel = 'noopener';
+          action.innerHTML = '<i class="ti ti-download"></i> Unduh dokumen';
+        } else {
+          action.type = 'button';
+          action.innerHTML = '<i class="ti ti-building"></i> Tersedia di balai desa';
+          action.onclick = () => alert('Untuk melihat dokumen ini, silakan hubungi kantor desa.');
+        }
+        row.append(action);
+        return row;
+      }));
+    }
+    fetch('/api/info').then(r=>r.json()).then(d=>{
+      infoList = d.data || [];
+      populateFilter(document.getElementById('docYear'), infoList.map(i => i.tahun), true);
+      populateFilter(document.getElementById('docCategory'), infoList.map(i => i.kategori));
+      renderInfo();
+    });
+  </script>
+</body>
+</html>

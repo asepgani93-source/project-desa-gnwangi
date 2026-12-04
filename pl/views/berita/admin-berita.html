@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Admin Berita - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body{background:var(--bg-page);color:var(--text-primary)}
+    .admin-container{max-width:1140px;margin:1.75rem auto 3rem;padding:0 1.25rem}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1.35rem}
+    .admin-header h1{font-family:var(--font-heading);font-size:1.45rem;color:var(--text-heading);display:flex;align-items:center;gap:.5rem}
+    .header-actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+    .btn-pwd{background:var(--bg-card);color:var(--text-heading);border:1px solid var(--border-strong);padding:.56rem 1rem;border-radius:var(--radius-md);font-family:var(--font-heading);font-weight:600;font-size:.84rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:var(--transition)}
+    .btn-pwd:hover{border-color:var(--primary);color:var(--primary)}
+    .btn-add{background:var(--primary-solid);color:#fff;border:none;padding:.6rem 1.2rem;border-radius:var(--radius-md);font-family:var(--font-heading);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:var(--transition)}
+    .btn-add:hover{background:var(--primary-dark);transform:translateY(-1px)}
+    .berita-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 310px),1fr));gap:1.35rem}
+    .berita-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;transition:var(--transition);display:flex;flex-direction:column}
+    .berita-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--primary)}
+    .berita-img{height:185px;overflow:hidden;background:var(--bg-subtle)}
+    .berita-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .berita-card:hover .berita-img img{transform:scale(1.04)}
+    .berita-body{padding:1.2rem;display:flex;flex-direction:column;flex:1}
+    .berita-cat{display:inline-block;align-self:flex-start;padding:.18rem .58rem;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--primary-soft);color:var(--primary);margin-bottom:.5rem}
+    .berita-title{font-family:var(--font-heading);font-weight:700;font-size:.98rem;color:var(--text-heading);margin-bottom:.45rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .berita-meta{font-size:.78rem;color:var(--text-secondary);margin-bottom:.65rem}
+    .berita-excerpt{font-size:.83rem;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:1rem;flex:1}
+    .berita-actions{display:flex;gap:.5rem;margin-top:auto}
+    .berita-actions button{flex:1;padding:.48rem;border:none;border-radius:var(--radius-sm);cursor:pointer;font-size:.8rem;font-weight:600;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:.3rem}
+    .btn-edit{background:#fef3c7;color:#92400e}.btn-edit:hover{background:#f59e0b;color:#fff}
+    .btn-delete{background:#fee2e2;color:#991b1b}.btn-delete:hover{background:#dc2626;color:#fff}
+    [data-theme="dark"] .btn-edit{background:rgba(251,191,36,.16);color:#fde68a}
+    [data-theme="dark"] .btn-delete{background:rgba(248,113,113,.16);color:#fca5a5}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:1rem}.modal-overlay.active{display:flex}
+    .modal{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);width:95%;max-width:620px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-xl)}
+    .modal-header{padding:1.15rem 1.4rem;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center}.modal-header h3{font-family:var(--font-heading);font-weight:700;display:flex;align-items:center;gap:.5rem;margin:0;color:var(--text-heading)}.modal-close{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text-secondary);padding:.25rem}
+    .modal-body{padding:1.35rem 1.4rem}
+    .form-group{margin-bottom:1rem}.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--text-secondary);margin-bottom:.35rem}.form-group input,.form-group select,.form-group textarea{width:100%;padding:.58rem .78rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);font-family:var(--font-body);font-size:.9rem;background:var(--bg-page);color:var(--text-heading);transition:var(--transition)}.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+    [data-theme="dark"] .ql-toolbar.ql-snow,[data-theme="dark"] .ql-container.ql-snow{border-color:var(--border-strong);background:var(--bg-page);color:var(--text-heading)}
+    [data-theme="dark"] .ql-snow .ql-stroke{stroke:var(--text-secondary)}
+    [data-theme="dark"] .ql-snow .ql-fill{fill:var(--text-secondary)}
+    .modal-footer{padding:1rem 1.4rem;border-top:1px solid var(--border-color);display:flex;justify-content:flex-end;gap:.5rem}.modal-footer button{padding:.52rem 1.2rem;border-radius:var(--radius-sm);font-weight:600;cursor:pointer;transition:var(--transition);border:none;font-size:.86rem}.btn-cancel{background:var(--bg-page);color:var(--text-secondary);border:1px solid var(--border-strong)}.btn-save{background:var(--primary-solid);color:#fff}.btn-save:hover{background:var(--primary-dark)}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="admin-bar">
+    <a href="/" class="brand"><img src="/images/lambang.png?v=1.1" alt="Logo"> Panel Admin Desa Gunungwangi</a>
+    <div class="links">
+      <a href="/"><i class="ti ti-home"></i> Beranda</a>
+      <a href="/admin"><i class="ti ti-layout-dashboard"></i> Panel Terpadu</a>
+      <a href="/admin-berita" class="active"><i class="ti ti-news"></i> Kelola Berita</a>
+      <a href="/admin-penduduk"><i class="ti ti-users"></i> Data Penduduk</a>
+      <a href="/dashboard"><i class="ti ti-chart-bar"></i> Statistik</a>
+      <span class="user-chip"><i class="ti ti-user-shield"></i> <span id="userBadge">Admin</span></span>
+      <button type="button" class="bar-btn" id="themeToggle" aria-label="Ganti Tema" title="Mode Terang / Gelap"><i class="ti ti-moon"></i></button>
+      <button type="button" class="btn-logout" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar</button>
+    </div>
+  </div>
+  <script>try{var b=sessionStorage.getItem('desa_staff_badge'),el=document.getElementById('userBadge');if(b&&el)el.textContent=b;}catch(_){}</script>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1><i class="ti ti-news"></i> Manajemen Berita</h1>
+      <div class="header-actions">
+        <button type="button" class="btn-pwd" onclick="openPasswordModal()"><i class="ti ti-key"></i> Ganti Password</button>
+        <button type="button" class="btn-add" onclick="openModal('add')"><i class="ti ti-plus"></i> Tambah Berita</button>
+      </div>
+    </div>
+    <div class="berita-grid" id="beritaGrid"></div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-header"><h3 id="modalTitle"><i class="ti ti-news"></i> Tambah Berita</h3><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div>
+      <div class="modal-body">
+        <form id="beritaForm">
+          <div class="form-group"><label>Judul Berita *</label><input type="text" id="fJudul" required></div>
+          <div class="form-group"><label>Kategori</label><select id="fKategori"><option>Berita Desa</option><option>Kegiatan</option><option>Pengumuman</option></select></div>
+          <div class="form-group"><label>Gambar Berita (Opsional)</label><input type="file" id="fGambar" accept="image/*"></div>
+          <div class="form-group">
+            <label>Konten *</label>
+            <div id="editor-container" style="height: 250px; background: white; border-radius: 0 0 var(--radius-sm) var(--radius-sm);"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeModal()">Batal</button><button type="button" class="btn-save" onclick="saveBerita()">Simpan Berita</button></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="pwdOverlay" onclick="if(event.target===this)closePasswordModal()">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header"><h3><i class="ti ti-key"></i> Ganti Password</h3><button class="modal-close" onclick="closePasswordModal()"><i class="ti ti-x"></i></button></div>
+      <div class="modal-body">
+        <form id="pwdForm">
+          <div class="form-group"><label for="oldPwd">Password Lama</label><input type="password" id="oldPwd" autocomplete="current-password" required></div>
+          <div class="form-group"><label for="newPwd">Password Baru</label><input type="password" id="newPwd" autocomplete="new-password" required></div>
+        </form>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closePasswordModal()">Batal</button><button type="button" class="btn-save" onclick="updatePassword()">Update</button></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <script>
+    let beritaData = [];
+    let currentId = null;
+    let quill;
+    let isAdminRole = false;
+
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      const d = document.createElement('div');
+      d.textContent = String(s);
+      return d.innerHTML;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const authRes = await fetch('/api/auth/status');
+        const auth = await authRes.json();
+        isAdminRole = !!(auth.loggedIn && auth.user && auth.user.role === 'admin');
+      } catch (_) {}
+
+      loadBerita();
+      
+      // Init Quill Editor
+      quill = new Quill('#editor-container', {
+        theme: 'snow',
+        placeholder: 'Tulis isi berita di sini...',
+        modules: {
+          toolbar: [
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            ['link', 'clean']
+          ]
+        }
+      });
+    });
+
+    async function loadBerita(){
+      const res=await fetch('/api/berita');const{data}=await res.json();
+      beritaData = data || [];
+      document.getElementById('beritaGrid').innerHTML=beritaData.map(b=>`
+        <div class="berita-card"><div class="berita-img"><img src="${esc(b.gambar)}" alt="${esc(b.judul)}"></div>
+        <div class="berita-body"><div class="berita-cat">${esc(b.kategori)}</div><div class="berita-title">${esc(b.judul)}</div>
+        <div class="berita-meta"><i class="ti ti-calendar"></i> ${esc(b.tanggal)} · <i class="ti ti-user"></i> ${esc(b.penulis)} · <i class="ti ti-eye"></i> ${esc(b.views)}</div>
+        <div class="berita-excerpt">${b.konten}</div>
+        <div class="berita-actions">
+          <button class="btn-edit" onclick="openModal('edit',${b.id})"><i class="ti ti-pencil"></i> Edit</button>
+          ${isAdminRole ? `<button class="btn-delete" onclick="deleteBerita(${b.id})"><i class="ti ti-trash"></i> Hapus</button>` : ''}
+        </div></div></div>
+      `).join('')||'<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-secondary)">Belum ada berita. Klik "Tambah Berita" untuk memulai.</div>';
+    }
+    
+    function openModal(mode,id=null){
+      document.getElementById('modalTitle').innerHTML = mode === 'add' ? '<i class="ti ti-plus"></i> Tambah Berita' : '<i class="ti ti-edit"></i> Edit Berita';
+      if (mode === 'add') {
+        currentId = null;
+        document.getElementById('beritaForm').reset();
+        quill.root.replaceChildren();
+        document.getElementById('fGambar').value = '';
+      } else {
+        const b = beritaData.find(x => x.id == id);
+        if (b) {
+          currentId = id;
+          document.getElementById('fJudul').value = b.judul;
+          document.getElementById('fKategori').value = b.kategori;
+          quill.root.innerHTML = b.konten;
+          document.getElementById('fGambar').value = '';
+        }
+      }
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+    
+    function closeModal(){document.getElementById('modalOverlay').classList.remove('active');}
+    
+    async function saveBerita() {
+      const judul = document.getElementById('fJudul').value;
+      const kategori = document.getElementById('fKategori').value;
+      const konten = quill.root.innerHTML;
+      if (!judul || !konten || quill.getText().trim() === '') return alert('Judul dan konten wajib diisi');
+
+      const payload = { judul, kategori, konten };
+
+      const fileInput = document.getElementById('fGambar');
+      if (fileInput.files && fileInput.files[0]) {
+        const formData = new FormData();
+        formData.append('gambar', fileInput.files[0]);
+        const uploadRes = await fetch('/api/berita/upload', { method: 'POST', body: formData });
+        const uploadData = await uploadRes.json();
+        if (uploadData.status === 'success') {
+          payload.gambar = uploadData.url;
+        } else {
+          return alert('Gagal mengupload gambar: ' + uploadData.message);
+        }
+      } else {
+        if (currentId) {
+          const b = beritaData.find(x => x.id == currentId);
+          if (b && b.gambar) payload.gambar = b.gambar;
+        }
+      }
+
+      if (currentId) {
+        const ok = await window.DesaUI.confirmUpdate('Perubahan artikel berita akan langsung diperbarui di website desa.', judul);
+        if (!ok) return;
+      }
+
+      const url = currentId ? `/api/berita/${currentId}` : '/api/berita';
+      const method = currentId ? 'PUT' : 'POST';
+      const res = await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const d = await res.json();
+      if(d.status==='success'){showToast(d.message);closeModal();loadBerita();}
+      else {showToast(d.message, 'error');}
+    }
+    
+    async function deleteBerita(id){
+      const b = beritaData.find(x => x.id == id);
+      const ok = await window.DesaUI.confirmDelete('Artikel berita ini akan dihapus permanen dari publikasi desa.', b ? b.judul : `Berita #${id}`);
+      if (!ok) return;
+      const res=await fetch(`/api/berita/${id}`,{method:'DELETE'});const d=await res.json();
+      if(d.status==='success'){showToast(d.message);loadBerita();}
+      else{showToast(d.message, 'error');}
+    }
+    async function doLogout(){
+      try{sessionStorage.removeItem('desa_staff_badge');sessionStorage.removeItem('desa_staff_role');}catch(_){}
+      await fetch('/api/logout',{method:'POST'});window.location.href='/admin/login';
+    }
+    
+    function openPasswordModal() {
+      document.getElementById('pwdForm').reset();
+      document.getElementById('pwdOverlay').classList.add('active');
+    }
+    
+    function closePasswordModal(){
+      document.getElementById('pwdOverlay').classList.remove('active');
+    }
+    
+    async function updatePassword(){
+      const oldPwd=document.getElementById('oldPwd').value;
+      const newPwd=document.getElementById('newPwd').value;
+      if(!oldPwd||!newPwd)return alert('Harap isi semua field');
+      if(newPwd.length<5)return alert('Password baru minimal 5 karakter');
+      const ok = await window.DesaUI.confirmUpdate('Password akun Anda akan diubah dan Anda akan diminta login ulang.', 'Ubah Password Akun');
+      if (!ok) return;
+      
+      try {
+        const res=await fetch('/api/change-password',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({oldPassword:oldPwd,newPassword:newPwd})
+        });
+        const d=await res.json();
+        if(d.status==='success'){
+          alert('Password berhasil diubah. Silakan login kembali.');
+          closePasswordModal();
+          doLogout();
+        } else {
+          alert(d.message);
+        }
+      } catch (err) {
+        showToast('Gagal menghubungi server.', 'error');
+      }
+    }
+    
+    // Toast Notification
+    function showToast(msg, type = 'success') {
+      if (window.DesaUI && window.DesaUI.toast) {
+        window.DesaUI.toast(msg, type);
+        return;
+      }
+      alert(msg);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Surat Online - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <style>
+    .hero-surat{background:var(--bg-surface-header);padding:2.5rem 1.5rem 4.25rem;text-align:center;color:#fff}
+    .hero-surat h1{font-family:var(--font-heading);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;margin-bottom:.45rem;color:#fff}
+    .hero-surat p{color:rgba(255,255,255,.88);font-size:.95rem}
+    .surat-container{max-width:1080px;margin:-2.35rem auto 3rem;padding:0 1.25rem;position:relative;z-index:10}
+    .surat-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem;align-items:start}
+    .card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);overflow:hidden}
+    .card-header{padding:1rem 1.35rem;font-family:var(--font-heading);font-weight:700;display:flex;align-items:center;gap:.5rem;color:#fff;background:var(--bg-surface-header);flex-wrap:wrap}
+    .card-body{padding:1.35rem}
+    .form-group{margin-bottom:1rem}
+    .form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--text-secondary);margin-bottom:.35rem}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:.62rem .8rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-page);color:var(--text-heading);font-family:var(--font-body);font-size:.9rem;transition:var(--transition)}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+    .btn-submit{width:100%;padding:.75rem;background:var(--primary-solid);color:#fff;border:none;border-radius:var(--radius-md);font-family:var(--font-heading);font-weight:700;font-size:.93rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;transition:var(--transition)}
+    .btn-submit:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+    .riwayat-table{width:100%;border-collapse:collapse}
+    .riwayat-table th{text-align:left;padding:.65rem .75rem;background:var(--bg-subtle);font-size:.73rem;color:var(--text-secondary);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .riwayat-table td{padding:.68rem .75rem;border-bottom:1px solid var(--border-color);font-size:.84rem;color:var(--text-primary)}
+    .badge-status{padding:.22rem .58rem;border-radius:999px;font-size:.73rem;font-weight:600;display:inline-block}
+    .badge-selesai{background:#dcfce7;color:#15803d}
+    .badge-proses{background:#fef3c7;color:#b45309}
+    .badge-menunggu{background:#ccfbf1;color:#0f766e}
+    .badge-ditolak{background:#fee2e2;color:#dc2626}
+    [data-theme="dark"] .badge-selesai{background:rgba(74,222,128,.16);color:#86efac}
+    [data-theme="dark"] .badge-proses{background:rgba(251,191,36,.16);color:#fde68a}
+    [data-theme="dark"] .badge-menunggu{background:rgba(45,212,191,.16);color:#5eead4}
+    [data-theme="dark"] .badge-ditolak{background:rgba(248,113,113,.16);color:#fca5a5}
+    .header-search{padding:.34rem .7rem;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.14);color:#fff;font-size:.8rem;width:175px;outline:none}
+    .header-search::placeholder{color:rgba(255,255,255,.72)}
+    @media(max-width:860px){.surat-grid{grid-template-columns:1fr}}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a></div>
+  <div class="hero-surat"><h1><i class="ti ti-file-text"></i> Surat Online (e-Surat)</h1><p>Pengajuan Surat Keterangan dan Pengantar Secara Online</p></div>
+  <div class="surat-container">
+    <div class="surat-grid">
+      <div class="card">
+        <div class="card-header"><i class="ti ti-file-plus"></i> Form Pengajuan Surat</div>
+        <div class="card-body">
+          <form id="suratForm" onsubmit="submitSurat(event)">
+            <div class="form-group"><label for="jenisSurat">Jenis Surat *</label><select id="jenisSurat" required><option value="">-- Pilih Jenis Surat --</option><option>SK Domisili</option><option>SK Tidak Mampu</option><option>SK Usaha</option><option>Surat Pengantar</option><option>SK Kelahiran</option><option>SK Kematian</option><option>Surat Pindah</option></select></div>
+            <div class="form-group"><label for="pemohon">Nama Pemohon *</label><input type="text" id="pemohon" required placeholder="Nama lengkap sesuai KTP"></div>
+            <div class="form-group"><label for="nikSurat">NIK (16 Digit) *</label><input type="text" id="nikSurat" required maxlength="16" inputmode="numeric" placeholder="16 digit NIK"></div>
+            <div class="form-group"><label for="keperluan">Keperluan / Keterangan</label><textarea id="keperluan" rows="3" placeholder="Jelaskan keperluan pengajuan surat"></textarea></div>
+            <button type="submit" class="btn-submit"><i class="ti ti-send"></i> Ajukan Surat</button>
+          </form>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header" style="justify-content:space-between;">
+          <span style="display:inline-flex;align-items:center;gap:.45rem;"><i class="ti ti-history"></i> Riwayat Pengajuan</span>
+          <input type="text" id="filterSurat" class="header-search" placeholder="Cari resi/jenis..." oninput="renderRiwayat()">
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Riwayat Pengajuan Surat">
+            <table class="riwayat-table"><thead><tr><th>No. Resi</th><th>Jenis</th><th>Tanggal</th><th>Status</th><th>Cetak</th></tr></thead><tbody id="riwayatBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let suratList = [];
+    function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+    document.getElementById('nikSurat').addEventListener('input', function(){ this.value = this.value.replace(/\D/g,'').slice(0,16); });
+    function renderRiwayat(){
+      const q=(document.getElementById('filterSurat')?.value||'').toLowerCase().trim();
+      const filtered=suratList.filter(s=>!q||s.id.toLowerCase().includes(q)||s.jenis.toLowerCase().includes(q)||(s.pemohon&&s.pemohon.toLowerCase().includes(q)));
+      document.getElementById('riwayatBody').innerHTML=filtered.map(s=>{
+        const cls=s.status==='Selesai'?'selesai':s.status==='Diproses'?'proses':s.status==='Ditolak'?'ditolak':'menunggu';
+        return `<tr><td style="font-family:var(--font-mono);font-size:.8rem">${esc(s.id)}</td><td><strong>${esc(s.jenis)}</strong></td><td style="white-space:nowrap;">${esc(s.tanggal)}</td><td><span class="badge-status badge-${cls}">${esc(s.status)}</span></td><td>${s.status==='Selesai' && s.is_owner?`<a href="/cetak-surat?id=${encodeURIComponent(s.id)}" target="_blank" style="color:var(--primary);font-weight:600;font-size:0.8rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.25rem;"><i class="ti ti-printer"></i> Cetak</a>`:'-'}</td></tr>`;
+      }).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);padding:1.5rem;">Belum ada riwayat pengajuan</td></tr>';
+    }
+    async function loadRiwayat(){
+      const res=await fetch('/api/surat');const{data}=await res.json();
+      suratList=data||[];
+      renderRiwayat();
+    }
+    async function prefillWarga(){
+      try{
+        const r=await fetch('/api/auth/status');const a=await r.json();
+        if(a.loggedIn&&a.user&&a.user.role==='user'){
+          document.getElementById('pemohon').value=a.user.nama||'';
+          document.getElementById('nikSurat').value=a.user.username||'';
+        }
+      }catch(_){}
+    }
+    async function submitSurat(e){
+      e.preventDefault();
+      const nikInput = document.getElementById('nikSurat').value.trim();
+      if (!/^\d{16}$/.test(nikInput)) {
+        if (window.DesaUI) window.DesaUI.toast('NIK harus terdiri dari tepat 16 digit angka.', 'warn');
+        else alert('Maaf, NIK harus terdiri dari tepat 16 digit angka.');
+        return;
+      }
+      const res=await fetch('/api/surat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jenis:document.getElementById('jenisSurat').value,pemohon:document.getElementById('pemohon').value,nik:nikInput,keperluan:document.getElementById('keperluan').value})});
+      const d=await res.json();
+      if(d.status==='success'){
+        if (window.DesaUI) window.DesaUI.toast(`${d.message} No. Resi: ${d.data.id}`, 'success', { duration: 6000 });
+        else alert(`${d.message}\nNo. Surat: ${d.data.id}`);
+        document.getElementById('suratForm').reset();prefillWarga();loadRiwayat();
+      } else {
+        if (window.DesaUI) window.DesaUI.toast(d.message, 'error');
+        else alert(d.message);
+      }
+    }
+    prefillWarga();
+    loadRiwayat();
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Login Admin - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light dark;--bg-page:#f5f6f7;--bg-card:#ffffff;--bg-input:#f9fafb;--bg-header:#14532d;--text-heading:#111827;--text-primary:#27272a;--text-secondary:#52525b;--border:#e4e4e7;--border-strong:#d4d4d8;--primary:#166534;--primary-dark:#14532d;--primary-accent:#166534}
+    :root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+    :root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+    [data-theme="dark"]{--bg-page:#121214;--bg-card:#1b1b1f;--bg-input:#242429;--bg-header:#202025;--text-heading:#f4f4f5;--text-primary:#d4d4d8;--text-secondary:#a1a1aa;--border:#2c2c32;--border-strong:#3f3f46;--primary:#15803d;--primary-dark:#166534;--primary-accent:#4ade80}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter','Poppins',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:var(--bg-page);color:var(--text-primary)}
+    .login-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 40px -10px rgba(0,0,0,0.18);width:100%;max-width:420px;overflow:hidden}
+    .login-header{background:var(--bg-header);padding:1.85rem 1.75rem;text-align:center;color:#fff;border-bottom:1px solid var(--border)}
+    .login-header .logo{width:62px;height:62px;border-radius:14px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 0.85rem;font-size:1.75rem;border:1px solid rgba(255,255,255,0.18)}
+    .login-header h1{font-family:'Poppins',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:.25rem;color:#fff}
+    .login-header p{font-size:.84rem;color:rgba(255,255,255,.82)}
+    .login-body{padding:1.75rem}
+    .form-group{margin-bottom:1.1rem}
+    .form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--text-heading);margin-bottom:.38rem}
+    .input-wrap{position:relative}
+    .input-wrap i{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--primary-accent);font-size:1.05rem}
+    .input-wrap input{width:100%;padding:.72rem .85rem .72rem 2.45rem;border:1px solid var(--border-strong);border-radius:8px;font-size:.9rem;transition:all .2s;font-family:'Inter',sans-serif;background:var(--bg-input);color:var(--text-heading)}
+    .input-wrap input:focus{outline:none;border-color:var(--primary-accent);background:var(--bg-card);box-shadow:0 0 0 3px rgba(22,101,52,.18)}
+    .btn-login{width:100%;padding:.82rem;background:var(--primary);color:#fff;border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.45rem}
+    .btn-login:hover{background:var(--primary-dark);transform:translateY(-1px)}
+    .login-footer{text-align:center;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-secondary)}
+    .login-footer a{color:var(--primary-accent);text-decoration:none;font-weight:600}.login-footer a:hover{text-decoration:underline}
+    .error-msg{background:#fef2f2;color:#dc2626;padding:.65rem .8rem;border-radius:8px;font-size:.84rem;margin-bottom:1rem;display:none;align-items:center;gap:.5rem;border:1px solid #fecaca}
+    [data-theme="dark"] .error-msg{background:rgba(220,38,38,0.16);color:#fca5a5;border-color:rgba(220,38,38,0.3)}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo"><img src="/images/lambang.png?v=1.1" alt="Lambang" style="width:40px;height:auto;"></div>
+      <h1>Login Admin &amp; Operator</h1>
+      <p>Portal Khusus Perangkat Desa Gunungwangi</p>
+    </div>
+    <div class="login-body">
+      <div class="error-msg" id="errorMsg"><i class="ti ti-alert-circle"></i> <span id="errorText"></span></div>
+      <form onsubmit="doLogin(event)">
+        <div class="form-group"><label>Username Perangkat Desa</label><div class="input-wrap"><i class="ti ti-user-shield"></i><input type="text" id="username" placeholder="Masukkan username admin / operator" required autocomplete="username"></div></div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><i class="ti ti-lock"></i><input type="password" id="password" placeholder="Masukkan password staff" required autocomplete="current-password"></div></div>
+        <button type="submit" class="btn-login" id="btnLogin"><i class="ti ti-login"></i> Masuk Panel Admin</button>
+      </form>
+      <div class="login-footer">
+        <div style="margin-bottom:0.5rem; color:#64748b; font-size:0.75rem;">Warga desa? Silakan login melalui <a href="/#layanan-mandiri">Layanan Mandiri di Beranda</a>.</div>
+        <a href="/">← Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('timeout') === '1') {
+      const errEl = document.getElementById('errorMsg');
+      document.getElementById('errorText').textContent = 'Sesi Anda telah dikunci otomatis karena tidak ada aktivitas. Silakan login kembali.';
+      errEl.style.display = 'flex';
+    }
+    // Check if already logged in
+      fetch('/api/auth/status').then(r=>r.json()).then(d=>{
+        if(d.loggedIn){
+          if (d.user && (d.user.role === 'admin' || d.user.role === 'operator')) window.location.href='/admin';
+          else window.location.href='/layanan-mandiri';
+        }
+      });
+  
+      async function doLogin(e){
+        e.preventDefault();
+        const btn=document.getElementById('btnLogin');btn.innerHTML='<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i> Memproses...';btn.disabled=true;
+        const errEl=document.getElementById('errorMsg');errEl.style.display='none';
+        try{
+          const res=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});
+          const d=await res.json();
+          if(d.status==='success'){
+            window.location.href='/admin';
+          }
+        else{document.getElementById('errorText').textContent=d.message;errEl.style.display='flex';}
+      }catch(err){document.getElementById('errorText').textContent='Gagal menghubungi server.';errEl.style.display='flex';}
+      btn.innerHTML='<i class="ti ti-login"></i> Masuk Panel Admin';btn.disabled=false;
+    }
+  </script>
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>

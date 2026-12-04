@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Galeri Desa - Desa Gunungwangi</title>
+  <meta name="description" content="Galeri Foto Alam, Potensi, dan Kegiatan Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    .topbar {
+      background: var(--bg-surface-header);
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    [data-theme="dark"] .topbar {
+      background: #18181b;
+      border-bottom-color: var(--border-color);
+    }
+
+    .topbar a,
+    .topbar-btn {
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .topbar a:hover,
+    .topbar-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .galeri-hero {
+      --gallery-shade: rgba(11, 38, 27, .91);
+      background: linear-gradient(90deg, var(--gallery-shade) 0%, var(--gallery-shade) 33%, rgba(11, 38, 27, .18) 86%),
+        #204330 url('/images/galeri/suasana-desa.jpeg') center 52% / cover;
+      color: #ffffff;
+      padding: 1.75rem max(1.25rem, calc((100% - 1280px) / 2 + 1.25rem)) 4.25rem;
+      text-align: left;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="dark"] .galeri-hero {
+      --gallery-shade: rgba(12, 24, 19, .94);
+      border-bottom-color: var(--border-color);
+    }
+
+    .galeri-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .galeri-hero h1 {
+      color: #ffffff;
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .galeri-hero p {
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 600px;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 720px) {
+      .galeri-hero {
+        background-image: linear-gradient(90deg, var(--gallery-shade), rgba(11, 38, 27, .72)), url('/images/galeri/suasana-desa.jpeg');
+        padding-top: 1.25rem;
+      }
+    }
+
+    .galeri-shell {
+      max-width: 1280px;
+      margin: -2.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Control Bar */
+    .galeri-controls {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-pill.active {
+      background: var(--primary-solid);
+      border-color: var(--primary-solid);
+      color: #ffffff;
+    }
+
+    .filter-pill .pill-count {
+      font-size: 0.72rem;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .filter-pill .pill-count {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .filter-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .galeri-search {
+      position: relative;
+      min-width: 210px;
+    }
+
+    .galeri-search i {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .galeri-search input {
+      width: 100%;
+      padding: 0.5rem 0.85rem 0.5rem 2.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-heading);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .galeri-search input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .layout-switch {
+      display: inline-flex;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.2rem;
+      gap: 0.15rem;
+    }
+
+    .layout-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-body);
+      transition: var(--transition);
+    }
+
+    .layout-btn:hover {
+      color: var(--text-heading);
+    }
+
+    .layout-btn.active {
+      background: var(--primary-solid);
+      color: #ffffff;
+    }
+
+    /* ========================================
+       MODE 1: BENTO EDITORIAL MOSAIC
+       ======================================== */
+    .galeri-stage.mode-bento {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 220px;
+      grid-auto-flow: dense;
+      gap: 1rem;
+    }
+
+    .mode-bento .photo-card.span-hero {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .mode-bento .photo-card.span-wide {
+      grid-column: span 2;
+    }
+
+    .mode-bento .photo-card.span-tall {
+      grid-row: span 2;
+    }
+
+    @media (max-width: 1024px) {
+      .galeri-stage.mode-bento {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 200px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .galeri-stage.mode-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 175px;
+      }
+      .mode-bento .photo-card.span-hero {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+      .mode-bento .photo-card.span-tall {
+        grid-row: span 1;
+      }
+    }
+
+    /* ========================================
+       MODE 2: MASONRY COLLAGE
+       ======================================== */
+    .galeri-stage.mode-masonry {
+      column-count: 3;
+      column-gap: 1.1rem;
+    }
+
+    .mode-masonry .photo-card {
+      break-inside: avoid;
+      margin-bottom: 1.1rem;
+    }
+
+    .mode-masonry .photo-card img {
+      height: auto;
+      aspect-ratio: auto;
+    }
+
+    @media (max-width: 960px) {
+      .galeri-stage.mode-masonry { column-count: 2; }
+    }
+
+    @media (max-width: 560px) {
+      .galeri-stage.mode-masonry { column-count: 1; }
+    }
+
+    /* ========================================
+       MODE 3: POLAROID / KARTU EDITORIAL
+       ======================================== */
+    .galeri-stage.mode-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .mode-cards .photo-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.65rem;
+    }
+
+    .mode-cards .photo-media {
+      aspect-ratio: 4 / 3;
+      border-radius: calc(var(--radius-lg) - 4px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mode-cards .photo-overlay {
+      display: none;
+    }
+
+    .mode-cards .photo-card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem 0.35rem 0.3rem;
+    }
+
+    /* ========================================
+       SHARED PHOTO CARD STYLES
+       ======================================== */
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .photo-card:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .photo-media {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .photo-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-card:hover .photo-media img {
+      transform: scale(1.06);
+    }
+
+    .photo-badge-top {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .photo-cat-pill {
+      background: rgba(18, 18, 20, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .photo-index-pill {
+      background: rgba(18, 18, 20, 0.55);
+      backdrop-filter: blur(6px);
+      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .photo-card:hover .photo-index-pill,
+    .photo-card.span-hero .photo-index-pill {
+      opacity: 1;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.82) 100%);
+      color: #ffffff;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .photo-card:hover .photo-overlay,
+    .photo-card:focus-visible .photo-overlay,
+    .photo-card.span-hero .photo-overlay {
+      opacity: 1;
+    }
+
+    .photo-overlay-title {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .photo-card.span-hero .photo-overlay-title {
+      font-size: 1.2rem;
+    }
+
+    .photo-overlay-desc {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .photo-card-footer {
+      display: none;
+    }
+
+    .photo-footer-title {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.35;
+    }
+
+    .photo-footer-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .galeri-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      color: var(--text-secondary);
+    }
+
+    /* ========================================
+       NATIVE <dialog> LIGHTBOX (Modern Web Guidance)
+       ======================================== */
+    dialog#lightboxDialog {
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-width: min(1080px, 95vw);
+      max-height: 94vh;
+      width: 100%;
+      margin: auto;
+      overflow: visible;
+      color: #ffffff;
+    }
+
+    dialog#lightboxDialog[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    dialog#lightboxDialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog#lightboxDialog::backdrop {
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .lb-frame {
+      background: #16161a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lb-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 0.75rem;
+    }
+
+    .lb-counter {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.78);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 0.42rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .lb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d10;
+      min-height: 320px;
+      max-height: 62vh;
+      padding: 0.75rem;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: calc(62vh - 1.5rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(18, 18, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lb-nav:hover {
+      background: var(--primary-solid);
+      border-color: var(--primary-solid);
+    }
+
+    .lb-nav.prev { left: 1rem; }
+    .lb-nav.next { right: 1rem; }
+
+    .lb-info {
+      padding: 1rem 1.25rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .lb-info h2 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 0.2rem;
+    }
+
+    .lb-info p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.74);
+      margin: 0;
+    }
+
+    .lb-filmstrip {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0 1.25rem 1rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .lb-thumb {
+      width: 62px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      padding: 0;
+      background: none;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lb-thumb:hover { opacity: 0.85; }
+    .lb-thumb.active {
+      opacity: 1;
+      border-color: #4ade80;
+    }
+
+    .lb-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 640px) {
+      .galeri-controls { padding: 0.85rem; }
+      .galeri-search { min-width: 100%; }
+      .lb-nav { width: 36px; height: 36px; }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a>
+    <button type="button" class="topbar-btn" id="themeToggle" aria-label="Ganti Tema" title="Ganti Mode Terang/Gelap"><i class="ti ti-moon"></i></button>
+  </div>
+
+  <header class="galeri-hero">
+    <div class="galeri-hero-kicker" id="galeriCountBadge"><i class="ti ti-camera"></i> Memuat Koleksi Foto...</div>
+    <br>
+    <h1><i class="ti ti-photo"></i> Galeri Desa Gunungwangi</h1>
+    <p>Dokumentasi panorama alam kaki Gunung Ciremai, potensi unggulan, dan rangkaian kegiatan masyarakat desa.</p>
+  </header>
+
+  <main class="galeri-shell">
+    <!-- Interactive Filter & Layout Switcher -->
+    <section class="galeri-controls" aria-label="Filter dan tampilan galeri">
+      <div class="filter-pills" id="filterPills"></div>
+      <div class="controls-right">
+        <div class="galeri-search">
+          <i class="ti ti-search"></i>
+          <input type="search" id="galeriSearch" placeholder="Cari foto..." aria-label="Cari foto galeri">
+        </div>
+        <div class="layout-switch" role="group" aria-label="Pilih tata letak galeri">
+          <button type="button" class="layout-btn active" data-layout="bento"><i class="ti ti-layout-dashboard"></i> Bento</button>
+          <button type="button" class="layout-btn" data-layout="masonry"><i class="ti ti-photo"></i> Kolase</button>
+          <button type="button" class="layout-btn" data-layout="cards"><i class="ti ti-list-details"></i> Kartu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Gallery Stage -->
+    <section class="galeri-stage mode-bento" id="dataList" aria-live="polite"></section>
+  </main>
+
+  <!-- Native Modal Lightbox Dialog (Light-Dismiss + Scroll Containment) -->
+  <dialog id="lightboxDialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lb-frame">
+      <div class="lb-topbar">
+        <div class="lb-counter">
+          <span id="lbIndexText">1 / 1</span>
+          <span class="photo-cat-pill" id="lbCategoryBadge">Galeri</span>
+        </div>
+        <div class="lb-actions">
+          <a href="#" download class="lb-btn" id="lbDownloadBtn"><i class="ti ti-download"></i> Unduh</a>
+          <form method="dialog" style="margin:0;">
+            <button type="submit" class="lb-btn" autofocus aria-label="Tutup pratinjau foto"><i class="ti ti-x"></i> Tutup</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lb-stage">
+        <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Foto sebelumnya"><i class="ti ti-chevron-left"></i></button>
+        <img src="" alt="" id="lightboxImg">
+        <button type="button" class="lb-nav next" id="lbNext" aria-label="Foto berikutnya"><i class="ti ti-chevron-right"></i></button>
+      </div>
+
+      <div class="lb-info">
+        <div>
+          <h2 id="lightboxTitle">Foto Desa</h2>
+          <p id="lightboxDesc"></p>
+        </div>
+      </div>
+
+      <div class="lb-filmstrip" id="lbFilmstrip"></div>
+    </div>
+  </dialog>
+
+  <script>
+    // Theme toggle (follows color-scheme standard)
+    (function initTheme() {
+      const btn = document.getElementById('themeToggle');
+      const colorMeta = document.querySelector('meta[name="color-scheme"]');
+      const darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function applyTheme(scheme) {
+        if (colorMeta) colorMeta.content = scheme || 'light dark';
+        const resolved = (scheme === 'light' || scheme === 'dark')
+          ? scheme
+          : (darkMql && darkMql.matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', resolved);
+        if (btn) {
+          const isDark = resolved === 'dark';
+          btn.innerHTML = isDark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+          btn.setAttribute('aria-label', isDark ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap');
+        }
+      }
+
+      let stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (_) {}
+      applyTheme(stored);
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const curDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const target = curDark ? 'light' : 'dark';
+          const osScheme = darkMql && darkMql.matches ? 'dark' : 'light';
+          try {
+            if (target === osScheme) { localStorage.removeItem('theme'); applyTheme(null); }
+            else { localStorage.setItem('theme', target); applyTheme(target); }
+          } catch (_) { applyTheme(target); }
+        });
+      }
+
+      if (darkMql && typeof darkMql.addEventListener === 'function') {
+        darkMql.addEventListener('change', () => {
+          let cur = null;
+          try { cur = localStorage.getItem('theme'); } catch (_) {}
+          if (!cur) applyTheme(null);
+        });
+      }
+      window.addEventListener('storage', (e) => { if (e.key === 'theme') applyTheme(e.newValue); });
+    })();
+
+    // Creative Gallery State
+    let allPhotos = [];
+    let filteredPhotos = [];
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+    let activeLayout = 'bento';
+    let activeLightboxIndex = 0;
+
+    const stageEl = document.getElementById('dataList');
+    const pillsEl = document.getElementById('filterPills');
+    const searchEl = document.getElementById('galeriSearch');
+    const countBadgeEl = document.getElementById('galeriCountBadge');
+
+    const dialog = document.getElementById('lightboxDialog');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbTitle = document.getElementById('lightboxTitle');
+    const lbDesc = document.getElementById('lightboxDesc');
+    const lbIndexText = document.getElementById('lbIndexText');
+    const lbCategoryBadge = document.getElementById('lbCategoryBadge');
+    const lbDownloadBtn = document.getElementById('lbDownloadBtn');
+    const lbFilmstrip = document.getElementById('lbFilmstrip');
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getBentoSpanClass(idx) {
+      if (activeLayout !== 'bento') return '';
+      if (idx === 0) return 'span-hero';
+      if (idx === 4 || idx === 9) return 'span-wide';
+      if (idx === 2 || idx === 7) return 'span-tall';
+      return '';
+    }
+
+    function renderFilterPills() {
+      const counts = { Semua: allPhotos.length };
+      allPhotos.forEach((p) => {
+        const cat = p.kategori || 'Galeri Desa';
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+      const categories = Object.keys(counts);
+      pillsEl.innerHTML = categories.map((cat) => `
+        <button type="button" class="filter-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">
+          <span>${escapeHtml(cat)}</span>
+          <span class="pill-count">${counts[cat]}</span>
+        </button>
+      `).join('');
+
+      pillsEl.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderFilterPills();
+          applyFilterAndRender();
+        });
+      });
+    }
+
+    function applyFilterAndRender() {
+      const q = searchQuery.toLowerCase();
+      filteredPhotos = allPhotos.filter((p) => {
+        const matchCat = activeCategory === 'Semua' || (p.kategori || 'Galeri Desa') === activeCategory;
+        const matchQ = !q ||
+          (p.judul && p.judul.toLowerCase().includes(q)) ||
+          (p.kategori && p.kategori.toLowerCase().includes(q)) ||
+          (p.deskripsi && p.deskripsi.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      stageEl.className = 'galeri-stage mode-' + activeLayout;
+
+      if (filteredPhotos.length === 0) {
+        stageEl.innerHTML = `
+          <div class="galeri-empty">
+            <i class="ti ti-photo" style="font-size:2.5rem; margin-bottom:0.5rem; display:inline-flex;"></i>
+            <p>Tidak ditemukan foto yang cocok dengan pencarian Anda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      stageEl.innerHTML = filteredPhotos.map((item, idx) => {
+        const spanCls = getBentoSpanClass(idx);
+        const num = String(idx + 1).padStart(2, '0');
+        return `
+          <button type="button" class="photo-card ${spanCls}" data-idx="${idx}" aria-label="Buka foto: ${escapeHtml(item.judul)}">
+            <div class="photo-media">
+              <img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
+              <div class="photo-badge-top">
+                <span class="photo-cat-pill"><i class="ti ti-tag"></i> ${escapeHtml(item.kategori || 'Galeri')}</span>
+                <span class="photo-index-pill">#${num}</span>
+              </div>
+              <div class="photo-overlay">
+                <div class="photo-overlay-title">${escapeHtml(item.judul)}</div>
+                <div class="photo-overlay-desc">${escapeHtml(item.deskripsi || '')}</div>
+              </div>
+            </div>
+            <div class="photo-card-footer">
+              <div class="photo-footer-title">${escapeHtml(item.judul)}</div>
+              <div class="photo-footer-desc">${escapeHtml(item.deskripsi || '')}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      stageEl.querySelectorAll('.photo-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(parseInt(card.getAttribute('data-idx'), 10)));
+      });
+    }
+
+    function updateLightboxView() {
+      const item = filteredPhotos[activeLightboxIndex];
+      if (!item) return;
+      lbImg.src = item.gambar;
+      lbImg.alt = item.judul;
+      lbTitle.textContent = item.judul;
+      lbDesc.textContent = item.deskripsi || '';
+      lbIndexText.textContent = `${activeLightboxIndex + 1} / ${filteredPhotos.length}`;
+      lbCategoryBadge.textContent = item.kategori || 'Galeri Desa';
+      lbDownloadBtn.href = item.gambar;
+
+      lbFilmstrip.querySelectorAll('.lb-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === activeLightboxIndex);
+        if (i === activeLightboxIndex) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    }
+
+    function openLightbox(idx) {
+      if (!filteredPhotos.length) return;
+      activeLightboxIndex = Math.max(0, Math.min(idx, filteredPhotos.length - 1));
+      lbFilmstrip.innerHTML = filteredPhotos.map((p, i) => `
+        <button type="button" class="lb-thumb ${i === activeLightboxIndex ? 'active' : ''}" data-thumb="${i}" aria-label="Pilih foto ${i + 1}">
+          <img src="${escapeHtml(p.gambar)}" alt="" loading="lazy">
+        </button>
+      `).join('');
+      lbFilmstrip.querySelectorAll('.lb-thumb').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLightboxIndex = parseInt(btn.getAttribute('data-thumb'), 10);
+          updateLightboxView();
+        });
+      });
+
+      updateLightboxView();
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function stepLightbox(delta) {
+      if (!filteredPhotos.length) return;
+      activeLightboxIndex = (activeLightboxIndex + delta + filteredPhotos.length) % filteredPhotos.length;
+      updateLightboxView();
+    }
+
+    document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+    });
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+
+    // Mandatory fallback for browsers without native <dialog closedby="any"> support
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close(); });
+    }
+
+    // Layout switcher
+    document.querySelectorAll('.layout-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLayout = btn.getAttribute('data-layout');
+        document.querySelectorAll('.layout-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilterAndRender();
+      });
+    });
+
+    // Search filter
+    searchEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      applyFilterAndRender();
+    });
+
+    // Load all photos from /api/galeri
+    fetch('/api/galeri')
+      .then((r) => r.json())
+      .then((d) => {
+        allPhotos = Array.isArray(d.data) ? d.data : [];
+        countBadgeEl.innerHTML = `<i class="ti ti-camera"></i> ${allPhotos.length} Foto Terdokumentasi`;
+        renderFilterPills();
+        applyFilterAndRender();
+      })
+      .catch(() => {
+        stageEl.innerHTML = '<div class="galeri-empty"><p>Gagal memuat galeri foto.</p></div>';
+      });
+  </script>
+</body>
+</html>

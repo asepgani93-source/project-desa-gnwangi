@@ -1,0 +1,60 @@
+## =====================================================
+## STRESS TESTING - Artillery Configuration
+## Meningkatkan beban hingga breaking point: 50→200 users/sec
+## =====================================================
+
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 20
+      arrivalRate: 50
+      name: "Baseline: 50 users/sec"
+    - duration: 30
+      arrivalRate: 50
+      rampTo: 100
+      name: "Ramp to 100 users/sec"
+    - duration: 30
+      arrivalRate: 100
+      rampTo: 200
+      name: "Ramp to 200 users/sec (stress)"
+    - duration: 20
+      arrivalRate: 200
+      name: "Sustained stress: 200 users/sec"
+    - duration: 20
+      arrivalRate: 50
+      name: "Recovery: kembali ke 50 users/sec"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Heavy API Requests"
+    weight: 50
+    flow:
+      - get:
+          url: "/api/penduduk?page=1&limit=20"
+      - get:
+          url: "/api/berita"
+      - get:
+          url: "/api/penduduk/stats"
+
+  - name: "Page Requests"
+    weight: 30
+    flow:
+      - get:
+          url: "/"
+      - get:
+          url: "/penduduk"
+      - get:
+          url: "/dashboard"
+
+  - name: "Write Operations"
+    weight: 20
+    flow:
+      - post:
+          url: "/api/surat"
+          json:
+            jenis: "Surat Stress Test"
+            pemohon: "Stress User"
+            nik: "3210150701900001"
+            keperluan: "Stress testing"

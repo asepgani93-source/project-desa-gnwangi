@@ -1,0 +1,86 @@
+## =====================================================
+## LOAD TESTING - Artillery Configuration
+## Simulasi beban normal: 5→50 users/sec
+## =====================================================
+
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+      name: "Warm-up: 5 users/sec"
+    - duration: 60
+      arrivalRate: 10
+      rampTo: 50
+      name: "Ramp-up: 10→50 users/sec"
+    - duration: 60
+      arrivalRate: 50
+      name: "Peak Load: 50 users/sec"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Browse Public Pages"
+    weight: 40
+    flow:
+      - get:
+          url: "/"
+      - think: 2
+      - get:
+          url: "/api/agenda"
+      - think: 1
+      - get:
+          url: "/api/berita"
+      - think: 1
+      - get:
+          url: "/penduduk"
+
+  - name: "API Penduduk Browsing"
+    weight: 25
+    flow:
+      - get:
+          url: "/api/penduduk?page=1&limit=20"
+      - think: 2
+      - get:
+          url: "/api/penduduk/stats"
+      - think: 1
+      - get:
+          url: "/api/penduduk?search=Ahmad"
+
+  - name: "Submit Surat & Track"
+    weight: 15
+    flow:
+      - post:
+          url: "/api/surat"
+          json:
+            jenis: "SK Domisili"
+            pemohon: "User Load Test"
+            nik: "3210150701900001"
+            keperluan: "Keperluan load test"
+      - think: 2
+      - get:
+          url: "/api/track?kode=SRT--1"
+
+  - name: "Submit Pengaduan"
+    weight: 10
+    flow:
+      - post:
+          url: "/api/pengaduan"
+          json:
+            nama: "Warga Load Test"
+            subjek: "Test Load"
+            isi: "Pengaduan untuk testing beban"
+            kategori: "Umum"
+
+  - name: "Bank Sampah & Bansos Check"
+    weight: 10
+    flow:
+      - get:
+          url: "/api/bank-sampah/stats"
+      - think: 1
+      - get:
+          url: "/api/bansos/stats"
+      - think: 1
+      - get:
+          url: "/api/bansos/cek?nik=3210150701900001"

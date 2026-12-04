@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Transparansi APBDes - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body{background:var(--bg-page)}.topbar{background:var(--bg-surface-header);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}.topbar a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;display:flex;align-items:center;gap:.5rem}.topbar-nav{display:flex;gap:1rem}.topbar-nav a{color:rgba(255,255,255,.8);font-size:.875rem;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:var(--transition)}.topbar-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+    .hero-apb{background:var(--bg-surface-header);padding:2.5rem 2rem 4rem;text-align:center;color:#fff}.hero-apb h1{font-family:var(--font-heading);font-size:2rem;font-weight:800;margin-bottom:.5rem}.hero-apb p{opacity:.8}
+    .apb-container{max-width:1100px;margin:-2rem auto 2rem;padding:0 1rem}
+    .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 220px),1fr));gap:1rem;margin-bottom:1.5rem}
+    .summary-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-md);text-align:center}
+    .summary-card .label{font-size:.8rem;color:var(--text-secondary);margin-bottom:.5rem;font-weight:500}.summary-card .value{font-family:var(--font-heading);font-size:1.6rem;font-weight:800}.summary-card .sub{font-size:.75rem;margin-top:.25rem}
+    .apb-card{background:var(--bg-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);margin-bottom:1.5rem;overflow:hidden}
+    .apb-card-header{padding:1rem 1.5rem;font-family:var(--font-heading);font-weight:700;display:flex;align-items:center;gap:.5rem;color:#fff}
+    .apb-card-header.green{background:linear-gradient(135deg,#10b981,#059669)}.apb-card-header.red{background:linear-gradient(135deg,#f43f5e,#e11d48)}.apb-card-header.blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+    .apb-card-body{padding:1.5rem}
+    table.apb-table{width:100%;border-collapse:collapse}
+    .apb-table th{text-align:left;padding:.75rem 1rem;background:var(--bg-page);font-size:.8rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+    .apb-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border-color);font-size:.9rem}
+    .apb-table tr:hover{background:#f8fafc}
+    .progress-bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:.25rem}.progress-fill{height:100%;border-radius:4px;transition:width .5s}
+    .chart-wrap{height:300px;position:relative;margin-top:1rem}
+    .persen{font-weight:700;font-size:.85rem}
+    @media(max-width:768px){.summary-grid{grid-template-columns:1fr 1fr}.apb-table{font-size:.8rem}.apb-table th,.apb-table td{padding:.5rem}}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a><div class="topbar-nav"><a href="/apbdes" style="background:rgba(255,255,255,.2);color:#fff"><i class="ti ti-report-money"></i> <span>APBDes</span></a></div></div>
+  <div class="hero-apb"><h1><i class="ti ti-report-money"></i> Transparansi APBDes</h1><p>Anggaran Pendapatan dan Belanja Desa Gunungwangi Tahun 2026</p></div>
+
+  <div class="apb-container">
+    <div class="summary-grid" id="summaryGrid"></div>
+
+    <div class="apb-card"><div class="apb-card-header green"><i class="ti ti-arrow-down-circle"></i> Pendapatan Desa</div><div class="apb-card-body"><table class="apb-table"><thead><tr><th>Sumber Pendapatan</th><th>Anggaran</th><th>Realisasi</th><th>%</th></tr></thead><tbody id="tbPendapatan"></tbody></table></div></div>
+
+    <div class="apb-card"><div class="apb-card-header red"><i class="ti ti-arrow-up-circle"></i> Belanja Desa</div><div class="apb-card-body"><table class="apb-table"><thead><tr><th>Bidang Belanja</th><th>Anggaran</th><th>Realisasi</th><th>%</th></tr></thead><tbody id="tbBelanja"></tbody></table></div></div>
+
+    <div class="apb-card"><div class="apb-card-header blue"><i class="ti ti-chart-bar"></i> Grafik Perbandingan Anggaran vs Realisasi</div><div class="apb-card-body"><div class="chart-wrap"><canvas id="chartAPB"></canvas></div></div></div>
+
+    <div class="apb-card"><div class="apb-card-header blue"><i class="ti ti-trending-up"></i> Tren APBDes 3 Tahun Terakhir</div><div class="apb-card-body"><div class="chart-wrap"><canvas id="chartTrend"></canvas></div></div></div>
+  </div>
+
+  <script>
+    const rp = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(n);
+    async function init() {
+      const res = await fetch('/api/apbdes'); const {data} = await res.json();
+      const totalAnggP = data.pendapatan.reduce((s,i)=>s+i.anggaran,0);
+      const totalRealP = data.pendapatan.reduce((s,i)=>s+i.realisasi,0);
+      const totalAnggB = data.belanja.reduce((s,i)=>s+i.anggaran,0);
+      const totalRealB = data.belanja.reduce((s,i)=>s+i.realisasi,0);
+      const pctP = ((totalRealP/totalAnggP)*100).toFixed(1);
+      const pctB = ((totalRealB/totalAnggB)*100).toFixed(1);
+
+      document.getElementById('summaryGrid').innerHTML = `
+        <div class="summary-card"><div class="label">Total Anggaran Pendapatan</div><div class="value" style="color:#10b981">${rp(totalAnggP)}</div><div class="sub">Realisasi: ${rp(totalRealP)} (${pctP}%)</div></div>
+        <div class="summary-card"><div class="label">Total Anggaran Belanja</div><div class="value" style="color:#f43f5e">${rp(totalAnggB)}</div><div class="sub">Realisasi: ${rp(totalRealB)} (${pctB}%)</div></div>
+        <div class="summary-card"><div class="label">Surplus/Defisit Anggaran</div><div class="value" style="color:#3b82f6">${rp(totalAnggP-totalAnggB)}</div><div class="sub">Tahun Anggaran ${data.tahun}</div></div>
+        <div class="summary-card"><div class="label">Realisasi Keseluruhan</div><div class="value" style="color:#f59e0b">${(((totalRealP+totalRealB)/(totalAnggP+totalAnggB))*100).toFixed(1)}%</div><div class="sub"><div class="progress-bar"><div class="progress-fill" style="width:${(((totalRealP+totalRealB)/(totalAnggP+totalAnggB))*100)}%;background:linear-gradient(90deg,#f59e0b,#10b981)"></div></div></div></div>`;
+
+      const renderRows = (items, tbId, color) => {
+        document.getElementById(tbId).innerHTML = items.map(i => {
+          const pct = ((i.realisasi/i.anggaran)*100).toFixed(1);
+          return `<tr><td>${i.sumber||i.bidang}</td><td>${rp(i.anggaran)}</td><td>${rp(i.realisasi)}</td><td><span class="persen" style="color:${parseFloat(pct)>75?'#10b981':parseFloat(pct)>50?'#f59e0b':'#f43f5e'}">${pct}%</span><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div></td></tr>`;
+        }).join('') + `<tr style="font-weight:700;background:var(--bg-page)"><td>TOTAL</td><td>${rp(items.reduce((s,i)=>s+i.anggaran,0))}</td><td>${rp(items.reduce((s,i)=>s+i.realisasi,0))}</td><td><span class="persen" style="color:var(--primary)">${((items.reduce((s,i)=>s+i.realisasi,0)/items.reduce((s,i)=>s+i.anggaran,0))*100).toFixed(1)}%</span></td></tr>`;
+      };
+      renderRows(data.pendapatan, 'tbPendapatan', '#10b981');
+      renderRows(data.belanja, 'tbBelanja', '#f43f5e');
+
+      const allItems = [...data.pendapatan.map(i=>({label:i.sumber,...i})),...data.belanja.map(i=>({label:i.bidang,...i}))];
+      new Chart(document.getElementById('chartAPB'),{type:'bar',data:{labels:allItems.map(i=>i.label),datasets:[{label:'Anggaran',data:allItems.map(i=>i.anggaran),backgroundColor:'rgba(59,130,246,0.7)',borderRadius:4},{label:'Realisasi',data:allItems.map(i=>i.realisasi),backgroundColor:'rgba(16,185,129,0.7)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{ticks:{callback:v=>rp(v)},grid:{color:'#f1f5f9'}},x:{ticks:{font:{size:9}}}}}});
+
+      new Chart(document.getElementById('chartTrend'),{type:'line',data:{labels:data.historis.map(h=>h.tahun),datasets:[{label:'Pendapatan',data:data.historis.map(h=>h.pendapatan),borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.1)',fill:true,tension:.4},{label:'Belanja',data:data.historis.map(h=>h.belanja),borderColor:'#f43f5e',backgroundColor:'rgba(244,63,94,0.1)',fill:true,tension:.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{ticks:{callback:v=>rp(v)}}}}});
+    }
+    init();
+  </script>
+</body>
+</html>

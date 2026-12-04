@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Produk Hukum - Desa Gunungwangi</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  
+  <style>
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .topbar {
+      background: var(--bg-surface-header);
+      padding: 0.9rem 1.75rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar a {
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .topbar a:hover { opacity: 0.85; }
+
+    .hero-section {
+      background: var(--bg-surface-header);
+      padding: 2.75rem 1.5rem 4.25rem;
+      text-align: center;
+      color: #ffffff;
+    }
+    .hero-section h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      color: #ffffff;
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .hero-section p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: -2.25rem auto 3rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .filter-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-color);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-box i {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.68rem 1rem 0.68rem 2.45rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      color: var(--text-heading);
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .filter-select {
+      padding: 0.68rem 1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      font-family: inherit;
+      color: var(--text-heading);
+      min-width: 200px;
+      outline: none;
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: var(--bg-subtle);
+      padding: 0.9rem 1.25rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-color);
+    }
+    td {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover { background: var(--bg-subtle); }
+
+    .badge-jenis {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .text-tentang { font-weight: 500; color: var(--text-heading); line-height: 1.5; }
+
+    .action-buttons { display: flex; gap: 0.45rem; justify-content: center; align-items: center; flex-wrap: nowrap; }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--primary-solid);
+      color: white;
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-download.icon-only { padding: 0.48rem; }
+    .btn-download:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .empty-state { padding: 3rem; text-align: center; color: var(--text-muted); }
+    .empty-state i { font-size: 2.5rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+    /* BOOK / DOCUMENT MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .book-container {
+      width: 100%;
+      max-width: 800px;
+      height: 90vh;
+      background: #fdfbf7; /* Warna kertas */
+      border-radius: 4px;
+      box-shadow: 
+        -5px 0 10px rgba(0,0,0,0.1),
+        10px 15px 25px rgba(0,0,0,0.2),
+        inset 5px 0 15px rgba(0,0,0,0.02); /* Efek lengkungan buku */
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
+    }
+    .modal-overlay.active .book-container {
+      transform: translateY(0) scale(1);
+    }
+    
+    /* Efek jilid buku di sisi kiri */
+    .book-container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 30px;
+      background: linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 20%, transparent 100%);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .book-header {
+      padding: 1.5rem 2rem 1.5rem 3rem;
+      border-bottom: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.5);
+    }
+    .book-header h3 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+    }
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .btn-close:hover { color: #ef4444; }
+
+    .book-content {
+      padding: 3rem 4rem;
+      overflow-y: auto;
+      flex: 1;
+      font-family: 'Times New Roman', Times, serif; /* Font resmi dokumen */
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #1e293b;
+      text-align: justify;
+      background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(0,0,0,0.04) 31px, rgba(0,0,0,0.04) 32px);
+      background-attachment: local;
+    }
+    
+    .book-content .doc-title {
+      text-align: center;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    
+    /* Scrollbar standar untuk dokumen */
+    .book-content {
+      --sb-thumb: #94a3b8;
+      --sb-track: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sb-thumb) var(--sb-track);
+    }
+    @supports not (scrollbar-color: auto) {
+      .book-content { scrollbar-width: auto; }
+      .book-content::-webkit-scrollbar { width: 6px; }
+      .book-content::-webkit-scrollbar-track { background: var(--sb-track); }
+      .book-content::-webkit-scrollbar-thumb { background: var(--sb-thumb); border-radius: 10px; }
+    }
+    @media (max-width: 700px) {
+      .filter-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: .85rem; }
+      .filter-card .search-box, .filter-card .filter-select { min-width: 0; width: 100%; }
+      .filter-card :is(input, select) { min-height: 44px; font-size: 1rem; }
+      .table-card { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+      .table-card thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .table-card table, .table-card tbody { display: block; }
+      .table-card tbody tr { display: grid; gap: .4rem; margin-bottom: .8rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
+      .table-card td { display: block; border: 0; padding: 0; overflow-wrap: break-word; }
+      .table-card .text-tentang { font-size: 1rem; font-weight: 650; }
+      .table-card .badge-jenis { white-space: normal; }
+      .table-card td[data-label]::before { content: attr(data-label) " "; color: var(--text-secondary); }
+      .table-card .action-buttons { justify-content: flex-start; padding-top: .5rem; }
+      .action-buttons :is(a, button) { min-height: 44px; min-width: 44px; }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a>
+  </div>
+
+  <div class="hero-section">
+    <h1><i class="ti ti-scale"></i> Produk Hukum Desa</h1>
+    <p>Dokumen Peraturan Desa (Perdes), Peraturan Kepala Desa, dan Keputusan Kepala Desa Gunungwangi yang dapat diakses oleh publik.</p>
+  </div>
+
+  <div class="container">
+    <div class="filter-card">
+      <div class="search-box">
+        <i class="ti ti-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari berdasarkan nomor atau tentang..." onkeyup="filterData()">
+      </div>
+      <select class="filter-select" id="jenisFilter" onchange="filterData()">
+        <option value="">Semua Jenis</option>
+        <!-- Options loaded via JS -->
+      </select>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis Produk Hukum</th>
+            <th>Nomor & Tahun</th>
+            <th>Tentang</th>
+            <th>Tanggal Ditetapkan</th>
+            <th style="text-align: center;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="dataList">
+          <tr><td colspan="5" class="empty-state">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BOOK MODAL -->
+  <div class="modal-overlay" id="bookModal" onclick="closeBook(event)">
+    <div class="book-container" onclick="event.stopPropagation()">
+      <div class="book-header">
+        <h3 id="bookTitle"><i class="ti ti-file-text"></i> Dokumen Produk Hukum</h3>
+        <button class="btn-close" onclick="closeBook()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="book-content" id="bookText">
+        <!-- Text loaded via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allData = [];
+
+    async function loadData() {
+      try {
+        const res = await fetch('/api/hukum');
+        const data = await res.json();
+        if (data.status === 'success') {
+          allData = data.data;
+          populateFilterOptions();
+          renderTable(allData);
+        }
+      } catch (err) {
+        console.error('Error loading data:', err);
+        document.getElementById('dataList').innerHTML = '<tr><td colspan="5" class="empty-state"><i class="ti ti-alert-circle"></i><br>Gagal memuat data</td></tr>';
+      }
+    }
+
+    function populateFilterOptions() {
+      const jenisSet = new Set(allData.map(item => item.jenis));
+      const select = document.getElementById('jenisFilter');
+      jenisSet.forEach(jenis => {
+        const option = document.createElement('option');
+        option.value = jenis;
+        option.textContent = jenis;
+        select.appendChild(option);
+      });
+    }
+
+    function filterData() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const jenis = document.getElementById('jenisFilter').value;
+
+      const filtered = allData.filter(item => {
+        const matchSearch = item.nomor.toLowerCase().includes(search) || item.tentang.toLowerCase().includes(search);
+        const matchJenis = jenis === '' || item.jenis === jenis;
+        return matchSearch && matchJenis;
+      });
+
+      renderTable(filtered);
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById('dataList');
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><i class="ti ti-search-off"></i><br>Tidak ada data yang ditemukan</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.map(item => {
+        const dateObj = new Date(item.tanggal);
+        const dateStr = !isNaN(dateObj) ? dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : item.tanggal;
+        
+        return `
+          <tr>
+            <td><span class="badge-jenis"><i class="ti ti-file-certificate"></i> ${item.jenis}</span></td>
+            <td data-label="Nomor"><strong>${item.nomor}</strong></td>
+            <td class="text-tentang">${item.tentang}</td>
+            <td data-label="Ditetapkan">${dateStr}</td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-download" onclick="openBook(${item.id})" style="background: #0ea5e9;">
+                  <i class="ti ti-book"></i> Lihat
+                </button>
+                <a href="${item.file}" class="btn-download icon-only" target="_blank" title="Unduh File">
+                  <i class="ti ti-download"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal Functions
+    function openBook(id) {
+      const item = allData.find(d => d.id === id);
+      if (!item) return;
+      
+      document.getElementById('bookTitle').innerHTML = `<i class="ti ti-file-text"></i> ${item.jenis} No. ${item.nomor}`;
+      
+      // Jika ada file PDF riil, tampilkan PDF via iframe. Jika tidak, buat dummy text legal
+      let contentHtml = '';
+      
+      if (item.file && item.file !== '#') {
+        contentHtml = `
+          <div style="width: 100%; height: 100%; display: flex; flex-direction: column;">
+            <iframe src="${item.file}#toolbar=0" width="100%" height="100%" style="border: none; flex-grow: 1;">
+              Browser Anda tidak mendukung iframe PDF. Silakan unduh file untuk melihatnya.
+            </iframe>
+          </div>
+        `;
+        document.getElementById('bookText').style.padding = '0'; // Hilangkan padding agar PDF full
+      } else {
+        document.getElementById('bookText').style.padding = '3rem 4rem'; // Kembalikan padding untuk teks
+        contentHtml = item.konten || `
+          <div class="doc-title">
+            KEPUTUSAN KEPALA DESA GUNUNGWANGI<br>
+            KECAMATAN ARGAPURA KABUPATEN MAJALENGKA<br>
+            NOMOR: ${item.nomor}<br><br>
+            TENTANG<br>
+            ${item.tentang.toUpperCase()}
+          </div>
+          <br>
+          <strong>DENGAN RAHMAT TUHAN YANG MAHA ESA</strong><br>
+          <strong>KEPALA DESA GUNUNGWANGI,</strong><br><br>
+          <strong>Menimbang:</strong><br>
+          a. bahwa untuk melaksanakan ketentuan peraturan perundang-undangan yang lebih tinggi, perlu menetapkan peraturan di tingkat desa;<br>
+          b. bahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a, perlu menetapkan ${item.jenis} tentang ${item.tentang};<br><br>
+          <strong>Mengingat:</strong><br>
+          1. Undang-Undang Nomor 6 Tahun 2014 tentang Desa;<br>
+          2. Peraturan Pemerintah Nomor 43 Tahun 2014 tentang Peraturan Pelaksanaan Undang-Undang Nomor 6 Tahun 2014 tentang Desa;<br>
+          3. Peraturan Daerah Kabupaten Majalengka terkait Pemerintahan Desa;<br><br>
+          <div style="text-align:center; font-weight:bold; margin: 2rem 0;">MEMUTUSKAN:</div>
+          <strong>Menetapkan:</strong> ${item.jenis.toUpperCase()} TENTANG ${item.tentang.toUpperCase()}.<br><br>
+          <strong>BAB I<br>KETENTUAN UMUM</strong><br><br>
+          <strong>Pasal 1</strong><br>
+          Dalam peraturan ini yang dimaksud dengan Desa adalah kesatuan masyarakat hukum yang memiliki batas wilayah yang berwenang untuk mengatur dan mengurus urusan pemerintahan.<br><br>
+          <strong>Pasal 2</strong><br>
+          Peraturan ini mulai berlaku pada tanggal diundangkan. Agar setiap orang mengetahuinya, memerintahkan pengundangan peraturan ini dengan penempatannya dalam Lembaran Desa Gunungwangi.<br><br>
+          <br><br>
+          <div style="display:flex; justify-content: flex-end; text-align:center; margin-top: 2rem;">
+            <div>
+              Ditetapkan di Gunungwangi<br>
+              pada tanggal ${new Date(item.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}<br><br>
+              <strong>KEPALA DESA GUNUNGWANGI</strong><br>
+              <br><br><br>
+              <strong>( TTD )</strong>
+            </div>
+          </div>
+        `;
+      }
+      
+      document.getElementById('bookText').innerHTML = contentHtml;
+      document.getElementById('bookModal').classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+
+    function closeBook(e) {
+      if (e && e.target !== e.currentTarget) return; // Prevent closing when clicking inside book
+      document.getElementById('bookModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.onload = loadData;
+  </script>
+</body>
+</html>

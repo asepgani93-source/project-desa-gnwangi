@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Cek Bansos - Desa Gunungwangi</title>
+  <meta name="description" content="Portal Transparansi Bantuan Sosial Desa Gunungwangi">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+
+  <style>
+    body {
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .topbar {
+      background: var(--bg-surface-header);
+      padding: 0.9rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-md);
+      gap: 0.75rem;
+    }
+
+    .topbar a {
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .topbar a:hover { opacity: 0.85; }
+    .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
+
+    .hero {
+      background: linear-gradient(rgba(20, 83, 45, 0.86), rgba(20, 83, 45, 0.94)), url('images/hero-bg.png');
+      background-size: cover;
+      background-position: center;
+      padding: 3.5rem 1.5rem 4.75rem;
+      text-align: center;
+      color: white;
+    }
+    [data-theme="dark"] .hero {
+      background: linear-gradient(rgba(24, 24, 27, 0.9), rgba(18, 18, 20, 0.96)), url('images/hero-bg.png');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      margin-bottom: 0.65rem;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .search-container {
+      max-width: 720px;
+      margin: -2.4rem auto 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 1.75rem;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-title {
+      text-align: center;
+      margin-bottom: 1.15rem;
+      font-size: 1.15rem;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .search-title i { color: var(--primary); }
+
+    .search-form { display: flex; gap: 0.85rem; }
+
+    .search-input {
+      flex: 1;
+      padding: 0.9rem 1.25rem;
+      font-size: 1.02rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      color: var(--text-heading);
+      font-family: var(--font-mono);
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .btn-search {
+      background: var(--primary-solid);
+      color: white;
+      border: none;
+      padding: 0 1.6rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    .btn-search:hover { background: var(--primary-dark); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+
+    .spinner {
+      display: inline-block;
+      width: 2rem;
+      height: 2rem;
+      border: 3px solid var(--primary-soft);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-container { text-align: center; padding: 2.5rem; display: none; }
+    .result-container { margin-top: 1.5rem; display: none; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .alert {
+      padding: 1.25rem 1.4rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+    .alert-icon { font-size: 1.45rem; flex-shrink: 0; }
+    .alert-content h4 { margin-bottom: 0.25rem; color: inherit; }
+    .alert-error { background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.28); color: #b91c1c; }
+    [data-theme="dark"] .alert-error { background: rgba(248, 113, 113, 0.14); color: #fecaca; }
+    .alert-success { background: rgba(22, 101, 52, 0.08); border: 1px solid rgba(22, 101, 52, 0.28); color: #166534; }
+    [data-theme="dark"] .alert-success { background: rgba(74, 222, 128, 0.12); color: #bbf7d0; }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      background: var(--primary-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .profile-info { flex: 1; }
+    .profile-name { font-size: 1.35rem; margin-bottom: 0.2rem; }
+    .profile-nik { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.96rem; margin-bottom: 0.4rem; }
+    .profile-address { font-size: 0.9rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem; }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-heading);
+    }
+    .section-title i { color: var(--primary); }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .program-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .program-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .program-header { padding: 1.25rem 1.4rem; color: white; display: flex; align-items: center; gap: 0.9rem; }
+    .program-icon { width: 44px; height: 44px; background: rgba(255, 255, 255, 0.2); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .program-title { font-size: 1.1rem; margin-bottom: 0.1rem; color: #ffffff; }
+    .program-subtitle { font-size: 0.82rem; color: rgba(255, 255, 255, 0.88); }
+    .program-body { padding: 1.25rem 1.4rem; }
+
+    .info-list { list-style: none; }
+    .info-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px dashed var(--border-color); }
+    .info-item:last-child { border-bottom: none; }
+    .info-label { color: var(--text-secondary); font-size: 0.86rem; display: flex; align-items: center; gap: 0.45rem; }
+    .info-value { font-weight: 600; text-align: right; color: var(--text-heading); font-size: 0.88rem; }
+
+    .prog-bar-wrap { margin-top: 0.85rem; }
+    .prog-bar-head { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.35rem; font-weight: 600; }
+    .prog-bar-track { height: 7px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
+    .prog-bar-fill { height: 100%; border-radius: 999px; background: var(--primary-solid); transition: width 0.5s ease; }
+
+    .status-badge { display: inline-block; padding: 0.22rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .status-badge.belum { background: #fef3c7; color: #b45309; }
+    .status-badge.sudah { background: #dcfce7; color: #15803d; }
+    .status-badge.kembali { background: #fee2e2; color: #dc2626; }
+    [data-theme="dark"] .status-badge.belum { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+    [data-theme="dark"] .status-badge.sudah { background: rgba(74, 222, 128, 0.16); color: #86efac; }
+    [data-theme="dark"] .status-badge.kembali { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+
+    .stats-section { margin-top: 2.5rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1.25rem; }
+    .stat-card { background: var(--bg-card); padding: 1.6rem 1.35rem; border-radius: var(--radius-xl); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); text-align: center; }
+    .stat-icon { width: 54px; height: 54px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 0.85rem; }
+    .stat-value { font-size: 2.15rem; font-weight: 800; color: var(--text-heading); line-height: 1.1; margin-bottom: 0.35rem; font-family: var(--font-heading); font-variant-numeric: tabular-nums; }
+    .stat-label { color: var(--text-secondary); font-size: 0.88rem; }
+
+    .footer { background: var(--bg-dark); color: var(--text-muted); text-align: center; padding: 1.75rem; margin-top: 3rem; border-top: 1px solid var(--border-color); font-size: 0.86rem; }
+
+    @media (max-width: 768px) {
+      .search-form { flex-direction: column; }
+      .btn-search { width: 100%; justify-content: center; padding: 0.9rem; }
+      .profile-card { flex-direction: column; text-align: center; gap: 1rem; }
+      .profile-address { justify-content: center; }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a>
+    <span><i class="ti ti-building-bank"></i> Desa Gunungwangi</span>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1 class="hero-title"><i class="ti ti-search" style="margin-right: 0.5rem"></i> Cek Penerima Bansos</h1>
+    <p class="hero-subtitle">Portal Transparansi Penyaluran Bantuan Sosial Desa Gunungwangi. Masukkan NIK Anda untuk
+      mengecek status kepesertaan berbagai program bantuan sosial.</p>
+  </header>
+
+  <!-- Search Box -->
+  <div class="search-container">
+    <h2 class="search-title"><i class="ti ti-id"></i> Pencarian Data Penerima</h2>
+    <form class="search-form" id="searchForm">
+      <input type="text" id="nikInput" class="search-input" placeholder="Masukkan 16 Digit NIK KTP Anda" maxlength="16"
+        pattern="[0-9]{16}" required autocomplete="off">
+      <button type="submit" class="btn-search" id="searchBtn">
+        <i class="ti ti-search"></i> Cek NIK
+      </button>
+    </form>
+    <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:1rem;">
+      <i class="ti ti-lock"></i> NIK akan disamarkan pada hasil pencarian demi privasi data.
+    </p>
+  </div>
+
+  <div class="container">
+
+    <!-- Loading -->
+    <div class="loading-container" id="loadingState">
+      <div class="spinner"></div>
+      <p style="margin-top:1rem; color:var(--text-muted)">Mencari data ke server...</p>
+    </div>
+
+    <!-- Result Area -->
+    <div class="result-container" id="resultArea"></div>
+
+    <!-- Statistik Section -->
+    <div class="stats-section">
+      <div
+        style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.5rem;">
+        <h2 class="section-title" style="margin-bottom:0;"><i class="ti ti-chart-bar"></i> Transparansi Penyaluran Tahun
+          2026</h2>
+        <a href="/admin" id="btnAdminBansos"
+          style="display:none;background:var(--primary);color:#fff;padding:0.5rem 1rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85rem;"><i
+            class="ti ti-settings"></i> Kelola Bansos (Admin)</a>
+      </div>
+      <p style="color:var(--text-muted); margin-bottom: 2rem;">Rekapitulasi data penerima bantuan sosial di Desa
+        Gunungwangi dari berbagai program.</p>
+
+      <div class="stats-grid" id="statsGrid">
+        <!-- Dimuat dari API -->
+        <div class="stat-card">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:2.5rem;"><i class="ti ti-packages"></i> Rincian Program Bantuan Aktif
+      </h3>
+      <div class="program-grid" id="programListGrid"></div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Desa Gunungwangi. Transparansi Bantuan Sosial Berbasis Data Terpadu.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStats();
+      loadProgramsList();
+      fetch('/api/auth/status').then(r => r.json()).then(a => {
+        if (a.loggedIn && a.user && (a.user.role === 'admin' || a.user.role === 'operator')) {
+          document.getElementById('btnAdminBansos').style.display = 'inline-flex';
+        }
+      }).catch(() => { });
+
+      const nikInput = document.getElementById('nikInput');
+      nikInput.addEventListener('input', () => {
+        nikInput.value = nikInput.value.replace(/\D/g, '').slice(0, 16);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const qNik = (params.get('nik') || '').replace(/\D/g, '');
+      if (qNik.length === 16) {
+        nikInput.value = qNik;
+        cekBansos(qNik);
+      }
+
+      const form = document.getElementById('searchForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nik = nikInput.value.trim();
+        if (nik.length === 16) {
+          cekBansos(nik);
+        } else if (window.DesaUI) {
+          window.DesaUI.toast('NIK harus terdiri dari tepat 16 digit angka.', 'warn');
+        } else {
+          alert('NIK harus 16 digit angka!');
+        }
+      });
+    });
+
+    // Helper functions
+    const formatCurrency = (val) => val; // API returns string like "Rp 300.000/bulan"
+
+    function getStatusBadgeClass(status) {
+      if (status === 'Sudah Disalurkan') return 'sudah';
+      if (status === 'Dikembalikan') return 'kembali';
+      return 'belum';
+    }
+
+    async function cekBansos(nik) {
+      const resultArea = document.getElementById('resultArea');
+      const loadingState = document.getElementById('loadingState');
+      const searchBtn = document.getElementById('searchBtn');
+
+      // Reset state
+      resultArea.style.display = 'none';
+      loadingState.style.display = 'block';
+      searchBtn.disabled = true;
+      searchBtn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Mencari...';
+
+      try {
+        const response = await fetch(`/api/bansos/cek?nik=${nik}`);
+        const result = await response.json();
+
+        loadingState.style.display = 'none';
+        resultArea.style.display = 'block';
+
+        if (result.status === 'success') {
+          renderSuccess(result.data);
+        } else if (result.status === 'not_found') {
+          renderNotFound(nik);
+        } else {
+          renderError(result.message);
+        }
+      } catch (error) {
+        loadingState.style.display = 'none';
+        resultArea.style.display = 'block';
+        renderError('Gagal terhubung ke server. Silakan coba beberapa saat lagi.');
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.innerHTML = '<i class="ti ti-search"></i> Cek NIK';
+      }
+    }
+
+    function renderSuccess(data) {
+      const resultArea = document.getElementById('resultArea');
+
+      let html = `
+        <div class="alert alert-success">
+          <i class="ti ti-circle-check alert-icon"></i>
+          <div class="alert-content">
+            <h4>Data Ditemukan!</h4>
+            <p>NIK <strong>${data.nik}</strong> terdaftar sebagai penerima manfaat di <strong>${data.total_program} program</strong> bantuan sosial.</p>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-avatar"><i class="ti ti-user"></i></div>
+          <div class="profile-info">
+            <h3 class="profile-name">${data.nama}</h3>
+            <div class="profile-nik"><i class="ti ti-id" style="font-size:0.9em"></i> ${data.nik}</div>
+            <div class="profile-address">
+              <i class="ti ti-map-pin"></i> 
+              ${data.alamat ? data.alamat : '-'}, RT ${data.rt || '-'} / RW ${data.rw || '-'}, Desa Gunungwangi
+            </div>
+          </div>
+        </div>
+        
+        <h3 class="section-title"><i class="ti ti-packages"></i> Rincian Bantuan yang Diterima</h3>
+        <div class="program-grid">
+      `;
+
+      data.programs.forEach(p => {
+        html += `
+          <div class="program-card">
+            <div class="program-header" style="background-color: ${p.warna || 'var(--primary)'}">
+              <div class="program-icon"><i class="ti ${p.icon || 'ti-package'}"></i></div>
+              <div>
+                <h4 class="program-title">${p.singkatan}</h4>
+                <div class="program-subtitle">${p.sumber_dana}</div>
+              </div>
+            </div>
+            <div class="program-body">
+              <ul class="info-list">
+                <li class="info-item">
+                  <div class="info-label"><i class="ti ti-coins"></i> Besaran</div>
+                  <div class="info-value">${p.besaran}</div>
+                </li>
+                <li class="info-item">
+                  <div class="info-label"><i class="ti ti-calendar-event"></i> Periode</div>
+                  <div class="info-value">${p.periode}</div>
+                </li>
+                <li class="info-item">
+                  <div class="info-label"><i class="ti ti-truck-delivery"></i> Status</div>
+                  <div class="info-value">
+                    <span class="status-badge ${getStatusBadgeClass(p.status_penyaluran)}">
+                      ${p.status_penyaluran}
+                    </span>
+                  </div>
+                </li>
+                ${p.tanggal_penyaluran ? `
+                <li class="info-item">
+                  <div class="info-label"><i class="ti ti-calendar-check"></i> Tgl Salur</div>
+                  <div class="info-value">${new Date(p.tanggal_penyaluran).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+                </li>` : ''}
+              </ul>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      resultArea.innerHTML = html;
+
+      // Scroll to result smoothly
+      resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderNotFound(nik) {
+      const resultArea = document.getElementById('resultArea');
+      const masked = nik.substring(0, 6) + '******' + nik.substring(nik.length - 4);
+      resultArea.innerHTML = `
+        <div class="alert alert-error">
+          <i class="ti ti-alert-circle alert-icon"></i>
+          <div class="alert-content">
+            <h4>Data Tidak Ditemukan</h4>
+            <p>Maaf, NIK <strong>${masked}</strong> tidak terdaftar sebagai penerima bantuan sosial apapun pada periode saat ini.</p>
+            <p style="margin-top:0.5rem; font-size:0.9rem;">Jika Anda merasa berhak namun tidak terdaftar, silakan hubungi Kasi Kesejahteraan (Kesra) di Kantor Desa Gunungwangi untuk pengajuan DTKS baru.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderError(message) {
+      const resultArea = document.getElementById('resultArea');
+      resultArea.innerHTML = `
+        <div class="alert alert-error">
+          <i class="ti ti-wifi-off alert-icon"></i>
+          <div class="alert-content">
+            <h4>Terjadi Kesalahan</h4>
+            <p>${message}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadStats() {
+      try {
+        const response = await fetch('/api/bansos/stats');
+        const res = await response.json();
+
+        if (res.status === 'success') {
+          const stats = res.data;
+          const grid = document.getElementById('statsGrid');
+
+          grid.innerHTML = `
+            <div class="stat-card">
+              <div class="stat-icon"><i class="ti ti-users"></i></div>
+              <div class="stat-value">${stats.total_penerima_unik}</div>
+              <div class="stat-label">Keluarga Penerima Manfaat</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="ti ti-packages"></i></div>
+              <div class="stat-value">${stats.per_program.length}</div>
+              <div class="stat-label">Program Bantuan Aktif</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="ti ti-truck-delivery"></i></div>
+              <div class="stat-value">${stats.persen_penyaluran}%</div>
+              <div class="stat-label">Tingkat Penyaluran Bansos</div>
+            </div>
+          `;
+        }
+      } catch (err) {
+        console.error('Gagal memuat statistik bansos');
+      }
+    }
+
+    async function loadProgramsList() {
+      try {
+        const res = await fetch('/api/bansos/programs');
+        const json = await res.json();
+        if (json.status === 'success' && Array.isArray(json.data)) {
+          document.getElementById('programListGrid').innerHTML = json.data.map(p => {
+            const total = Number(p.total_penerima || 0);
+            const salur = Number(p.sudah_disalurkan || 0);
+            const pct = total > 0 ? Math.round((salur / total) * 100) : 0;
+            return `
+            <div class="program-card">
+              <div class="program-header" style="background-color: ${p.warna || 'var(--primary-solid)'}">
+                <div class="program-icon"><i class="ti ${p.icon || 'ti-heart-handshake'}"></i></div>
+                <div>
+                  <h4 class="program-title">${p.singkatan || p.nama_program}</h4>
+                  <div class="program-subtitle">${p.sumber_dana || 'Pemerintah'}</div>
+                </div>
+              </div>
+              <div class="program-body">
+                <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem;">${p.nama_program}</p>
+                <ul class="info-list">
+                  <li class="info-item"><div class="info-label">Besaran</div><div class="info-value">${p.besaran || '-'}</div></li>
+                  <li class="info-item"><div class="info-label">Penerima</div><div class="info-value">${salur} / ${total} KPM</div></li>
+                </ul>
+                <div class="prog-bar-wrap">
+                  <div class="prog-bar-head"><span>Realisasi Penyaluran</span><span>${pct}%</span></div>
+                  <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${pct}%"></div></div>
+                </div>
+              </div>
+            </div>
+          `;
+          }).join('');
+        }
+      } catch (err) { }
+    }
+  </script>
+</body>
+
+</html>

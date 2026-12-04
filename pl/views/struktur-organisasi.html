@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Struktur Organisasi - Desa Gunungwangi</title>
+  <meta name="description" content="Struktur Organisasi dan Perangkat Pemerintah Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body { background: var(--bg-page); color: var(--text-primary); }
+    .topbar { background: var(--bg-surface-header); padding: 0.85rem 1.75rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; z-index: 100; }
+    [data-theme="dark"] .topbar { background: #18181b; border-bottom-color: var(--border-color); }
+    .topbar a, .topbar-btn { color: #ffffff; font-family: var(--font-heading); font-weight: 600; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.75rem; border-radius: var(--radius-sm); background: transparent; border: none; cursor: pointer; transition: var(--transition); }
+    .topbar a:hover, .topbar-btn:hover, .topbar-nav a.active { background: rgba(255,255,255,0.16); color: #ffffff; }
+    .topbar-nav { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+
+    .hero-sub { background: var(--bg-surface-header); color: #ffffff; padding: 2.75rem 1.5rem 4.75rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    [data-theme="dark"] .hero-sub { background: #18181b; border-bottom-color: var(--border-color); }
+    .hero-sub h1 { color: #ffffff; font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 0.45rem; display: inline-flex; align-items: center; gap: 0.55rem; }
+    .hero-sub p { color: rgba(255,255,255,0.85); max-width: 640px; margin: 0 auto; font-size: 0.95rem; }
+
+    .sub-shell { max-width: 1120px; margin: -2.5rem auto 3.5rem; padding: 0 1.25rem; position: relative; z-index: 10; }
+    .org-card-wrap { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); margin-bottom: 1.75rem; overflow: hidden; }
+    .org-card-header { background: var(--bg-surface-header); color: #ffffff; padding: 1rem 1.5rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 0.55rem; border-bottom: 1px solid var(--border-color); }
+    .org-card-header i { color: #86efac; }
+    .org-card-body { padding: 1.65rem; }
+
+    /* Visual Hierarchy Tree */
+    .org-tree { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+    .org-tier-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); background: var(--primary-soft); padding: 0.25rem 0.8rem; border-radius: 999px; }
+    .org-connector { width: 2px; height: 22px; background: var(--border-strong); }
+    .org-row { display: grid; gap: 1rem; width: 100%; }
+    .org-row.cols-1 { grid-template-columns: minmax(0, 320px); justify-content: center; }
+    .org-row.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+
+    .official-card { background: var(--bg-page); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.25rem 1rem; text-align: center; transition: var(--transition); display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+    .official-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .official-card.lead { border-color: var(--primary-solid); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+
+    .official-photo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid var(--border-color); background: var(--bg-subtle); }
+    .official-card.lead .official-photo { width: 108px; height: 108px; border-color: var(--primary-solid); }
+    .official-name { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; color: var(--text-heading); }
+    .official-role { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 0.2rem 0.7rem; border-radius: 999px; }
+    .official-nipd { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+    .official-duty { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; margin-top: 0.2rem; }
+
+    @media (max-width: 768px) { .topbar { padding: 0.75rem 1rem; } .topbar-nav a span { display: none; } }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a>
+    <nav class="topbar-nav">
+      <a href="/sejarah-visi-misi"><i class="ti ti-history"></i> <span>Sejarah &amp; Visi Misi</span></a>
+      <a href="/struktur-organisasi" class="active"><i class="ti ti-hierarchy-3"></i> <span>Struktur Organisasi</span></a>
+      <a href="/gambaran-umum"><i class="ti ti-info-circle"></i> <span>Gambaran Umum</span></a>
+      <a href="/idm"><i class="ti ti-chart-donut-3"></i> <span>Status IDM</span></a>
+      <button type="button" class="topbar-btn" id="themeToggle" aria-label="Ganti Tema"><i class="ti ti-moon"></i></button>
+    </nav>
+  </div>
+
+  <header class="hero-sub">
+    <h1><i class="ti ti-hierarchy-3"></i> Struktur Organisasi Pemerintah Desa</h1>
+    <p>Susunan pimpinan, sekretariat, pelaksana teknis, dan kewilayahan Pemerintah Desa Gunungwangi.</p>
+  </header>
+
+  <main class="sub-shell">
+    <section class="org-card-wrap">
+      <div class="org-card-header"><i class="ti ti-users-group"></i> Bagan Susunan Perangkat Desa Gunungwangi</div>
+      <div class="org-card-body">
+        <div class="org-tree">
+          <!-- Tingkat 1: Kepala Desa -->
+          <span class="org-tier-label">Pimpinan Pemerintahan Desa</span>
+          <div class="org-row cols-1">
+            <div class="official-card lead">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/syAb6_pamong_1785146045-1-166248.webp" alt="TATA WIHARTA" class="official-photo" loading="lazy">
+              <div class="official-name">TATA WIHARTA</div>
+              <div class="official-role">Kepala Desa</div>
+              <div class="official-nipd">NIPD: 19940805202308052013101</div>
+              <div class="official-duty">Memimpin penyelenggaraan pemerintahan, pembangunan, pembinaan, dan pemberdayaan masyarakat desa.</div>
+            </div>
+          </div>
+
+          <div class="org-connector" aria-hidden="true"></div>
+
+          <!-- Tingkat 2: Sekretaris Desa -->
+          <span class="org-tier-label">Sekretariat Desa</span>
+          <div class="org-row cols-1">
+            <div class="official-card">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/qFImk_pamong_1785146326-2-711244.webp" alt="EGI TEGUH NUGRAHA" class="official-photo" loading="lazy">
+              <div class="official-name">EGI TEGUH NUGRAHA</div>
+              <div class="official-role">Sekretaris Desa</div>
+              <div class="official-nipd">NIPD: 19920615202012052013102</div>
+              <div class="official-duty">Koordinasi pelaksanaan administrasi pemerintahan desa, keuangan, dan perencanaan.</div>
+            </div>
+          </div>
+
+          <div class="org-connector" aria-hidden="true"></div>
+
+          <!-- Tingkat 3: Kepala Urusan (Kaur) -->
+          <span class="org-tier-label">Kepala Urusan (Kaur)</span>
+          <div class="org-row cols-3">
+            <div class="official-card">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/FImkv_pamong_1785148524-3-265787.webp" alt="MAMAH KARNAMAH" class="official-photo" loading="lazy">
+              <div class="official-name">MAMAH KARNAMAH</div>
+              <div class="official-role">Kaur TU &amp; Umum</div>
+              <div class="official-nipd">NIPD: 19930420202204052013203</div>
+              <div class="official-duty">Ketatausahaan, surat-menyurat, arsip, inventaris aset, dan pelayanan umum kantor desa.</div>
+            </div>
+            <div class="official-card">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/XDraB_pamong_1785150614-4-857582.webp" alt="MUWAHIDIN" class="official-photo" loading="lazy">
+              <div class="official-name">MUWAHIDIN</div>
+              <div class="official-role">Kaur Keuangan</div>
+              <div class="official-nipd">NIPD: 19900615202308052013104</div>
+              <div class="official-duty">Pengelolaan administrasi keuangan APBDes, penatausahaan, dan pelaporan anggaran.</div>
+            </div>
+            <div class="official-card">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/UVIO3_pamong_1785150641-5-497580.webp" alt="ERIK SUNANTO" class="official-photo" loading="lazy">
+              <div class="official-name">ERIK SUNANTO</div>
+              <div class="official-role">Kaur Perencanaan</div>
+              <div class="official-nipd">NIPD: 19820703202012052013105</div>
+              <div class="official-duty">Penyusunan rencana anggaran, RPJMDes, RKPDes, dan evaluasi pelaksanaan program desa.</div>
+            </div>
+          </div>
+
+          <div class="org-connector" aria-hidden="true"></div>
+
+          <!-- Tingkat 4: Kepala Seksi (Kasi) & Kewilayahan -->
+          <span class="org-tier-label">Pelaksana Teknis (Kasi) &amp; Kewilayahan</span>
+          <div class="org-row cols-3">
+            <div class="official-card">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/b6qFI_pamong_1785150827-6-722766.webp" alt="MUHAMAD EKA LESMANA" class="official-photo" loading="lazy">
+              <div class="official-name">MUHAMAD EKA LESMANA</div>
+              <div class="official-role">Kasi Pemerintahan</div>
+              <div class="official-nipd">NIPD: 19970314202403052013112</div>
+              <div class="official-duty">Tata praja pemerintahan, administrasi kependudukan, pertanahan, dan ketenteraman warga.</div>
+            </div>
+            <div class="official-card">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/msyAb_pamong_1785151010-7-539136.webp" alt="M IRVAN LIAUNASRIF R" class="official-photo" loading="lazy">
+              <div class="official-name">M IRVAN LIAUNASRIF R</div>
+              <div class="official-role">Kasi Kesejahteraan</div>
+              <div class="official-nipd">NIPD: 19920125202309052013108</div>
+              <div class="official-duty">Pelaksanaan pembangunan sarana prasarana desa, pemberdayaan ekonomi, dan kesejahteraan sosial.</div>
+            </div>
+            <div class="official-card">
+              <img src="https://gunungwangi.desa.id/desa/upload/user_pict/syAb6_pamong_1785146045-1-166248.webp" alt="Kepala Dusun" class="official-photo" style="filter:grayscale(0.3);" loading="lazy">
+              <div class="official-name">KADUS WILAYAH</div>
+              <div class="official-role">Kepala Dusun / Blok</div>
+              <div class="official-nipd">Unsur Pelaksana Kewilayahan</div>
+              <div class="official-duty">Membantu Kepala Desa dalam pelaksanaan tugas pemerintahan dan pembinaan di wilayah dusun/blok.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function apply(s){
+        if(meta) meta.content = s || 'light dark';
+        const r = (s==='light'||s==='dark') ? s : (mql && mql.matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', r);
+        if(btn) btn.innerHTML = r==='dark' ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+      }
+      let cur = null; try{ cur = localStorage.getItem('theme'); }catch(_){}
+      apply(cur);
+      if(btn) btn.addEventListener('click', ()=>{
+        const target = document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+        const os = mql && mql.matches ? 'dark' : 'light';
+        try{ if(target===os){ localStorage.removeItem('theme'); apply(null); } else { localStorage.setItem('theme', target); apply(target); } }catch(_){ apply(target); }
+      });
+      if(mql && mql.addEventListener) mql.addEventListener('change', ()=>{ let s=null; try{s=localStorage.getItem('theme');}catch(_){} if(!s) apply(null); });
+      window.addEventListener('storage', e=>{ if(e.key==='theme') apply(e.newValue); });
+    })();
+  </script>
+</body>
+</html>

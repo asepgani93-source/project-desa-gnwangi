@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Data Penduduk - Desa Gunungwangi</title>
+  <meta name="description" content="Data Penduduk Desa Gunungwangi Kecamatan Argapura, Kabupaten Majalengka">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/cetak-penduduk.js" defer></script>
+
+  <style>
+    /* ========================================
+       DATA PENDUDUK — CLEAN TYPOGRAPHY & THEME
+       ======================================== */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+    /* ========== TOPBAR ========== */
+    .topbar {
+      background: var(--bg-surface-header);
+      color: #ffffff;
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    [data-theme="dark"] .topbar {
+      background: #18181b;
+      border-bottom-color: var(--border-color);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .topbar-brand img {
+      height: 36px;
+      width: auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    .topbar-brand-text h1 {
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .topbar-brand-text p {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 400;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .topbar-link {
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+
+    .topbar-link:hover, .topbar-link.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* ========== PAGE HEADER ========== */
+    .page-header {
+      background: var(--bg-surface-header);
+      padding: 2.25rem 2rem 4.25rem;
+      color: #ffffff;
+      position: relative;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="dark"] .page-header {
+      background: #18181b;
+      border-bottom-color: var(--border-color);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      text-align: left;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 0.9rem;
+    }
+
+    .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+    .breadcrumb a:hover { color: #ffffff; text-decoration: underline; }
+
+    .page-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 720px;
+      line-height: 1.55;
+      margin: 0;
+      text-align: left;
+    }
+
+    /* ========== STATS CARDS ========== */
+    .stats-section {
+      max-width: 1400px;
+      margin: -2.6rem auto 2rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 1180px) {
+      .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+      --stagger-time: 0.08s;
+      animation: fadeInUp 0.5s ease both;
+      opacity: 0;
+    }
+
+    @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+      .stat-card { animation-delay: calc(sibling-index() * var(--stagger-time)); }
+    }
+    @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+      .stat-card:nth-child(1) { animation-delay: 0.08s; }
+      .stat-card:nth-child(2) { animation-delay: 0.16s; }
+      .stat-card:nth-child(3) { animation-delay: 0.24s; }
+      .stat-card:nth-child(4) { animation-delay: 0.32s; }
+      .stat-card:nth-child(5) { animation-delay: 0.4s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stat-card { animation: none; opacity: 1; }
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.emerald { background: #dcfce7; color: #15803d; }
+    .stat-icon.teal { background: #ccfbf1; color: #0f766e; }
+    .stat-icon.rose { background: #ffe4e6; color: #be123c; }
+    .stat-icon.sage { background: #ecfccb; color: #4d7c0f; }
+    .stat-icon.amber { background: #fef3c7; color: #b45309; }
+
+    [data-theme="dark"] .stat-icon.emerald { background: rgba(74, 222, 128, 0.14); color: #4ade80; }
+    [data-theme="dark"] .stat-icon.teal { background: rgba(45, 212, 191, 0.14); color: #2dd4bf; }
+    [data-theme="dark"] .stat-icon.rose { background: rgba(251, 113, 133, 0.14); color: #fb7185; }
+    [data-theme="dark"] .stat-icon.sage { background: rgba(163, 230, 53, 0.14); color: #a3e635; }
+    [data-theme="dark"] .stat-icon.amber { background: rgba(251, 191, 36, 0.14); color: #fbbf24; }
+
+    .stat-info {
+      min-width: 0;
+    }
+
+    .stat-info h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.08rem, 1.45vw, 1.38rem);
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.25;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .stat-info p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin: 0.18rem 0 0;
+      line-height: 1.35;
+    }
+
+    /* ========== PAGE CONTAINER (FIXED FULL WIDTH) ========== */
+    .penduduk-page-container {
+      display: block !important;
+      width: 100% !important;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3.5rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* ========== CHART VISUALIZATIONS ========== */
+    .charts-section {
+      margin-bottom: 2rem;
+    }
+
+    .charts-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .charts-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .chart-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      gap: 0.5rem;
+    }
+
+    .chart-card-header h3 {
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .chart-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 50px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    .chart-card-full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 900px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-canvas-wrap {
+        height: 240px;
+      }
+    }
+
+    /* ========== FILTER BAR ========== */
+    .filter-bar {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-color);
+      animation: fadeInUp 0.6s ease 0.3s forwards;
+      opacity: 0;
+    }
+
+    .filter-bar-title {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: var(--transition);
+      background: var(--bg-page);
+      color: var(--text-heading);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .filter-select {
+      padding: 0.7rem 2.5rem 0.7rem 1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      background-color: var(--bg-page);
+      color: var(--text-heading);
+      cursor: pointer;
+      transition: var(--transition);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2371717a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .btn {
+      padding: 0.7rem 1.25rem;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary-solid);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ========== DATA TABLE ========== */
+    .table-wrapper {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      animation: fadeInUp 0.6s ease 0.5s forwards;
+      opacity: 0;
+    }
+
+    .table-header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .table-header-left h2 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .table-badge {
+      background: var(--primary-solid);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+    }
+
+    .table-header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 1020px;
+    }
+
+    thead {
+      background: var(--bg-subtle);
+    }
+
+    thead th {
+      padding: 0.72rem 0.65rem;
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg-subtle);
+    }
+
+    tbody tr {
+      transition: var(--transition);
+    }
+
+    tbody tr:hover td {
+      background: var(--bg-subtle);
+    }
+
+    tbody td {
+      padding: 0.62rem 0.65rem;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-card);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .td-no {
+      font-weight: 600;
+      color: var(--text-secondary);
+      width: 44px;
+      text-align: center;
+    }
+
+    .td-nik {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .td-nama {
+      font-weight: 600;
+      color: var(--text-heading);
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .td-pekerjaan {
+      max-width: 155px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    thead th.th-aksi {
+      text-align: center;
+      position: sticky;
+      right: 0;
+      z-index: 3;
+      width: 118px;
+      min-width: 118px;
+      box-shadow: -4px 0 8px rgba(0, 0, 0, 0.04);
+    }
+
+    tbody td.td-aksi {
+      text-align: center;
+      position: sticky;
+      right: 0;
+      z-index: 1;
+      width: 118px;
+      min-width: 118px;
+      padding: 0.5rem 0.6rem;
+      box-shadow: -4px 0 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .aksi-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .btn-act {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .btn-act:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-act-view { background: var(--primary-solid); }
+    .btn-act-edit { background: #d97706; }
+    .btn-act-del  { background: #dc2626; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge-lk {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .badge-pr {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .badge-agama {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-status {
+      background: #fef3c7;
+      color: #a16207;
+    }
+
+    [data-theme="dark"] .badge-lk { background: rgba(45, 212, 191, 0.16); color: #5eead4; }
+    [data-theme="dark"] .badge-pr { background: rgba(244, 114, 182, 0.16); color: #f9a8d4; }
+    [data-theme="dark"] .badge-agama { background: rgba(74, 222, 128, 0.16); color: #86efac; }
+    [data-theme="dark"] .badge-status { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+
+    /* ========== PAGINATION ========== */
+    .pagination-wrapper {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .pagination-info {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .pagination-info strong {
+      color: var(--text-heading);
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .page-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: var(--primary-solid);
+      color: #ffffff;
+      border-color: var(--primary-solid);
+    }
+
+    .page-btn.active {
+      background: var(--primary-solid);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-dots {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* ========== LOADING ========== */
+    .loading-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: color-mix(in oklab, var(--bg-card) 85%, transparent);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      border-radius: var(--radius-xl);
+    }
+
+    .loading-overlay.active { display: flex; }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .loading-text {
+      margin-left: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ========== EMPTY STATE ========== */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: var(--border-color);
+      margin-bottom: 1rem;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 0.5rem 1rem;
+      }
+
+      .topbar-nav .topbar-link span {
+        display: none;
+      }
+
+      .page-header {
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filter-row {
+        flex-direction: column;
+      }
+
+      .search-box {
+        min-width: 100%;
+      }
+
+      .filter-select {
+        width: 100%;
+      }
+
+      .table-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .pagination-wrapper {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card {
+        padding: 1rem;
+      }
+    }
+
+    /* ========== DETAIL MODAL ========== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border-radius: var(--radius-2xl);
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-xl);
+      animation: modalIn 0.3s ease;
+      overflow: hidden;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      background: var(--bg-surface-header);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,0.3); }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .detail-row {
+      display: flex;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-label {
+      width: 120px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    /* ========== PRINT STYLES ========== */
+    @media print {
+      /* Reset dasar */
+      * { box-shadow: none !important; text-shadow: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10pt; }
+
+      /* Sembunyikan elemen interaktif */
+      .topbar, .page-header, .stats-section, .filter-bar,
+      .pagination-wrapper, .modal-overlay, .loading-overlay,
+      .table-header-right, .badge, .btn,
+      thead th:last-child, tbody td:last-child { display: none !important; }
+
+      /* Header cetak khusus */
+      .table-wrapper::before {
+        content: "PEMERINTAH KABUPATEN MAJALENGKA\a Kecamatan Argapura\a DESA GUNUNGWANGI\a\a Data Kependudukan";
+        display: block;
+        text-align: center;
+        white-space: pre-line;
+        padding: 0.5cm 0 0.3cm;
+        border-bottom: 3px double #000;
+        margin-bottom: 0.4cm;
+        font-family: 'Poppins', Arial, sans-serif;
+        font-size: 12pt;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      /* Tabel */
+      .table-wrapper {
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+
+      .table-header { display: none !important; }
+
+      .table-scroll { overflow: visible !important; }
+
+      table {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse !important;
+        font-size: 8pt;
+        page-break-inside: auto;
+      }
+
+      thead { display: table-header-group; }
+      thead th {
+        background: #e5e7eb !important;
+        color: #000 !important;
+        border: 1px solid #000 !important;
+        padding: 4px 6px !important;
+        font-size: 8pt !important;
+        position: static !important;
+        white-space: normal !important;
+      }
+
+      tbody tr { page-break-inside: avoid; border: none !important; }
+      tbody tr:hover { background: transparent !important; }
+
+      tbody td {
+        border: 1px solid #444 !important;
+        padding: 3px 5px !important;
+        font-size: 8pt !important;
+        color: #000 !important;
+        white-space: normal !important;
+      }
+
+      .td-nik { font-family: 'Courier New', monospace; color: #000 !important; }
+      .td-nama { max-width: none !important; overflow: visible !important; }
+
+      /* Hilangkan animasi */
+      .stat-card, .filter-bar, .table-wrapper { animation: none !important; opacity: 1 !important; }
+
+      /* Margin halaman */
+      @page {
+        size: A4 landscape;
+        margin: 1cm;
+      }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+
+  <!-- ========== TOPBAR ========== -->
+  <div class="topbar">
+    <a href="/" class="topbar-brand">
+      <img src="images/lambang.png?v=1.1" alt="Logo">
+      <div class="topbar-brand-text">
+        <h1>DESA GUNUNGWANGI</h1>
+        <p>Kec. Argapura, Kab. Majalengka</p>
+      </div>
+    </a>
+    <nav class="topbar-nav">
+      <a href="/" class="topbar-link"><i class="ti ti-home"></i> <span>Beranda</span></a>
+      <a href="/penduduk" class="topbar-link active"><i class="ti ti-users"></i> <span>Data Penduduk</span></a>
+      <button type="button" class="topbar-link" id="themeToggle" aria-label="Ganti Tema" title="Ganti Mode Terang/Gelap"><i class="ti ti-moon"></i></button>
+    </nav>
+  </div>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="breadcrumb">
+        <a href="/"><i class="ti ti-home"></i> Beranda</a>
+        <i class="ti ti-chevron-right"></i>
+        <span>Statistik Kependudukan</span>
+      </div>
+      <h1 class="page-title"><i class="ti ti-chart-bar"></i> Statistik Kependudukan</h1>
+      <p class="page-subtitle">Ringkasan Agregat Administrasi Kependudukan Desa Gunungwangi (Data Individu Bersifat Terbatas)</p>
+    </div>
+  </div>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats-section">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon emerald"><i class="ti ti-users"></i></div>
+        <div class="stat-info">
+          <h3 id="statTotal">-</h3>
+          <p>Total Penduduk</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon teal"><i class="ti ti-man"></i></div>
+        <div class="stat-info">
+          <h3 id="statLaki">-</h3>
+          <p id="statLakiPct">Laki-laki</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon rose"><i class="ti ti-woman"></i></div>
+        <div class="stat-info">
+          <h3 id="statPerempuan">-</h3>
+          <p id="statPerempuanPct">Perempuan</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon sage"><i class="ti ti-home-2"></i></div>
+        <div class="stat-info">
+          <h3 id="statKK">-</h3>
+          <p>Kepala Keluarga (KK)</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="ti ti-map-pin"></i></div>
+        <div class="stat-info">
+          <h3 id="statWilayah">-</h3>
+          <p>Sebaran Wilayah</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT (FIXED CONTAINER) ========== -->
+  <main class="penduduk-page-container">
+
+    <!-- ========== INFOGRAFIS & GRAFIK STATISTIK KEPENDUDUKAN ========== -->
+    <section class="charts-section">
+      <div class="charts-section-header">
+        <div class="charts-section-title">
+          <i class="ti ti-chart-infographic" style="color:var(--primary)"></i>
+          <span>Grafik &amp; Analisis Demografi Desa Gunungwangi</span>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-secondary); display:flex; align-items:center; gap:0.5rem;">
+          <span class="chart-badge" id="siakCountBadge"><i class="ti ti-database"></i> Database SIAK Terintegrasi</span>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <!-- 1. Distribusi Kelompok Usia -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><span><i class="ti ti-chart-bar" style="color:var(--primary)"></i> Piramida / Kelompok Usia</span></h3>
+            <span class="chart-badge">Rentang Umur</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartUsia"></canvas></div>
+        </div>
+
+        <!-- 2. Proporsi Gender -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><span><i class="ti ti-gender-bigender" style="color:#0f766e"></i> Komposisi Jenis Kelamin</span></h3>
+            <span class="chart-badge">Laki-laki vs Perempuan</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartJK"></canvas></div>
+        </div>
+
+        <!-- 3. Sebaran per Dusun / Blok -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><span><i class="ti ti-building-community" style="color:#15803d"></i> Sebaran Penduduk per Dusun / Blok</span></h3>
+            <span class="chart-badge">Wilayah Dusun</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartDusun"></canvas></div>
+        </div>
+
+        <!-- 4. Sebaran per RW -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><span><i class="ti ti-map-2" style="color:#d97706"></i> Kepadatan Penduduk per RW</span></h3>
+            <span class="chart-badge" id="rwRangeBadge">Per RW</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartRW"></canvas></div>
+        </div>
+
+        <!-- 5. Tingkat Pendidikan Terakhir -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><span><i class="ti ti-school" style="color:#7c3aed"></i> Tingkat Pendidikan</span></h3>
+            <span class="chart-badge">Pendidikan Terakhir</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartPendidikan"></canvas></div>
+        </div>
+
+        <!-- 6. Pekerjaan Utama -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><span><i class="ti ti-briefcase" style="color:#b45309"></i> 10 Pekerjaan Terbanyak</span></h3>
+            <span class="chart-badge">Mata Pencaharian</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartPekerjaan"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Publik (Terbuka untuk Umum) -->
+    <div id="publicSummarySection">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:1.25rem; margin-bottom:1.5rem;">
+        <div class="table-wrapper" style="padding:1.25rem;">
+          <h3 style="font-family:var(--font-heading); font-size:1rem; margin-bottom:0.85rem; color:var(--text-heading); display:flex; align-items:center; gap:0.5rem;"><i class="ti ti-pray" style="color:var(--primary);"></i> Sebaran Agama</h3>
+          <div id="pubAgamaList" style="font-size:0.875rem; color:var(--text-secondary);">Memuat statistik...</div>
+        </div>
+        <div class="table-wrapper" style="padding:1.25rem;">
+          <h3 style="font-family:var(--font-heading); font-size:1rem; margin-bottom:0.85rem; color:var(--text-heading); display:flex; align-items:center; gap:0.5rem;"><i class="ti ti-school" style="color:var(--primary);"></i> Pendidikan &amp; Status</h3>
+          <div id="pubStatusList" style="font-size:0.875rem; color:var(--text-secondary);">Memuat statistik...</div>
+        </div>
+        <div class="table-wrapper" style="padding:1.25rem;">
+          <h3 style="font-family:var(--font-heading); font-size:1rem; margin-bottom:0.85rem; color:var(--text-heading); display:flex; align-items:center; gap:0.5rem;"><i class="ti ti-briefcase" style="color:var(--primary);"></i> Pekerjaan Utama</h3>
+          <div id="pubKerjaList" style="font-size:0.875rem; color:var(--text-secondary);">Memuat statistik...</div>
+        </div>
+      </div>
+
+      <div id="publicPrivacyNotice" class="table-wrapper" style="padding:1.75rem; text-align:center; border:1px solid var(--border-color); margin-bottom:1.5rem;">
+        <div style="width:52px; height:52px; margin:0 auto 0.75rem; border-radius:50%; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+          <i class="ti ti-shield-lock"></i>
+        </div>
+        <h3 style="font-family:var(--font-heading); font-size:1.1rem; color:var(--text-heading); margin-bottom:0.4rem;">Rincian Data Individu Penduduk Bersifat Terbatas</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary); max-width:650px; margin:0 auto 1.15rem; line-height:1.6;">
+          Untuk menjaga privasi warga (NIK, No. KK, Tanggal Lahir, Alamat, dan Nama Orang Tua), daftar individu penduduk hanya dapat diakses oleh <strong>Admin / Operator Desa</strong>. Warga dapat melihat profil kependudukan pribadinya melalui Layanan Mandiri.
+        </p>
+        <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+          <a href="/#layanan-mandiri" class="btn btn-primary"><i class="ti ti-user-check"></i> Cek Profil Pribadi (Warga)</a>
+          <a href="/dashboard" class="btn btn-outline"><i class="ti ti-chart-bar"></i> Grafik Statistik Lengkap</a>
+          <a href="/admin/login" class="btn btn-outline"><i class="ti ti-lock"></i> Login Admin / Operator</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bagian Khusus Admin / Operator (Tabel & Export Data Individu) -->
+    <div id="staffPendudukSection" style="display:none;">
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-bar-title">
+        <i class="ti ti-filter"></i> Filter & Pencarian
+      </div>
+      <div class="filter-row">
+        <div class="search-box">
+          <i class="ti ti-search"></i>
+          <input type="text" id="searchInput" placeholder="Cari berdasarkan Nama atau NIK...">
+        </div>
+        <select class="filter-select" id="filterJK">
+          <option value="">Semua Jenis Kelamin</option>
+          <option value="L">Laki-laki</option>
+          <option value="P">Perempuan</option>
+        </select>
+        <select class="filter-select" id="filterAgama">
+          <option value="">Semua Agama</option>
+        </select>
+        <select class="filter-select" id="filterStatus">
+          <option value="">Semua Status</option>
+        </select>
+        <button class="btn btn-primary" id="btnSearch" onclick="loadData(1)">
+          <i class="ti ti-search"></i> Cari
+        </button>
+        <button class="btn btn-outline" id="btnReset" onclick="resetFilters()">
+          <i class="ti ti-refresh"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-wrapper" style="position: relative;">
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <span class="loading-text">Memuat data...</span>
+      </div>
+
+      <div class="table-header">
+        <div class="table-header-left">
+          <h2><i class="ti ti-table"></i> Tabel Data Penduduk</h2>
+          <span class="table-badge" id="tableBadge">0 data</span>
+        </div>
+        <div class="table-header-right" style="display:flex; align-items:center;">
+          <span id="showingInfo"></span>
+          <button class="btn btn-outline" onclick="printAllData()" style="margin-left:1rem; padding: 0.5rem 1rem;" title="Cetak PDF/Print">
+            <i class="ti ti-printer"></i> Cetak Data
+          </button>
+          <a href="/api/penduduk/export" class="btn btn-outline" style="margin-left:0.5rem; padding: 0.5rem 1rem; color: #10b981; border-color: #10b981;" title="Export ke Excel">
+            <i class="ti ti-file-spreadsheet"></i> Export Excel
+          </a>
+          <a href="/api/penduduk/export/csv" class="btn btn-outline" style="margin-left:0.5rem; padding: 0.5rem 1rem; color: #f59e0b; border-color: #f59e0b;" title="Export ke CSV">
+            <i class="ti ti-file-text"></i> Export CSV
+          </a>
+          <button class="btn btn-primary" onclick="openFormModal('add')" style="margin-left:0.5rem; padding: 0.5rem 1rem; display:none;" id="btnAddData">
+            <i class="ti ti-plus"></i> Tambah Data
+          </button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:center;">No</th>
+              <th>NIK</th>
+              <th>Nama Lengkap</th>
+              <th>JK</th>
+              <th>Tempat Lahir</th>
+              <th>Tgl Lahir</th>
+              <th>Agama</th>
+              <th>Status</th>
+              <th>Pekerjaan</th>
+              <th>RT/RW</th>
+              <th class="th-aksi">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Data loaded via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-wrapper" id="paginationWrapper" style="display:none;">
+        <div class="pagination-info" id="paginationInfo"></div>
+        <div class="pagination-controls" id="paginationControls"></div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <!-- ========== DETAIL MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3><i class="ti ti-user"></i> Detail Penduduk</h3>
+        <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('active')">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Detail loaded via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FORM MODAL ========== -->
+  <div class="modal-overlay" id="formModalOverlay" onclick="closeFormModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="formModalTitle"><i class="ti ti-user-plus"></i> Tambah Data Penduduk</h3>
+        <button class="modal-close" onclick="closeFormModal()">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="pendudukForm" onsubmit="saveData(event)">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">NIK *</label>
+              <input type="text" id="form_nik" required maxlength="16" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px; font-family:monospace;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Nama Lengkap *</label>
+              <input type="text" id="form_nama" required style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Jenis Kelamin</label>
+              <select id="form_jk" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+                <option value="L">Laki-laki (L)</option>
+                <option value="P">Perempuan (P)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Tempat Lahir</label>
+              <input type="text" id="form_tempat_lahir" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Tanggal Lahir</label>
+              <input type="date" id="form_tgl_lahir" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Agama</label>
+              <input type="text" id="form_agama" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Status Perkawinan</label>
+              <input type="text" id="form_status" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">SHDK</label>
+              <input type="text" id="form_shdk" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Pendidikan</label>
+              <input type="text" id="form_pendidikan" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">Pekerjaan</label>
+              <input type="text" id="form_pekerjaan" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label style="display:block; margin-bottom:0.25rem; font-size:0.875rem;">RT / RW</label>
+              <div style="display:flex; gap:0.5rem;">
+                <input type="text" id="form_rt" placeholder="RT" style="width:50%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+                <input type="text" id="form_rw" placeholder="RW" style="width:50%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
+            <button type="button" class="btn btn-outline" onclick="closeFormModal()">Batal</button>
+            <button type="submit" class="btn btn-primary" id="btnSave">Simpan Data</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // DATA PENDUDUK - Frontend Logic
+    // =====================================================
+
+    let currentPage = 1;
+    let currentData = [];
+    let statsData = null;
+    let isAdmin = false;
+    let isOperator = false;
+
+    // Check auth
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth/status');
+        const data = await res.json();
+        if (data.loggedIn && data.user) {
+          if (data.user.role === 'admin') isAdmin = true;
+          if (data.user.role === 'operator') isOperator = true;
+          
+          if (isAdmin || isOperator) {
+            document.getElementById('btnAddData').style.display = 'block';
+            document.getElementById('staffPendudukSection').style.display = 'block';
+            document.getElementById('publicPrivacyNotice').style.display = 'none';
+          }
+        }
+      } catch (err) {}
+    }
+
+    let activeCharts = {};
+
+    function destroyCharts() {
+      Object.keys(activeCharts).forEach(key => {
+        if (activeCharts[key]) {
+          activeCharts[key].destroy();
+          activeCharts[key] = null;
+        }
+      });
+    }
+
+    function renderStatsCharts(data) {
+      if (!data || typeof Chart === 'undefined') return;
+      destroyCharts();
+
+      const total = data.total_penduduk || 0;
+      const laki = data.jenis_kelamin.find(j => j.jenis_kelamin === 'L' || j.jk_code === 'L') || { jumlah: 0 };
+      const perempuan = data.jenis_kelamin.find(j => j.jenis_kelamin === 'P' || j.jk_code === 'P') || { jumlah: 0 };
+
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const gridColor = isDark ? '#2c2c32' : '#e4e4e7';
+      const tickColor = isDark ? '#a1a1aa' : '#52525b';
+      const cardBorderColor = isDark ? '#1b1b1f' : '#ffffff';
+
+      const vibrantColors = ['#16a34a', '#0d9488', '#d97706', '#8b5cf6', '#e11d48', '#84cc16', '#f97316', '#14b8a6', '#a855f7', '#eab308'];
+
+      // Chart 1: Kelompok Usia
+      const ctxUsia = document.getElementById('chartUsia')?.getContext('2d');
+      if (ctxUsia && data.kelompok_usia) {
+        activeCharts.chartUsia = new Chart(ctxUsia, {
+          type: 'bar',
+          data: {
+            labels: data.kelompok_usia.map(u => u.kelompok),
+            datasets: [{
+              label: 'Jumlah Jiwa',
+              data: data.kelompok_usia.map(u => u.jumlah),
+              backgroundColor: ['#86efac', '#4ade80', '#22c55e', '#16a34a', '#15803d'],
+              borderRadius: 6,
+              borderSkipped: false
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` ${formatNumber(ctx.raw)} Jiwa`
+                }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+              x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // Chart 2: Komposisi Gender
+      const ctxJK = document.getElementById('chartJK')?.getContext('2d');
+      if (ctxJK) {
+        activeCharts.chartJK = new Chart(ctxJK, {
+          type: 'doughnut',
+          data: {
+            labels: ['Laki-laki', 'Perempuan'],
+            datasets: [{
+              data: [laki.jumlah, perempuan.jumlah],
+              backgroundColor: ['#0f766e', '#e11d48'],
+              borderWidth: 2,
+              borderColor: cardBorderColor,
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 14, font: { weight: 600 } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` ${ctx.label}: ${formatNumber(ctx.raw)} Jiwa (${total > 0 ? ((ctx.raw / total) * 100).toFixed(1) : '0.0'}%)`
+                }
+              }
+            },
+            cutout: '62%'
+          }
+        });
+      }
+
+      // Chart 3: Dusun / Blok
+      const ctxDusun = document.getElementById('chartDusun')?.getContext('2d');
+      if (ctxDusun && data.dusun) {
+        const topDusun = data.dusun.slice(0, 8);
+        activeCharts.chartDusun = new Chart(ctxDusun, {
+          type: 'bar',
+          data: {
+            labels: topDusun.map(d => d.dusun),
+            datasets: [{
+              label: 'Penduduk',
+              data: topDusun.map(d => d.jumlah),
+              backgroundColor: '#16a34a',
+              borderRadius: 5,
+              borderSkipped: false
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => ` ${formatNumber(ctx.raw)} Jiwa` } }
+            },
+            scales: {
+              x: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+              y: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11, weight: 500 } } }
+            }
+          }
+        });
+      }
+
+      // Chart 4: RW
+      const ctxRW = document.getElementById('chartRW')?.getContext('2d');
+      if (ctxRW && data.rw_summary) {
+        const filteredRW = data.rw_summary.filter(r => r.rw.startsWith('RW'));
+        activeCharts.chartRW = new Chart(ctxRW, {
+          type: 'bar',
+          data: {
+            labels: filteredRW.map(r => r.rw),
+            datasets: [{
+              label: 'Jumlah Jiwa',
+              data: filteredRW.map(r => r.jumlah),
+              backgroundColor: '#d97706',
+              borderRadius: 6,
+              borderSkipped: false
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => ` ${formatNumber(ctx.raw)} Jiwa` } }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+              x: { grid: { display: false }, ticks: { color: tickColor } }
+            }
+          }
+        });
+      }
+
+      // Chart 5: Pendidikan
+      const ctxPddk = document.getElementById('chartPendidikan')?.getContext('2d');
+      if (ctxPddk && data.pendidikan) {
+        const topPddk = data.pendidikan.filter(p => p.pendidikan && p.pendidikan !== 'Tidak Terdata').slice(0, 6);
+        activeCharts.chartPendidikan = new Chart(ctxPddk, {
+          type: 'doughnut',
+          data: {
+            labels: topPddk.map(p => p.pendidikan),
+            datasets: [{
+              data: topPddk.map(p => p.jumlah),
+              backgroundColor: vibrantColors.slice(0, topPddk.length),
+              borderWidth: 2,
+              borderColor: cardBorderColor
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 12, font: { size: 10 } } },
+              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${formatNumber(ctx.raw)} Jiwa` } }
+            },
+            cutout: '55%'
+          }
+        });
+      }
+
+      // Chart 6: Pekerjaan
+      const ctxKerja = document.getElementById('chartPekerjaan')?.getContext('2d');
+      if (ctxKerja && data.pekerjaan) {
+        const topKerja = data.pekerjaan.slice(0, 8);
+        activeCharts.chartPekerjaan = new Chart(ctxKerja, {
+          type: 'bar',
+          data: {
+            labels: topKerja.map(p => p.pekerjaan),
+            datasets: [{
+              label: 'Jumlah Jiwa',
+              data: topKerja.map(p => p.jumlah),
+              backgroundColor: '#7c3aed',
+              borderRadius: 5,
+              borderSkipped: false
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => ` ${formatNumber(ctx.raw)} Jiwa` } }
+            },
+            scales: {
+              x: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+              y: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11, weight: 500 } } }
+            }
+          }
+        });
+      }
+    }
+
+    // Re-render Chart.js on shared theme toggle change
+    window.addEventListener('desa-theme-change', () => {
+      if (statsData) renderStatsCharts(statsData);
+    });
+
+    // Load statistics & Render Visual Charts
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/penduduk/stats');
+        const data = await res.json();
+        if (data.status === 'success') {
+          statsData = data;
+
+          // 1. Update stat cards
+          const total = data.total_penduduk || 0;
+          document.getElementById('statTotal').textContent = formatNumber(total);
+
+          const siakBadge = document.getElementById('siakCountBadge');
+          if (siakBadge) siakBadge.innerHTML = `<i class="ti ti-database"></i> Database SIAK Terintegrasi (${formatNumber(total)} Jiwa)`;
+
+          const laki = data.jenis_kelamin.find(j => j.jenis_kelamin === 'L' || j.jk_code === 'L') || { jumlah: 0 };
+          const perempuan = data.jenis_kelamin.find(j => j.jenis_kelamin === 'P' || j.jk_code === 'P') || { jumlah: 0 };
+          
+          document.getElementById('statLaki').textContent = formatNumber(laki.jumlah);
+          const lakiPctEl = document.getElementById('statLakiPct');
+          if (lakiPctEl && total > 0) lakiPctEl.textContent = `Laki-laki (${((laki.jumlah / total) * 100).toFixed(1)}%)`;
+
+          document.getElementById('statPerempuan').textContent = formatNumber(perempuan.jumlah);
+          const prPctEl = document.getElementById('statPerempuanPct');
+          if (prPctEl && total > 0) prPctEl.textContent = `Perempuan (${((perempuan.jumlah / total) * 100).toFixed(1)}%)`;
+
+          const kkEl = document.getElementById('statKK');
+          if (kkEl) kkEl.textContent = formatNumber(data.kepala_keluarga || 0);
+
+          const rwList = data.rw_summary ? data.rw_summary.filter(r => r.rw.startsWith('RW')) : [];
+          const wilEl = document.getElementById('statWilayah');
+          if (wilEl) wilEl.textContent = `${data.dusun ? data.dusun.length : 0} Blok / ${rwList.length} RW`;
+
+          const rwRangeBadge = document.getElementById('rwRangeBadge');
+          if (rwRangeBadge && rwList.length > 0) rwRangeBadge.textContent = `${rwList.length} Wilayah RW`;
+
+          // 2. Populate filter dropdowns
+          populateFilter('filterAgama', data.agama, 'agama', 'Semua Agama');
+          populateFilter('filterStatus', data.status_perkawinan, 'status', 'Semua Status');
+
+          // 3. Render Ringkasan Agregat Publik
+          const renderSummaryList = (elId, items, key, emptyMsg) => {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            const list = (items || []).filter(i => i[key] && String(i[key]).trim() !== '').slice(0, 6);
+            el.innerHTML = list.map(i => `<div style="display:flex; justify-content:space-between; padding:0.35rem 0; border-bottom:1px dashed var(--border-color);"><span>${escapeHtml(i[key])}</span><strong>${formatNumber(i.jumlah)}</strong></div>`).join('') || `<p>${emptyMsg}</p>`;
+          };
+          renderSummaryList('pubAgamaList', data.agama, 'agama', 'Tidak ada data');
+          renderSummaryList('pubStatusList', data.status_perkawinan, 'status', 'Tidak ada data');
+          renderSummaryList('pubKerjaList', data.pekerjaan, 'pekerjaan', 'Tidak ada data');
+
+          // 4. Render Chart.js Visualizations
+          renderStatsCharts(data);
+        }
+      } catch (err) {
+        console.error('Gagal memuat statistik:', err);
+      }
+    }
+
+    function populateFilter(elementId, items, key, defaultLabel) {
+      const select = document.getElementById(elementId);
+      select.innerHTML = `<option value="">${defaultLabel}</option>`;
+      items.forEach(item => {
+        const val = item[key];
+        if (val && val.trim()) {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = val;
+          select.appendChild(opt);
+        }
+      });
+    }
+
+    // Load data
+    async function loadData(page = 1) {
+      currentPage = page;
+      const loading = document.getElementById('loadingOverlay');
+      loading.classList.add('active');
+
+      try {
+        const search = document.getElementById('searchInput').value;
+        const jk = document.getElementById('filterJK').value;
+        const agama = document.getElementById('filterAgama').value;
+        const status = document.getElementById('filterStatus').value;
+
+        const params = new URLSearchParams({
+          page: page,
+          limit: 20,
+          ...(search && { search }),
+          ...(jk && { jk }),
+          ...(agama && { agama }),
+          ...(status && { status })
+        });
+
+        const res = await fetch(`/api/penduduk?${params}`);
+        const data = await res.json();
+
+        if (data.status === 'success') {
+          currentData = data.data || [];
+          renderTable(data.data, data.pagination);
+          renderPagination(data.pagination);
+        }
+      } catch (err) {
+        console.error('Gagal memuat data:', err);
+        document.getElementById('tableBody').innerHTML = `
+          <tr><td colspan="11">
+            <div class="empty-state">
+              <i class="ti ti-alert-circle"></i>
+              <h3>Gagal Memuat Data</h3>
+              <p>Terjadi kesalahan saat mengambil data dari server</p>
+            </div>
+          </td></tr>`;
+      } finally {
+        loading.classList.remove('active');
+      }
+    }
+
+    // Render table
+    function renderTable(rows, pagination) {
+      const tbody = document.getElementById('tableBody');
+      const badge = document.getElementById('tableBadge');
+
+      badge.textContent = `${formatNumber(pagination.total_rows)} data`;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr><td colspan="11">
+            <div class="empty-state">
+              <i class="ti ti-search-off"></i>
+              <h3>Data Tidak Ditemukan</h3>
+              <p>Coba ubah kata kunci atau filter pencarian Anda</p>
+            </div>
+          </td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((row, idx) => `
+        <tr>
+          <td class="td-no">${pagination.showing_from + idx}</td>
+          <td class="td-nik">${maskNIK(row.nik)}</td>
+          <td class="td-nama" title="${escapeHtml(row.nama)}">${escapeHtml(row.nama)}</td>
+          <td><span class="badge ${row.jk === 'L' ? 'badge-lk' : 'badge-pr'}">${row.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</span></td>
+          <td>${escapeHtml(row.tempat_lahir || '-')}</td>
+          <td>${escapeHtml(row.tgl_lahir || '-')}</td>
+          <td><span class="badge badge-agama">${escapeHtml(row.agama || '-')}</span></td>
+          <td><span class="badge badge-status">${escapeHtml(row.status || '-')}</span></td>
+          <td class="td-pekerjaan" title="${escapeHtml(row.pekerjaan || '-')}">${escapeHtml(row.pekerjaan || '-')}</td>
+          <td>${escapeHtml(row.rt || '-')}/${escapeHtml(row.rw || '-')}</td>
+          <td class="td-aksi">
+            <div class="aksi-group">
+              <button type="button" class="btn-act btn-act-view" onclick="showDetail(${idx})" title="Detail" aria-label="Detail">
+                <i class="ti ti-eye"></i>
+              </button>
+              ${(isAdmin || isOperator) ? `
+              <button type="button" class="btn-act btn-act-edit" onclick="openFormModal('edit', ${idx})" title="Edit" aria-label="Edit">
+                <i class="ti ti-pencil"></i>
+              </button>
+              ` : ''}
+              ${isAdmin ? `
+              <button type="button" class="btn-act btn-act-del" onclick="deleteData('${escapeHtml(row.nik)}')" title="Hapus" aria-label="Hapus">
+                <i class="ti ti-trash"></i>
+              </button>
+              ` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Mask NIK for privacy (show first 6 and last 4 digits)
+    function maskNIK(nik) {
+      if (!nik || nik.length < 10) return nik || '-';
+      return nik.substring(0, 6) + '****' + nik.substring(nik.length - 4);
+    }
+
+    // Render pagination
+    function renderPagination(pagination) {
+      const wrapper = document.getElementById('paginationWrapper');
+      const info = document.getElementById('paginationInfo');
+      const controls = document.getElementById('paginationControls');
+      const showing = document.getElementById('showingInfo');
+
+      if (pagination.total_pages <= 1 && pagination.total_rows <= 20) {
+        wrapper.style.display = 'none';
+        showing.textContent = `Menampilkan ${pagination.total_rows} data`;
+        return;
+      }
+
+      wrapper.style.display = 'flex';
+      info.innerHTML = `Menampilkan <strong>${pagination.showing_from}</strong> - <strong>${pagination.showing_to}</strong> dari <strong>${formatNumber(pagination.total_rows)}</strong> data`;
+      showing.textContent = `Halaman ${pagination.current_page} dari ${pagination.total_pages}`;
+
+      let html = '';
+      const { current_page, total_pages } = pagination;
+
+      // Prev button
+      html += `<button class="page-btn" ${current_page <= 1 ? 'disabled' : ''} onclick="loadData(${current_page - 1})"><i class="ti ti-chevron-left"></i></button>`;
+
+      // Page numbers
+      const pages = getPageNumbers(current_page, total_pages);
+      pages.forEach(p => {
+        if (p === '...') {
+          html += `<span class="page-dots">&hellip;</span>`;
+        } else {
+          html += `<button class="page-btn ${p === current_page ? 'active' : ''}" onclick="loadData(${p})">${p}</button>`;
+        }
+      });
+
+      // Next button
+      html += `<button class="page-btn" ${current_page >= total_pages ? 'disabled' : ''} onclick="loadData(${current_page + 1})"><i class="ti ti-chevron-right"></i></button>`;
+
+      controls.innerHTML = html;
+    }
+
+    function getPageNumbers(current, total) {
+      const pages = [];
+      if (total <= 7) {
+        for (let i = 1; i <= total; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if (current > 3) pages.push('...');
+        for (let i = Math.max(2, current - 1); i <= Math.min(total - 1, current + 1); i++) {
+          pages.push(i);
+        }
+        if (current < total - 2) pages.push('...');
+        pages.push(total);
+      }
+      return pages;
+    }
+
+    // Show detail modal
+    function showDetail(idx) {
+      const row = currentData[idx];
+      const body = document.getElementById('modalBody');
+      body.innerHTML = `
+        <div class="detail-row"><div class="detail-label">NIK</div><div class="detail-value" style="font-family:monospace;">${escapeHtml(row.nik || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Nama Lengkap</div><div class="detail-value">${escapeHtml(row.nama || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Jenis Kelamin</div><div class="detail-value"><span class="badge ${row.jk === 'L' ? 'badge-lk' : 'badge-pr'}">${row.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</span></div></div>
+        <div class="detail-row"><div class="detail-label">Tempat Lahir</div><div class="detail-value">${escapeHtml(row.tempat_lahir || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Tanggal Lahir</div><div class="detail-value">${escapeHtml(row.tgl_lahir || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Agama</div><div class="detail-value"><span class="badge badge-agama">${escapeHtml(row.agama || '-')}</span></div></div>
+        <div class="detail-row"><div class="detail-label">Status</div><div class="detail-value"><span class="badge badge-status">${escapeHtml(row.status || '-')}</span></div></div>
+        <div class="detail-row"><div class="detail-label">SHDK</div><div class="detail-value">${escapeHtml(row.shdk || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Pendidikan</div><div class="detail-value">${escapeHtml(row.pendidikan || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Pekerjaan</div><div class="detail-value">${escapeHtml(row.pekerjaan || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Nama Ibu</div><div class="detail-value">${escapeHtml(row.nama_ibu || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Nama Ayah</div><div class="detail-value">${escapeHtml(row.nama_ayah || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">No. KK</div><div class="detail-value" style="font-family:monospace;">${escapeHtml(row.no_kk || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">Alamat</div><div class="detail-value">${escapeHtml(row.alamat || '-')}</div></div>
+        <div class="detail-row"><div class="detail-label">RT/RW</div><div class="detail-value">${row.rt || '-'} / ${row.rw || '-'}</div></div>
+      `;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    // =====================================================
+    // CRUD Logic
+    // =====================================================
+    let formMode = 'add';
+    
+    function openFormModal(mode, idx = null) {
+      formMode = mode;
+      const modal = document.getElementById('formModalOverlay');
+      const title = document.getElementById('formModalTitle');
+      const form = document.getElementById('pendudukForm');
+      
+      form.reset();
+      
+      if (mode === 'add') {
+        title.innerHTML = '<i class="ti ti-user-plus"></i> Tambah Data Penduduk';
+        document.getElementById('form_nik').readOnly = false;
+        document.getElementById('form_nik').style.backgroundColor = '#fff';
+      } else if (mode === 'edit' && currentData[idx]) {
+        title.innerHTML = '<i class="ti ti-pencil"></i> Edit Data Penduduk';
+        const row = currentData[idx];
+        
+        document.getElementById('form_nik').value = row.nik || '';
+        document.getElementById('form_nik').readOnly = true; // Prevent changing NIK on edit
+        document.getElementById('form_nik').style.backgroundColor = '#f1f5f9';
+        
+        document.getElementById('form_nama').value = row.nama || '';
+        document.getElementById('form_jk').value = row.jk === 'P' ? 'P' : 'L';
+        document.getElementById('form_tempat_lahir').value = row.tempat_lahir || '';
+        
+        // Convert date DD/MM/YYYY to YYYY-MM-DD
+        let tgl = row.tgl_lahir || '';
+        if (tgl.includes('/')) {
+           const parts = tgl.split('/');
+           if (parts.length === 3) tgl = `${parts[2]}-${parts[1]}-${parts[0]}`; 
+        }
+        document.getElementById('form_tgl_lahir').value = tgl;
+        
+        document.getElementById('form_agama').value = row.agama || '';
+        document.getElementById('form_status').value = row.status || '';
+        document.getElementById('form_shdk').value = row.shdk || '';
+        document.getElementById('form_pendidikan').value = row.pendidikan || '';
+        document.getElementById('form_pekerjaan').value = row.pekerjaan || '';
+        document.getElementById('form_rt').value = row.rt || '';
+        document.getElementById('form_rw').value = row.rw || '';
+      }
+      
+      modal.classList.add('active');
+    }
+    
+    function closeFormModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('formModalOverlay').classList.remove('active');
+    }
+    
+    async function saveData(e) {
+      e.preventDefault();
+      const nikVal = document.getElementById('form_nik').value;
+      const namaVal = document.getElementById('form_nama').value;
+      if (formMode === 'edit') {
+        const ok = await window.DesaUI.confirmUpdate(
+          'Perubahan data penduduk ini akan langsung memperbarui database kependudukan desa.',
+          `NIK ${nikVal} — ${namaVal}`
+        );
+        if (!ok) return;
+      }
+
+      const btn = document.getElementById('btnSave');
+      const oldText = btn.textContent;
+      btn.textContent = 'Menyimpan...';
+      btn.disabled = true;
+      
+      const payload = {
+        nik: nikVal,
+        nama: namaVal,
+        jk: document.getElementById('form_jk').value,
+        tempat_lahir: document.getElementById('form_tempat_lahir').value,
+        tgl_lahir: document.getElementById('form_tgl_lahir').value,
+        agama: document.getElementById('form_agama').value,
+        status: document.getElementById('form_status').value,
+        shdk: document.getElementById('form_shdk').value,
+        pendidikan: document.getElementById('form_pendidikan').value,
+        pekerjaan: document.getElementById('form_pekerjaan').value,
+        rt: document.getElementById('form_rt').value,
+        rw: document.getElementById('form_rw').value,
+      };
+      
+      try {
+        const url = formMode === 'add' ? '/api/penduduk' : `/api/penduduk/${payload.nik}`;
+        const method = formMode === 'add' ? 'POST' : 'PUT';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        
+        const data = await response.json();
+        if (data.status === 'success') {
+          showToast(data.message);
+          closeFormModal();
+          loadData(currentPage);
+          loadStats();
+        } else {
+          showToast(data.message || 'Terjadi kesalahan.', 'error');
+        }
+      } catch (error) {
+        alert('Gagal menghubungi server.');
+      } finally {
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }
+    }
+    
+    async function deleteData(nik) {
+      const row = (currentData || []).find(r => r.nik === nik);
+      const ok = await window.DesaUI.confirmDelete(
+        'Data kependudukan ini akan dihapus secara permanen dari database desa.',
+        `NIK ${nik}${row && row.nama ? ' — ' + row.nama : ''}`
+      );
+      if (!ok) return;
+      
+      try {
+        const response = await fetch(`/api/penduduk/${encodeURIComponent(nik)}`, { method: 'DELETE' });
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+          showToast(data.message);
+          loadData(currentPage);
+          loadStats();
+        } else {
+          showToast(data.message || 'Gagal menghapus data.', 'error');
+        }
+      } catch (error) {
+        alert('Gagal menghubungi server.');
+      }
+    }
+
+    // Print All Data
+    async function printAllData() {
+      const loading = document.getElementById('loadingOverlay');
+      loading.classList.add('active');
+
+      try {
+        // Ambil filter yang aktif saat ini
+        const search = document.getElementById('searchInput').value;
+        const jk = document.getElementById('filterJK').value;
+        const agama = document.getElementById('filterAgama').value;
+        const status = document.getElementById('filterStatus').value;
+
+        const params = new URLSearchParams({
+          page: 1,
+          limit: 2147483647,
+          ...(search && { search }),
+          ...(jk && { jk }),
+          ...(agama && { agama }),
+          ...(status && { status })
+        });
+
+        const res = await fetch(`/api/penduduk?${params}`);
+        const data = await res.json();
+
+        if (data.status === 'success' && data.data.length > 0) {
+          loading.classList.remove('active');
+          cetakDaftarPenduduk(data.data, [search, jk, agama, status].filter(Boolean).join(' · '));
+        } else {
+          loading.classList.remove('active');
+          alert('Tidak ada data untuk dicetak.');
+        }
+      } catch (err) {
+        loading.classList.remove('active');
+        alert('Gagal mengambil data untuk dicetak. Periksa koneksi Anda.');
+        console.error(err);
+      }
+    }
+
+    // Reset filters
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterJK').value = '';
+      document.getElementById('filterAgama').value = '';
+      document.getElementById('filterStatus').value = '';
+      loadData(1);
+    }
+
+    // Toast Notification
+    function showToast(msg, type = 'success') {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.cssText = `position:fixed; bottom:20px; right:20px; padding:12px 24px; border-radius:8px; color:white; font-weight:600; font-family:var(--font-heading); z-index:9999; box-shadow:0 4px 6px rgba(0,0,0,0.3); transition:0.3s; opacity:0; transform:translateY(20px); background:${type==='success'?'#10b981':'#ef4444'};`;
+      document.body.appendChild(t);
+      setTimeout(() => { t.style.opacity='1'; t.style.transform='translateY(0)'; }, 10);
+      setTimeout(() => { 
+        t.style.opacity='0'; 
+        t.style.transform='translateY(20px)'; 
+        setTimeout(()=>t.remove(), 300); 
+      }, 3000);
+    }
+
+    // Utility functions
+    function formatNumber(num) {
+      return new Intl.NumberFormat('id-ID').format(num);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Search on Enter key
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') loadData(1);
+    });
+
+    // Debounced search on typing
+    let searchTimeout;
+    document.getElementById('searchInput').addEventListener('input', function() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => loadData(1), 400);
+    });
+
+    // Auto-filter on dropdown change
+    document.getElementById('filterJK').addEventListener('change', () => loadData(1));
+    document.getElementById('filterAgama').addEventListener('change', () => loadData(1));
+    document.getElementById('filterStatus').addEventListener('change', () => loadData(1));
+
+    // Close modal on Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('modalOverlay').classList.remove('active');
+      }
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+      await checkAuth();
+      loadStats();
+      if (isAdmin || isOperator) {
+        loadData(1);
+      }
+    });
+  </script>
+
+</body>
+</html>

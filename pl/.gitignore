@@ -1,0 +1,82 @@
+# =====================================================
+# .gitignore - Website Desa Gunungwangi
+# =====================================================
+
+# 1. Folder Database & File Skema/Data (Sensitif & Ukuran Besar)
+gunungwangi/
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.frm
+*.ibd
+*.opt
+*.MYD
+*.MYI
+*.MAD
+*.MAI
+
+# 2. File Konfigurasi Sensitif & Rahasia Lingkungan
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+
+# 3. Dependensi Modul Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 4. File Log & PID
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# 5. Laporan Pengujian, Coverage & Screenshot Testing
+coverage/
+*.lcov
+.nyc_output/
+tests/test-report.html
+tests/test-results-all.txt
+tests/*.png
+
+# 6. File Sistem Operasi & Sampah Sistem
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*~
+
+# 7. Konfigurasi Editor & IDE Lokal
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# 8. File Gambar Berita Dinamis Hasil Unggahan Pengguna
+public/images/berita/berita-*
+!public/images/berita/.gitkeep

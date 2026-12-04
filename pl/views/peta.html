@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Peta Desa - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <style>
+    .peta-wrap{max-width:1180px;margin:-2.35rem auto 3rem;padding:0 1.25rem;position:relative;z-index:10;display:grid;grid-template-columns:310px minmax(0,1fr);gap:1.25rem;align-items:start}
+    @media(max-width:900px){.peta-wrap{grid-template-columns:1fr}}
+    .poi-panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:1.2rem}
+    .poi-panel h2{font-size:.98rem;margin:0 0 .85rem;display:flex;align-items:center;gap:.45rem;color:var(--text-heading)}
+    .poi-panel h2 i{color:var(--primary)}
+    .layer-bar{display:flex;gap:.35rem;margin-bottom:1rem;background:var(--bg-page);padding:.3rem;border-radius:var(--radius-md);border:1px solid var(--border-color)}
+    .layer-btn{flex:1;border:none;background:transparent;color:var(--text-secondary);padding:.42rem .5rem;border-radius:var(--radius-sm);font-size:.76rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+    .layer-btn.active{background:var(--primary-solid);color:#fff}
+    .poi-list{display:flex;flex-direction:column;gap:.55rem}
+    .poi-item{width:100%;text-align:left;background:var(--bg-page);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:.72rem .85rem;cursor:pointer;transition:var(--transition);display:flex;align-items:flex-start;gap:.65rem}
+    .poi-item:hover,.poi-item.active{border-color:var(--primary);background:var(--primary-soft)}
+    .poi-ic{width:34px;height:34px;border-radius:var(--radius-sm);background:var(--bg-card);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;border:1px solid var(--border-color)}
+    .poi-name{font-size:.84rem;font-weight:700;color:var(--text-heading);line-height:1.25}
+    .poi-desc{font-size:.73rem;color:var(--text-secondary);margin-top:.15rem}
+    .map-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:.65rem;overflow:hidden}
+    .map-container{height:560px;width:100%;border-radius:var(--radius-lg);overflow:hidden;z-index:1}
+    .gmaps-link{margin-top:.95rem;width:100%;justify-content:center;text-decoration:none}
+    #businessLocations{max-height:16rem;overflow:auto}
+    .map-intro {
+      background: linear-gradient(90deg,rgba(10,39,30,.96),rgba(10,39,30,.77) 50%,rgba(10,39,30,.22)),url('/images/galeri/terasering-gunung.jpeg') center 55% / cover;
+      color: white;
+    }
+    .map-intro-inner {max-width:1180px;margin:auto;padding:clamp(2rem,4vw,3.75rem) 1.25rem clamp(4rem,6vw,6rem)}
+    .map-intro h1 {font-size:clamp(1.9rem,4vw,3.35rem);line-height:1.1;letter-spacing:-.035em;color:white;margin:0 0 .65rem}
+    .map-intro p {color:#edf5ef}
+    .place-directory {
+      grid-column: 1 / -1;
+      padding: clamp(1.2rem,3vw,2.4rem);
+      background: var(--bg-card);
+      border-block: 1px solid var(--border-color);
+    }
+    .place-directory h2 {color:var(--text-heading);font-size:clamp(1.25rem,2vw,1.65rem);margin:0 0 1.25rem}
+    #nearbyPlaces {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.5rem)}
+    .places-group {border-top:2px solid var(--primary);padding-top:.65rem}
+    .places-group summary {font-size:.95rem;font-weight:650;cursor:pointer;color:var(--text-heading);padding:.45rem 0}
+    .places-group .poi-list {gap:0}
+    .places-group .poi-item {
+      align-items:center;justify-content:space-between;min-height:44px;
+      border:0;border-bottom:1px solid var(--border-color);border-radius:0;
+      background:transparent;padding:.65rem .25rem;font-weight:500;
+    }
+    .places-group .poi-item::after {
+      content:'';width:.4rem;height:.4rem;border:solid var(--text-secondary);
+      border-width:1px 1px 0 0;transform:rotate(45deg);flex:none;margin-right:.4rem;
+    }
+    .places-group .poi-item:is(:hover,:focus-visible,.active) {background:var(--primary-soft);color:var(--primary)}
+    .directory-business {margin-top:1.6rem;border-top:1px solid var(--border-color);padding-top:1rem}
+    .directory-business h3 {font-size:1rem;color:var(--text-heading);margin:0 0 .35rem}
+    #businessLocations {font-size:.88rem;color:var(--text-secondary)}
+    @media(max-width:650px){#nearbyPlaces{grid-template-columns:1fr;gap:.75rem}}
+    @media(max-width:900px){.peta-wrap .map-card{grid-row:1}}
+    .picker .topbar,.picker .map-intro,.picker .poi-panel,.picker .place-directory{display:none}
+    .picker .peta-wrap,.picker .map-card{display:block;margin:0;padding:0;border:0}
+    .picker #map{height:100dvh}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <header class="map-intro"><div class="map-intro-inner">
+    <h1>Peta Desa Gunungwangi</h1>
+    <p>Kecamatan Argapura, Kabupaten Majalengka</p>
+  </div></header>
+  <div class="peta-wrap">
+    <aside class="poi-panel">
+      <h2><i class="ti ti-layers-intersect"></i> Mode Peta</h2>
+      <div class="layer-bar">
+        <button type="button" class="layer-btn active" data-layer="hybrid" onclick="switchLayer('hybrid',this)">Hybrid</button>
+        <button type="button" class="layer-btn" data-layer="sat" onclick="switchLayer('sat',this)">Satelit</button>
+        <button type="button" class="layer-btn" data-layer="osm" onclick="switchLayer('osm',this)">Peta Jalan</button>
+      </div>
+      <h2><i class="ti ti-map-pin"></i> Lokasi Penting</h2>
+      <div class="poi-list" id="poiList"></div>
+      <a href="https://maps.google.com/?q=-6.879354,108.322909" target="_blank" rel="noopener" class="btn-primary gmaps-link"><i class="ti ti-external-link"></i> Buka di Google Maps</a>
+    </aside>
+    <div class="map-card">
+      <div class="map-container" id="map"></div>
+    </div>
+    <section class="place-directory" aria-labelledby="directoryTitle">
+      <h2 id="directoryTitle">Tempat di sekitar desa</h2>
+      <div id="nearbyPlaces"></div>
+      <div class="directory-business">
+        <h3>Lokasi UMKM</h3>
+        <div class="poi-list" id="businessLocations" aria-live="polite">Memuat lokasi usaha…</div>
+      </div>
+    </section>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const POIS = [
+      { id: 'balai', nama: 'Balai Desa Gunungwangi', desc: 'Pusat Pemerintahan & Pelayanan Administrasi', lat: -6.879354, lng: 108.322909, icon: 'ti-building-community', zoom: 17 },
+      { id: 'bumdes', nama: 'Kantor BUMDes Saluyu', desc: 'Pengelolaan Unit Usaha & Ekonomi Desa', lat: -6.878820, lng: 108.323450, icon: 'ti-building-store', zoom: 17 },
+      { id: 'banksampah', nama: 'Pos Bank Sampah Desa', desc: 'Pengumpulan & Penimbangan Sampah Terpilah', lat: -6.879950, lng: 108.322150, icon: 'ti-recycle', zoom: 17 },
+      { id: 'masjid', nama: 'Masjid Jamie Gunungwangi', desc: 'Pusat Ibadah & Kegiatan Keagamaan Warga', lat: -6.878980, lng: 108.322420, icon: 'ti-building-bank', zoom: 17 },
+      { id: 'wisata', nama: 'Kawasan Terasering Argapura', desc: 'Pertanian Hortikultura & Wisata Alam', lat: -6.881400, lng: 108.325600, icon: 'ti-mountain', zoom: 16 }
+    ];
+    // Posisi perkiraan dibaca dari label pada tampilan peta, bukan hasil survei GPS.
+    const nearbyPlaces = [
+      ['Usaha dan kuliner', [
+        ['Deatala Buket', -6.8748, 108.3236],
+        ['Saung Mang Baron', -6.8782, 108.3194],
+        ['Cecep kue cubit', -6.8826, 108.3233],
+        ['Kopi Aki Away Gunungwangi', -6.8844, 108.3246]
+      ]],
+      ['Pendidikan dan ibadah', [
+        ['SMP Negeri 3 Argapura', -6.8740, 108.3229],
+        ['Perpustakaan Rumah Dilan Desa Gunungwangi', -6.8793, 108.3229],
+        ['Mesjid At-Taqwa', -6.8760, 108.3223]
+      ]],
+      ['Alam dan situs lokal', [
+        ['Makam Mbah Jayakusuma', -6.8817, 108.3274],
+        ['Gunung Nutug', -6.8825, 108.3297]
+      ]]
+    ];
+    function addNearbyPlaces() {
+      for (const [category, places] of nearbyPlaces) {
+        const group = document.createElement('details');
+        group.className = 'places-group';
+        group.open = !window.matchMedia('(max-width:650px)').matches || category === 'Usaha dan kuliner';
+        const heading = document.createElement('summary');
+        heading.textContent = category;
+        const list = document.createElement('div');
+        list.className = 'poi-list';
+        for (const [name, lat, lng] of places) {
+          const id = 'lokal-' + name;
+          POIS.push({ id, lat, lng, zoom: 17, nama: name, approximate: true });
+          const popup = document.createElement('div');
+          const title = document.createElement('strong');
+          title.textContent = name;
+          popup.append(title, document.createElement('br'), 'Perkiraan lokasi dari label peta');
+          markers[id] = L.circleMarker([lat,lng], {radius:6,color:'#fff',weight:2,fillColor:'#99581b',fillOpacity:1}).addTo(map).bindPopup(popup);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'poi-item poi-name';
+          button.dataset.poi = id;
+          button.textContent = name;
+          button.onclick = () => {
+            focusPoi(id);
+            document.getElementById('map').scrollIntoView({block:'nearest'});
+          };
+          list.append(button);
+        }
+        group.append(heading, list);
+        document.getElementById('nearbyPlaces').append(group);
+      }
+    }
+    let map, layers = {}, markers = {};
+    const params = new URLSearchParams(location.search);
+    function parsePoint(value) {
+      if (typeof value !== 'string') return null;
+      const parts = value.split(',');
+      if (parts.length !== 2 || parts.some(part => !part.trim())) return null;
+      const [lat, lng] = parts.map(Number);
+      return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? [lat, lng] : null;
+    }
+    async function loadBusinesses() {
+      const list = document.getElementById('businessLocations');
+      try {
+        const response = await fetch('/api/lapak');
+        if (!response.ok) throw new Error();
+        const { data } = await response.json();
+        list.replaceChildren();
+        for (const business of data) {
+          const point = parsePoint(business.koordinat);
+          if (!point) continue;
+          const title = [business.jenis_usaha, business.nama_pemilik].filter(Boolean).join(' · ');
+          const popup = document.createElement('strong');
+          popup.textContent = title;
+          const id = 'umkm-' + business.id;
+          POIS.push({ id, lat: point[0], lng: point[1] });
+          markers[id] = L.marker(point, { title }).addTo(map).bindPopup(popup);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'poi-item poi-name';
+          button.dataset.poi = id;
+          button.textContent = title;
+          button.onclick = () => {
+            focusPoi(id);
+            document.getElementById('map').scrollIntoView({ block: 'nearest' });
+          };
+          list.append(button);
+        }
+        if (!list.childElementCount) list.textContent = 'Belum ada lokasi UMKM yang ditandai.';
+        if (params.has('umkm')) focusPoi('umkm-' + params.get('umkm'));
+      } catch {
+        list.textContent = 'Lokasi UMKM belum dapat dimuat.';
+      }
+    }
+    function switchLayer(name, btn) {
+      document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      Object.values(layers).forEach(l => map.removeLayer(l));
+      if (name === 'hybrid') { layers.sat.addTo(map); layers.labels.addTo(map); }
+      else if (name === 'sat') { layers.sat.addTo(map); }
+      else { layers.osm.addTo(map); }
+    }
+    function selectPoi(p) {
+      document.querySelector('.gmaps-link').href = 'https://maps.google.com/?q=' + (p.approximate
+        ? encodeURIComponent(p.nama + ', Gunungwangi, Argapura, Majalengka') : p.lat + ',' + p.lng);
+      document.querySelectorAll('.poi-item').forEach(el => el.classList.toggle('active', el.dataset.poi === p.id));
+    }
+    function focusPoi(id) {
+      const p = POIS.find(x => x.id === id);
+      if (!p || !map) return;
+      selectPoi(p);
+      map.flyTo([p.lat, p.lng], p.zoom || 17, { duration: 0.7 });
+      if (markers[id]) markers[id].openPopup();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (params.get('pilih') === 'umkm' && window.parent !== window) {
+        document.body.classList.add('picker');
+        const point = parsePoint(params.get('titik'));
+        map = L.map('map').setView(point || [POIS[0].lat, POIS[0].lng], 17);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+        if (point) L.marker(point).addTo(map);
+        map.on('click', ({ latlng }) => {
+          const koordinat = [latlng.lat, latlng.wrap().lng].map(n => n.toFixed(6)).join(', ');
+          window.parent.postMessage({ type: 'lokasi-umkm', koordinat }, location.origin);
+        });
+        return;
+      }
+      map = L.map('map').setView([POIS[0].lat, POIS[0].lng], 16);
+      layers.sat = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '© Google Maps' });
+      layers.labels = L.tileLayer('https://mt1.google.com/vt/lyrs=h&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '© Google Maps' });
+      layers.osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+      layers.sat.addTo(map);
+      layers.labels.addTo(map);
+
+      POIS.forEach((p, idx) => {
+        markers[p.id] = L.marker([p.lat, p.lng]).addTo(map)
+          .bindPopup(`<b>${p.nama}</b><br>${p.desc}<br><small>Desa Gunungwangi, Argapura</small>`);
+        if (idx === 0) markers[p.id].openPopup();
+      });
+
+      document.getElementById('poiList').innerHTML = POIS.map((p, idx) => `
+        <button type="button" class="poi-item ${idx === 0 ? 'active' : ''}" data-poi="${p.id}" onclick="focusPoi('${p.id}')">
+          <div class="poi-ic"><i class="ti ${p.icon}"></i></div>
+          <div><div class="poi-name">${p.nama}</div><div class="poi-desc">${p.desc}</div></div>
+        </button>
+      `).join('');
+      addNearbyPlaces();
+      map.on('popupopen', event => {
+        const place = POIS.find(p => markers[p.id]?.getPopup() === event.popup);
+        if (place) selectPoi(place);
+      });
+      loadBusinesses();
+    });
+  </script>
+</body>
+</html>

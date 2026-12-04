@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Direktori UMKM - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <style>
+    body{background:var(--bg-page);color:var(--text-primary)}
+    .hero-umkm{background:var(--bg-surface-header);padding:3rem 1.5rem 4.75rem;text-align:center;color:#fff;position:relative}
+    .hero-umkm h1{font-family:var(--font-heading);font-weight:800;font-size:clamp(1.7rem,3.2vw,2.2rem);margin-bottom:.5rem;color:#fff}
+    .hero-umkm p{color:rgba(255,255,255,.88);max-width:620px;margin:0 auto;line-height:1.6;font-size:.95rem}
+    .container{max-width:1160px;margin:-2.5rem auto 3rem;padding:0 1.25rem;position:relative;z-index:10}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.35rem}
+    @media(max-width:720px){.kpi-grid{grid-template-columns:1fr}}
+    .kpi-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.15rem 1.3rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.9rem}
+    .kpi-ic{width:44px;height:44px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+    .kpi-val{font-family:var(--font-heading);font-size:1.45rem;font-weight:800;color:var(--text-heading);line-height:1.1;font-variant-numeric:tabular-nums}
+    .kpi-lbl{font-size:.78rem;color:var(--text-secondary);margin-top:.15rem}
+    .search-bar{background:var(--bg-card);border:1px solid var(--border-color);padding:1rem 1.2rem;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);margin-bottom:1.5rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+    .search-input-wrap{flex:1 1 240px;display:flex;align-items:center;gap:.55rem;background:var(--bg-page);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:.5rem .85rem}
+    .search-input-wrap input{border:none;background:transparent;color:var(--text-heading);font-family:var(--font-body);font-size:.9rem;width:100%;outline:none}
+    .chips{display:flex;gap:.4rem;flex-wrap:wrap}
+    .chip{border:1px solid var(--border-color);background:var(--bg-page);color:var(--text-secondary);padding:.4rem .82rem;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+    .chip.active,.chip:hover{background:var(--primary-solid);color:#fff;border-color:var(--primary-solid)}
+    .grid-umkm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 310px),1fr));gap:1.25rem}
+    .umkm-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:1.35rem;transition:var(--transition);border-top:3px solid var(--primary-solid)}
+    .umkm-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--primary)}
+    .umkm-header{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:1rem}
+    .umkm-icon{width:46px;height:46px;border-radius:var(--radius-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0}
+    .umkm-title h3{font-family:var(--font-heading);font-size:1.02rem;font-weight:700;color:var(--text-heading);margin:0 0 .2rem}
+    .umkm-title p{font-size:.82rem;color:var(--text-secondary);display:flex;align-items:center;gap:.25rem;margin:0}
+    .umkm-details{font-size:.83rem;color:var(--text-primary);border-top:1px solid var(--border-color);padding-top:.85rem}
+    .detail-item{display:flex;justify-content:space-between;gap:.65rem;margin-bottom:.45rem}
+    .detail-item span:first-child{color:var(--text-secondary);font-weight:500}
+    .detail-item span:last-child{font-weight:600;text-align:right;color:var(--text-heading)}
+    .badge{padding:.22rem .58rem;border-radius:999px;font-size:.73rem;font-weight:600;display:inline-flex;align-items:center;gap:.25rem}
+    .badge-halal{background:#dcfce7;color:#15803d}
+    .badge-nib{background:#fef3c7;color:#b45309}
+    [data-theme="dark"] .badge-halal{background:rgba(74,222,128,.16);color:#86efac}
+    [data-theme="dark"] .badge-nib{background:rgba(251,191,36,.16);color:#fde68a}
+    .empty-state{text-align:center;padding:2.5rem;color:var(--text-secondary);grid-column:1/-1;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl)}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+  <link rel="stylesheet" href="/css/direktori-desa.css">
+</head>
+<body class="desa-page lapak-page">
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Beranda</a>
+    <div style="color:white;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;"><i class="ti ti-building-store"></i> UMKM Gunungwangi</div>
+  </div>
+  <div class="hero-umkm">
+    <h1><i class="ti ti-building-store"></i> Direktori UMKM Desa</h1>
+    <p>Temukan usaha warga Gunungwangi berdasarkan nama, pemilik, atau perizinan.</p>
+  </div>
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-ic" style="background:var(--primary-soft);color:var(--primary)"><i class="ti ti-building-store"></i></div><div><div class="kpi-val" id="kUmkm">0</div><div class="kpi-lbl">Total Pelaku UMKM</div></div></div>
+      <div class="kpi-card"><div class="kpi-ic" style="background:rgba(217,119,6,.14);color:#d97706"><i class="ti ti-certificate"></i></div><div><div class="kpi-val" id="kNib">0</div><div class="kpi-lbl">Memiliki NIB Resmi</div></div></div>
+      <div class="kpi-card"><div class="kpi-ic" style="background:rgba(5,150,105,.14);color:#059669"><i class="ti ti-shield-check"></i></div><div><div class="kpi-val" id="kHalal">0</div><div class="kpi-lbl">Tersertifikasi Halal</div></div></div>
+    </div>
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <i class="ti ti-search" style="color:var(--text-muted)"></i>
+        <input aria-label="Cari usaha" type="search" id="searchInput" placeholder="Cari nama usaha, pemilik, atau NIB..." oninput="filterUMKM()">
+      </div>
+      <div class="chips">
+        <button type="button" class="chip active" data-leg="" onclick="setLeg('')">Semua</button>
+        <button type="button" class="chip" data-leg="nib" onclick="setLeg('nib')">Ber-NIB</button>
+        <button type="button" class="chip" data-leg="halal" onclick="setLeg('halal')">Halal</button>
+        <button type="button" class="chip" data-leg="pirt" onclick="setLeg('pirt')">PIRT</button>
+      </div>
+    </div>
+    <div class="directory-controls">
+      <label>Urutan <select id="businessSort" onchange="filterUMKM()">
+        <option value="">Urutan awal</option><option value="jenis_usaha">Nama usaha A–Z</option><option value="nama_pemilik">Nama pemilik A–Z</option>
+      </select></label>
+    </div>
+    <div class="grid-umkm" id="umkmList">
+      <div class="empty-state"><i class="ti ti-loader"></i><p>Memuat data UMKM...</p></div>
+    </div>
+    <nav class="directory-controls" aria-label="Halaman hasil UMKM" id="businessPager" hidden>
+      <button type="button" id="businessPrev" onclick="filterUMKM(businessPage - 1)">Sebelumnya</button>
+      <span role="status" id="businessCount"></span>
+      <button type="button" id="businessNext" onclick="filterUMKM(businessPage + 1)">Berikutnya</button>
+    </nav>
+  </div>
+  <script>
+    let umkmData = [], legFilter = '';
+    const esc = s => { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+    function setLeg(v) {
+      legFilter = v;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.leg === v));
+      filterUMKM();
+    }
+    function getIconForUsaha(jenis) {
+      const j = (jenis || '').toLowerCase();
+      if (j.includes('makan') || j.includes('minum') || j.includes('sorabi') || j.includes('kopi') || j.includes('sosis') || j.includes('roti') || j.includes('kue')) return 'ti-coffee';
+      if (j.includes('toko') || j.includes('warung') || j.includes('klontong') || j.includes('kelontong')) return 'ti-building-store';
+      if (j.includes('bengkel') || j.includes('las') || j.includes('motor')) return 'ti-tool';
+      if (j.includes('jahit') || j.includes('pakaian') || j.includes('kain')) return 'ti-cut';
+      if (j.includes('sayur') || j.includes('buah') || j.includes('tani') || j.includes('pupuk')) return 'ti-leaf';
+      if (j.includes('ternak') || j.includes('ayam') || j.includes('ikan')) return 'ti-fish';
+      return 'ti-briefcase';
+    }
+    function renderCards(data) {
+      const container = document.getElementById('umkmList');
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="ti ti-mood-empty"></i><p>Data UMKM tidak ditemukan.</p></div>';
+        return;
+      }
+      container.innerHTML = data.map(item => `
+        <div class="umkm-card">
+          <div class="umkm-header">
+            <div class="umkm-icon"><i class="ti ${getIconForUsaha(item.jenis_usaha)}"></i></div>
+            <div class="umkm-title">
+              <h3>${esc(item.jenis_usaha || 'Usaha UMKM')}</h3>
+              <p><i class="ti ti-user"></i> ${esc(item.nama_pemilik)}</p>
+            </div>
+          </div>
+          <div class="business-badges">
+            ${item.nib ? `<span class="badge badge-nib"><i class="ti ti-certificate"></i> NIB: ${esc(item.nib)}</span>` : ''}
+            ${item.sertifikasi_halal ? `<span class="badge badge-halal"><i class="ti ti-shield-check"></i> Halal</span>` : ''}
+          </div>
+          <div class="umkm-details">
+            ${item.koordinat ? `<a href="/peta?umkm=${encodeURIComponent(item.id)}">Lihat lokasi usaha di peta</a>` : ''}
+            
+            ${item.sertifikasi_halal ? `<div class="detail-item"><span>Sertifikat Halal</span><span style="font-size:.76rem;">${esc(item.sertifikasi_halal)}</span></div>` : ''}
+            ${item.pirt ? `<div class="detail-item"><span>PIRT</span><span>${esc(item.pirt)}</span></div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    let businessPage = 1;
+    function filterUMKM(page = 1) {
+      const term = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = umkmData.filter(i => {
+        if (legFilter === 'nib' && !i.nib) return false;
+        if (legFilter === 'halal' && !i.sertifikasi_halal) return false;
+        if (legFilter === 'pirt' && !i.pirt) return false;
+        if (!term) return true;
+        return `${i.nama_pemilik || ''} ${i.jenis_usaha || ''} ${i.nib || ''}`.toLowerCase().includes(term);
+      });
+      const sort = document.getElementById('businessSort').value;
+      if (sort) filtered.sort((a, b) => String(a[sort] || '').localeCompare(String(b[sort] || ''), 'id'));
+      const size = 12;
+      const pages = Math.max(1, Math.ceil(filtered.length / size));
+      businessPage = Math.min(pages, Math.max(1, page));
+      renderCards(filtered.slice((businessPage - 1) * size, businessPage * size));
+      document.getElementById('businessPager').hidden = pages <= 1;
+      document.getElementById('businessPrev').disabled = businessPage === 1;
+      document.getElementById('businessNext').disabled = businessPage === pages;
+      document.getElementById('businessCount').textContent = 'Halaman ' + businessPage + ' dari ' + pages + ' · ' + filtered.length + ' usaha';
+      if (page > 1 || document.activeElement.closest('#businessPager')) document.getElementById('umkmList').scrollIntoView({block:'start'});
+    }
+    fetch('/api/lapak').then(res => res.json()).then(json => {
+      if (json.status === 'success') {
+        umkmData = json.data || [];
+        document.getElementById('kUmkm').textContent = umkmData.length;
+        document.getElementById('kNib').textContent = umkmData.filter(x => x.nib).length;
+        document.getElementById('kHalal').textContent = umkmData.filter(x => x.sertifikasi_halal).length;
+        filterUMKM();
+      }
+    }).catch(() => {
+      document.getElementById('umkmList').innerHTML = '<div class="empty-state"><i class="ti ti-alert-triangle"></i><p>Gagal memuat data UMKM.</p></div>';
+    });
+  </script>
+</body>
+</html>

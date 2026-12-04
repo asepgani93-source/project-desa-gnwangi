@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Admin Penduduk - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  
+  <style>
+    body { background: var(--bg-page); color: var(--text-primary); }
+
+    .admin-container { max-width: 1240px; margin: 1.75rem auto 3rem; padding: 0 1.25rem; }
+    .directory-banner {
+      padding: clamp(1.4rem, 4vw, 2.65rem);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(95deg, #153e31 12%, rgba(21,62,49,.94) 40%, rgba(21,62,49,.12)), url('/images/galeri/terasering-gunung.jpeg') center 52% / cover;
+      color: white;
+    }
+    .directory-banner h1 { font: 700 clamp(1.65rem, 4vw, 2.5rem)/1.16 var(--font-heading); color: white; letter-spacing: -.035em; margin: 0; }
+    .directory-banner p { margin: .6rem 0 0; color: #edf5ed; font-size: .92rem; }
+    .card { margin-top: 1rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: clamp(.85rem, 2vw, 1.5rem); }
+    .directory-actions, .directory-exports { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .directory-actions { border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem; }
+    .directory-exports { margin-inline-start: auto; }
+    .directory-action, .row-action { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: .6rem; color: var(--text-heading); font: 600 .84rem var(--font-body); text-decoration: none; cursor: pointer; }
+    .directory-action { min-height: 42px; padding: .5rem .85rem; }
+    .directory-action.primary { background: var(--primary-solid); border-color: transparent; color: white; }
+    .directory-action:hover, .row-action:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+    .directory-actions :focus-visible, .row-action:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .directory-action:disabled { opacity: .55; cursor: default; }
+    .row-actions { display: flex; gap: .3rem; }
+    .row-action { width: 32px; height: 32px; padding: 0; }
+    .row-action.danger:hover { color: #b91c1c; background: #fef2f2; }
+    .directory-scroll { overflow-x: auto; clear: both; }
+    #tabelPenduduk { min-width: 880px; }
+    #tabelPenduduk tbody td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+    #tabelPenduduk tbody td:nth-child(2) { font-weight: 650; color: var(--text-heading); }
+    #tabelPenduduk tbody tr:hover td { background: var(--primary-soft); }
+    @media (max-width: 640px) {
+      .admin-container { padding-inline: .75rem; margin-top: 1rem; }
+      .directory-exports { margin-inline-start: 0; }
+      .directory-actions { gap: .65rem; }
+      .row-action, .directory-action { min-height: 44px; }
+      .row-action { min-width: 44px; }
+    }
+    .pdk-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 560px) { .pdk-form-grid { grid-template-columns: 1fr; } }
+    .pdk-fg label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.25rem; }
+    .pdk-fg input, .pdk-fg select { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-page); color: var(--text-heading); font-family: var(--font-body); font-size: 0.88rem; }
+
+    /* DataTables Dark & Light Overrides */
+    .dataTables_wrapper { color: var(--text-primary); }
+    .dataTables_wrapper .dataTables_filter input,
+    .dataTables_wrapper .dataTables_length select { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 0.38rem 0.65rem; font-family: var(--font-body); background: var(--bg-page); color: var(--text-heading); }
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter { color: var(--text-secondary); font-size: 0.84rem; margin-bottom: 0.65rem; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button { color: var(--text-primary) !important; border-radius: var(--radius-sm) !important; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current { background: var(--primary-solid) !important; color: #fff !important; border-color: var(--primary-solid) !important; }
+    table.dataTable.no-footer { border-bottom: 1px solid var(--border-color); }
+    table.dataTable thead th { border-bottom: 2px solid var(--border-color); font-family: var(--font-heading); font-weight: 600; color: var(--text-heading); background: var(--bg-subtle); }
+    table.dataTable tbody tr { background: var(--bg-card) !important; }
+    table.dataTable tbody td { border-bottom: 1px solid var(--border-color); font-size: 0.84rem; color: var(--text-primary); padding: 0.72rem; }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <script src="/js/cetak-penduduk.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="admin-bar">
+    <a href="/" class="brand"><img src="/images/lambang.png?v=1.1" alt="Logo"> Panel Admin Desa Gunungwangi</a>
+    <div class="links">
+      <a href="/"><i class="ti ti-home"></i> Beranda</a>
+      <a href="/admin"><i class="ti ti-layout-dashboard"></i> Panel Terpadu</a>
+      <a href="/admin-berita"><i class="ti ti-news"></i> Kelola Berita</a>
+      <a href="/admin-penduduk" class="active"><i class="ti ti-users"></i> Data Penduduk</a>
+      <a href="/dashboard"><i class="ti ti-chart-bar"></i> Statistik</a>
+      <span class="user-chip"><i class="ti ti-user-shield"></i> <span id="userBadge">Admin</span></span>
+      <button type="button" class="bar-btn" id="themeToggle" aria-label="Ganti Tema" title="Mode Terang / Gelap"><i class="ti ti-moon"></i></button>
+      <button type="button" class="btn-logout" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar</button>
+    </div>
+  </div>
+  <script>try{var b=sessionStorage.getItem('desa_staff_badge'),el=document.getElementById('userBadge');if(b&&el)el.textContent=b;}catch(_){}</script>
+
+  <div class="admin-container">
+    <header class="directory-banner">
+      <h1>Data Kependudukan</h1>
+      <p>Desa Gunungwangi<span id="directoryTotal"></span></p>
+    </header>
+    <div class="card">
+      <div class="directory-actions">
+        <button type="button" class="directory-action primary" onclick="openPdkModal('add')"><i class="ti ti-user-plus"></i> Tambah Penduduk</button>
+        <button type="button" id="btnCetakPenduduk" class="directory-action" style="display:none"><i class="ti ti-printer"></i> Cetak Data Penduduk</button>
+        <div class="directory-exports">
+          <a href="/api/penduduk/export" class="directory-action"><i class="ti ti-file-spreadsheet"></i> Ekspor Excel</a>
+          <a href="/api/penduduk/export/csv" class="directory-action"><i class="ti ti-file-text"></i> Ekspor CSV</a>
+        </div>
+      </div>
+      <table id="tabelPenduduk" class="display" style="width:100%">
+        <thead>
+          <tr>
+            <th>NIK</th>
+            <th>Nama Lengkap</th>
+            <th>L/P</th>
+            <th>Tempat Lahir</th>
+            <th>Tgl Lahir</th>
+            <th>Agama</th>
+            <th>Status</th>
+            <th>Pekerjaan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Data loaded via Ajax -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Add/Edit Penduduk -->
+  <dialog id="pdkModal" class="desa-dialog" closedby="any" aria-labelledby="pdkModalTitle">
+    <div class="desa-dialog-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:0.65rem;">
+        <h3 id="pdkModalTitle" style="margin:0; font-size:1.05rem;">Tambah Penduduk</h3>
+        <button type="button" onclick="closePdkModal()" aria-label="Tutup dialog" style="border:none;background:none;font-size:1.25rem;cursor:pointer;color:var(--text-secondary);"><i class="ti ti-x"></i></button>
+      </div>
+      <form onsubmit="savePdk(event)">
+        <div class="pdk-form-grid">
+          <div class="pdk-fg"><label for="fNik">NIK *</label><input id="fNik" required maxlength="16"></div>
+          <div class="pdk-fg"><label for="fNama">Nama Lengkap *</label><input id="fNama" required></div>
+          <div class="pdk-fg"><label for="fJk">Jenis Kelamin</label><select id="fJk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+          <div class="pdk-fg"><label for="fTmpt">Tempat Lahir</label><input id="fTmpt"></div>
+          <div class="pdk-fg"><label for="fTgl">Tanggal Lahir</label><input id="fTgl" placeholder="DD/MM/YYYY"></div>
+          <div class="pdk-fg"><label for="fAgama">Agama</label><input id="fAgama" value="Islam"></div>
+          <div class="pdk-fg"><label for="fStatus">Status</label><input id="fStatus" value="Kawin"></div>
+          <div class="pdk-fg"><label for="fPekerjaan">Pekerjaan</label><input id="fPekerjaan"></div>
+          <div class="pdk-fg"><label for="fRt">RT</label><input id="fRt" maxlength="4"></div>
+          <div class="pdk-fg"><label for="fRw">RW</label><input id="fRw" maxlength="4"></div>
+        </div>
+        <div class="pdk-fg" style="margin-top:0.75rem;"><label for="fAlamat">Alamat</label><input id="fAlamat"></div>
+        <div style="margin-top:1.1rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" onclick="closePdkModal()" style="padding:0.5rem 1rem;border:1px solid var(--border-strong);background:var(--bg-page);color:var(--text-heading);border-radius:6px;cursor:pointer;">Batal</button>
+          <button type="submit" style="padding:0.5rem 1.1rem;background:var(--primary-solid);color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- jQuery & DataTables JS -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  
+  <script>
+    let dtTable = null;
+    let pdkMode = 'add';
+    let rowsMap = {};
+    let isAdminRole = false;
+
+    function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+
+    $(document).ready(async function() {
+      try {
+        const authRes = await fetch('/api/auth/status');
+        const auth = await authRes.json();
+        isAdminRole = auth.user && auth.user.role === 'admin';
+      } catch (_) {}
+
+      dtTable = $('#tabelPenduduk').DataTable({
+        "processing": true,
+        "serverSide": false,
+        "dom": 'lf<"directory-scroll"rt>ip',
+        "ajax": {
+            "url": "/api/penduduk?limit=2147483647",
+            "dataSrc": function ( json ) {
+                if(json.status === 'success') {
+                    document.getElementById('directoryTotal').textContent = ' · ' + json.data.length.toLocaleString('id-ID') + ' penduduk terdaftar';
+                    rowsMap = {};
+                    json.data.forEach(r => { rowsMap[r.nik] = r; });
+                    return json.data;
+                }
+                return [];
+            }
+        },
+        "drawCallback": function () {
+          const table = this.api();
+          const button = document.getElementById('btnCetakPenduduk');
+          if (!isAdminRole) return;
+          button.style.display = 'inline-flex';
+          button.disabled = table.rows({search: 'applied'}).count() === 0;
+          button.onclick = () => cetakDaftarPenduduk(table.rows({search: 'applied', order: 'applied'}).data().toArray(), table.search());
+        },
+        "columns": [
+            { "data": "nik" },
+            { "data": "nama" },
+            { "data": "jk" },
+            { "data": "tempat_lahir" },
+            { "data": "tgl_lahir" },
+            { "data": "agama" },
+            { "data": "status" },
+            { "data": "pekerjaan" },
+            { "data": null, "orderable": false, "render": function(data, type, row) {
+                const nikEsc = esc(row.nik);
+                return `<div class="row-actions">
+                  <button onclick="openPdkModal('edit','${nikEsc}')" class="row-action" title="Edit"><i class="ti ti-pencil"></i></button>
+                  <button onclick="resetWargaPin('${nikEsc}')" class="row-action" title="Reset Password ke 12345678"><i class="ti ti-key"></i></button>
+                  ${isAdminRole ? `<button onclick="deletePdk('${nikEsc}')" class="row-action danger" title="Hapus"><i class="ti ti-trash"></i></button>` : ''}
+                </div>`;
+              }
+            }
+        ],
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json"
+        }
+      });
+    });
+
+    function openPdkModal(mode, nik = '') {
+      pdkMode = mode;
+      document.getElementById('pdkModalTitle').textContent = mode === 'add' ? 'Tambah Data Penduduk' : 'Edit Data Penduduk';
+      const nikEl = document.getElementById('fNik');
+      if (mode === 'add') {
+        nikEl.readOnly = false; nikEl.value = '';
+        ['fNama','fTmpt','fTgl','fPekerjaan','fRt','fRw','fAlamat'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('fAgama').value = 'Islam';
+        document.getElementById('fStatus').value = 'Kawin';
+      } else {
+        const r = rowsMap[nik]; if (!r) return;
+        nikEl.readOnly = true; nikEl.value = r.nik || '';
+        document.getElementById('fNama').value = r.nama || '';
+        document.getElementById('fJk').value = r.jk === 'P' ? 'P' : 'L';
+        document.getElementById('fTmpt').value = r.tempat_lahir || '';
+        document.getElementById('fTgl').value = r.tgl_lahir || '';
+        document.getElementById('fAgama').value = r.agama || '';
+        document.getElementById('fStatus').value = r.status || '';
+        document.getElementById('fPekerjaan').value = r.pekerjaan || '';
+        document.getElementById('fRt').value = r.rt || '';
+        document.getElementById('fRw').value = r.rw || '';
+        document.getElementById('fAlamat').value = r.alamat || '';
+      }
+      if (window.DesaUI) window.DesaUI.openDialog('pdkModal');
+      else document.getElementById('pdkModal').showModal();
+    }
+    function closePdkModal() {
+      if (window.DesaUI) window.DesaUI.closeDialog('pdkModal');
+      else document.getElementById('pdkModal').close();
+    }
+
+    async function savePdk(e) {
+      e.preventDefault();
+      const nik = document.getElementById('fNik').value;
+      const nama = document.getElementById('fNama').value;
+      if (pdkMode === 'edit') {
+        const ok = await window.DesaUI.confirmUpdate('Perubahan data penduduk akan langsung tersimpan ke database SIAK Desa.', `NIK ${nik} — ${nama}`);
+        if (!ok) return;
+      }
+      const body = {
+        nik, nama, jk: document.getElementById('fJk').value,
+        tempat_lahir: document.getElementById('fTmpt').value, tgl_lahir: document.getElementById('fTgl').value,
+        agama: document.getElementById('fAgama').value, status: document.getElementById('fStatus').value,
+        pekerjaan: document.getElementById('fPekerjaan').value, rt: document.getElementById('fRt').value,
+        rw: document.getElementById('fRw').value, alamat: document.getElementById('fAlamat').value
+      };
+      const url = pdkMode === 'add' ? '/api/penduduk' : `/api/penduduk/${encodeURIComponent(nik)}`;
+      const method = pdkMode === 'add' ? 'POST' : 'PUT';
+      const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await res.json();
+      if (d.status === 'success') {
+        closePdkModal();
+        dtTable.ajax.reload();
+        if (window.DesaUI) window.DesaUI.toast(d.message, 'success');
+      } else {
+        if (window.DesaUI) window.DesaUI.toast(d.message, 'error');
+        else alert(d.message);
+      }
+    }
+
+    async function resetWargaPin(nik) {
+      const r = rowsMap[nik];
+      const ok = await window.DesaUI.confirmUpdate(
+        'Reset Password Layanan Mandiri warga ini ke password default (12345678)?',
+        `NIK ${nik}${r && r.nama ? ' — ' + r.nama : ''}`
+      );
+      if (!ok) return;
+      const res = await fetch('/api/warga/reset-pin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nik }) });
+      const d = await res.json();
+      if (window.DesaUI) window.DesaUI.toast(d.message, d.status === 'success' ? 'success' : 'error');
+      else alert(d.message);
+    }
+
+    async function deletePdk(nik) {
+      const r = rowsMap[nik];
+      const ok = await window.DesaUI.confirmDelete(
+        'Data penduduk ini akan dihapus permanen dari database SIAK Desa.',
+        `NIK ${nik}${r && r.nama ? ' — ' + r.nama : ''}`
+      );
+      if (!ok) return;
+      const res = await fetch(`/api/penduduk/${encodeURIComponent(nik)}`, { method: 'DELETE' });
+      const d = await res.json();
+      if (window.DesaUI) window.DesaUI.toast(d.message, d.status === 'success' ? 'success' : 'error');
+      else alert(d.message);
+      if (d.status === 'success') dtTable.ajax.reload();
+    }
+
+    async function doLogout(){
+      try{sessionStorage.removeItem('desa_staff_badge');sessionStorage.removeItem('desa_staff_role');}catch(_){}
+      await fetch('/api/logout',{method:'POST'});
+      window.location.href='/admin/login';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Lembaga Desa - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <style>
+    body{background:var(--bg-page)}.topbar{background:var(--bg-surface-header);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}.topbar a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;display:flex;align-items:center;gap:.5rem}
+    .hero-lembaga{background:var(--bg-surface-header);padding:2.5rem 2rem 4rem;text-align:center;color:#fff}.hero-lembaga h1{font-family:var(--font-heading);font-size:2rem;font-weight:800;margin-bottom:.5rem}.hero-lembaga p{opacity:.8}
+    .lembaga-container{max-width:1000px;margin:-2rem auto 2rem;padding:0 1rem}
+    .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;background:var(--bg-card);border:1px solid var(--border-color);padding:.75rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+    .tab-btn{padding:.5rem 1rem;border:none;background:transparent;border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font-heading);font-weight:600;font-size:.85rem;color:var(--text-secondary);transition:var(--transition)}.tab-btn:hover{background:var(--bg-page)}.tab-btn.active{background:var(--primary-solid);color:#fff}
+    .lembaga-card{background:var(--bg-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden;display:none}.lembaga-card.active{display:block}
+    .lembaga-header{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:1.5rem;color:#fff}.lembaga-header h2{font-family:var(--font-heading);font-size:1.2rem;margin-bottom:.5rem}.lembaga-header p{opacity:.85;font-size:.9rem;line-height:1.6}
+    .anggota-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 220px),1fr));gap:1rem;padding:1.5rem}
+    .anggota-card{text-align:center;padding:1.5rem 1rem;background:var(--bg-page);border-radius:var(--radius-md);transition:var(--transition)}.anggota-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+    .anggota-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));margin:0 auto .75rem;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;font-family:var(--font-heading)}
+    .anggota-name{font-weight:700;font-size:.9rem;color:var(--text-heading)}.anggota-jabatan{font-size:.8rem;color:var(--text-secondary);margin-top:.25rem;background:var(--primary-soft);display:inline-block;padding:.2rem .6rem;border-radius:var(--radius-sm)}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a></div>
+  <div class="hero-lembaga"><h1><i class="ti ti-users-group"></i> Lembaga Desa</h1><p>Organisasi dan Lembaga Kemasyarakatan Desa Gunungwangi</p></div>
+  <div class="lembaga-container">
+    <div class="tabs" id="tabs"></div>
+    <div id="lembagaContent"></div>
+  </div>
+  <script>
+    const icons = {bpd:'ti-gavel',pkk:'ti-heart-handshake',karangtaruna:'ti-run',lpmd:'ti-affiliate',linmas:'ti-shield-check'};
+    const initials = n => n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    async function init(){
+      const res=await fetch('/api/lembaga');const{data}=await res.json();
+      const keys=Object.keys(data);
+      document.getElementById('tabs').innerHTML=keys.map((k,i)=>`<button class="tab-btn ${i===0?'active':''}" onclick="showTab('${k}',this)">${data[k].nama.split('(')[0].trim()}</button>`).join('');
+      document.getElementById('lembagaContent').innerHTML=keys.map((k,i)=>`
+        <div class="lembaga-card ${i===0?'active':''}" id="tab-${k}">
+          <div class="lembaga-header"><h2><i class="ti ${icons[k]||'ti-users'}"></i> ${data[k].nama}</h2><p>${data[k].deskripsi}</p></div>
+          <div class="anggota-grid">${data[k].anggota.map(a=>`
+            <div class="anggota-card"><div class="anggota-avatar">${initials(a.nama)}</div><div class="anggota-name">${a.nama}</div><div class="anggota-jabatan">${a.jabatan}</div></div>
+          `).join('')}</div>
+        </div>`).join('');
+    }
+    function showTab(key,btn){
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+      document.querySelectorAll('.lembaga-card').forEach(c=>c.classList.remove('active'));
+      document.getElementById('tab-'+key).classList.add('active');
+    }
+    init();
+  </script>
+</body>
+</html>

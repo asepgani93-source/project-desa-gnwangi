@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Infografis IDM - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <style>
+    body{background:var(--bg-page)}.topbar{background:var(--bg-surface-header);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}.topbar a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;display:flex;align-items:center;gap:.5rem}
+    .hero-idm{background:var(--bg-surface-header);padding:2.5rem 2rem 4rem;text-align:center;color:#fff}.hero-idm h1{font-family:var(--font-heading);font-size:2rem;font-weight:800;margin-bottom:.5rem}.hero-idm p{opacity:.8}
+    .idm-container{max-width:1000px;margin:-2rem auto 2rem;padding:0 1rem}
+    .idm-main{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+    .card{background:var(--bg-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden}
+    .card-body{padding:2rem;text-align:center}
+    .gauge-wrap{position:relative;width:220px;height:140px;margin:0 auto 1rem}
+    .gauge-svg{width:100%;height:100%}
+    .gauge-bg{fill:none;stroke:#e2e8f0;stroke-width:20}
+    .gauge-fill{fill:none;stroke-width:20;stroke-linecap:round;transition:stroke-dashoffset 1.5s ease}
+    .gauge-text{font-family:var(--font-heading);font-weight:800;font-size:2rem;fill:var(--text-heading)}
+    .gauge-label{font-size:.8rem;fill:var(--text-secondary)}
+    .status-badge{display:inline-block;padding:.5rem 1.5rem;border-radius:2rem;font-family:var(--font-heading);font-weight:700;font-size:1.1rem;margin:.75rem 0}
+    .status-berkembang{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e}
+    .indicator-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+    .indicator-item{display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg-page);border-radius:var(--radius-md)}.indicator-icon{width:48px;height:48px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex-shrink:0}
+    .indicator-info{flex:1}.indicator-name{font-weight:600;font-size:.9rem;color:var(--text-heading);margin-bottom:.35rem}.indicator-bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}.indicator-fill{height:100%;border-radius:4px;transition:width 1s}.indicator-value{font-family:var(--font-heading);font-weight:800;font-size:1.1rem;color:var(--text-heading);text-align:right;min-width:60px}
+    .history-table{width:100%;border-collapse:collapse}.history-table th{text-align:left;padding:.75rem;background:var(--bg-page);font-size:.8rem;color:var(--text-secondary);font-weight:600}.history-table td{padding:.75rem;border-bottom:1px solid var(--border-color);font-size:.9rem}
+    @media(max-width:768px){.idm-main{grid-template-columns:1fr}}
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+  <link rel="stylesheet" href="/css/direktori-desa.css">
+</head>
+<body class="desa-page idm-page">
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a></div>
+  <div class="hero-idm"><h1><i class="ti ti-chart-donut-3"></i> Infografis IDM</h1><p>Indeks Desa Membangun - Desa Gunungwangi</p></div>
+  <div class="idm-container">
+    <div class="idm-main">
+      <div class="card"><div class="card-body">
+        <h3 id="idmYearTitle" style="font-family:var(--font-heading);font-weight:700;margin-bottom:1rem;color:var(--text-heading)">Skor IDM 2026</h3>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 200 120">
+            <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100"/>
+            <path class="gauge-fill" id="gaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" stroke="#10b981" style="stroke-dasharray:251;stroke-dashoffset:75"/>
+            <text class="gauge-text" id="gaugeScore" x="100" y="90" text-anchor="middle">0.7025</text>
+            <text class="gauge-label" x="100" y="110" text-anchor="middle">dari 1.0000</text>
+          </svg>
+        </div>
+        <div class="status-badge status-berkembang" id="idmStatusBadge"><i class="ti ti-trending-up"></i> DESA BERKEMBANG</div>
+        <p id="idmNote" style="font-size:.85rem;color:var(--text-secondary);margin-top:.5rem">Berdasarkan SK Kemendesa PDTT 2026</p>
+      </div></div>
+      <div class="card"><div class="card-body" style="text-align:left">
+        <h3 style="font-family:var(--font-heading);font-weight:700;margin-bottom:1rem;color:var(--text-heading)">Komponen Indeks</h3>
+        <div class="indicator-grid">
+          <div class="indicator-item"><div class="indicator-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="ti ti-heart"></i></div><div class="indicator-info"><div class="indicator-name">Ketahanan sosial (IKS)</div><div class="indicator-bar"><div class="indicator-fill" id="barIks" style="width:72%;background:#10b981"></div></div></div><div class="indicator-value" id="valIks">0.7200</div></div>
+          <div class="indicator-item"><div class="indicator-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)"><i class="ti ti-coin"></i></div><div class="indicator-info"><div class="indicator-name">Ketahanan ekonomi (IKE)</div><div class="indicator-bar"><div class="indicator-fill" id="barIke" style="width:65%;background:#3b82f6"></div></div></div><div class="indicator-value" id="valIke">0.6500</div></div>
+          <div class="indicator-item"><div class="indicator-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="ti ti-leaf"></i></div><div class="indicator-info"><div class="indicator-name">Ketahanan lingkungan (IKL)</div><div class="indicator-bar"><div class="indicator-fill" id="barIkl" style="width:74%;background:#f59e0b"></div></div></div><div class="indicator-value" id="valIkl">0.7375</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem"><div class="card-body" style="text-align:left">
+      <h3 style="font-family:var(--font-heading);font-weight:700;margin-bottom:1rem;color:var(--text-heading)"><i class="ti ti-history"></i> Riwayat IDM</h3>
+      <div class="history-scroll" role="region" aria-label="Riwayat skor IDM per tahun" tabindex="0"><table class="history-table"><thead><tr><th>Tahun</th><th>Skor IDM</th><th>Status</th><th>IKS</th><th>IKE</th><th>IKL</th></tr></thead>
+      <tbody id="idmHistoryBody">
+        <tr><td>2024</td><td style="font-weight:700">0.6450</td><td><span style="background:#fee2e2;color:#991b1b;padding:.15rem .4rem;border-radius:.25rem;font-size:.75rem;font-weight:600">Tertinggal</span></td><td>0.6500</td><td>0.5800</td><td>0.7050</td></tr>
+        <tr><td>2025</td><td style="font-weight:700">0.6780</td><td><span style="background:#fef3c7;color:#92400e;padding:.15rem .4rem;border-radius:.25rem;font-size:.75rem;font-weight:600">Berkembang</span></td><td>0.6900</td><td>0.6200</td><td>0.7240</td></tr>
+        <tr style="background:var(--primary-soft)"><td>2026</td><td style="font-weight:700;color:var(--primary)">0.7025</td><td><span style="background:#d1fae5;color:#059669;padding:.15rem .4rem;border-radius:.25rem;font-size:.75rem;font-weight:600">Berkembang</span></td><td>0.7200</td><td>0.6500</td><td>0.7375</td></tr>
+      </tbody></table></div>
+    </div></div>
+
+    <div class="card"><div class="card-body" style="text-align:left">
+      <h3 style="font-family:var(--font-heading);font-weight:700;margin-bottom:1rem;color:var(--text-heading)"><i class="ti ti-info-circle"></i> Klasifikasi Desa</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 180px),1fr));gap:.75rem">
+        <div style="padding:.75rem;background:#fee2e2;border-radius:var(--radius-md);text-align:center"><div style="font-weight:700;color:#991b1b">Sangat Tertinggal</div><div style="font-size:.8rem;color:#b91c1c">IDM &le; 0.491</div></div>
+        <div style="padding:.75rem;background:#fff7ed;border-radius:var(--radius-md);text-align:center"><div style="font-weight:700;color:#9a3412">Tertinggal</div><div style="font-size:.8rem;color:#c2410c">0.491 &lt; IDM &le; 0.599</div></div>
+        <div style="padding:.75rem;background:#fef3c7;border-radius:var(--radius-md);text-align:center;border:2px solid #f59e0b"><div style="font-weight:700;color:#92400e">Berkembang (Saat Ini)</div><div style="font-size:.8rem;color:#b45309">0.599 &lt; IDM &le; 0.707</div></div>
+        <div style="padding:.75rem;background:#d1fae5;border-radius:var(--radius-md);text-align:center"><div style="font-weight:700;color:#065f46">Maju</div><div style="font-size:.8rem;color:#047857">0.707 &lt; IDM &le; 0.815</div></div>
+        <div style="padding:.75rem;background:#dbeafe;border-radius:var(--radius-md);text-align:center"><div style="font-weight:700;color:#1e40af">Mandiri</div><div style="font-size:.8rem;color:#1d4ed8">IDM &gt; 0.815</div></div>
+      </div>
+    </div></div>
+  </div>
+  <script>
+    fetch('/api/idm').then(r => r.json()).then(res => {
+      if (res.status !== 'success' || !Array.isArray(res.data) || res.data.length === 0) return;
+      const list = res.data;
+      const latest = list[list.length - 1];
+      const skor = Number(latest.skor_idm);
+      const iks = Number(latest.iks);
+      const ike = Number(latest.ike);
+      const ikl = Number(latest.ikl);
+
+      document.getElementById('idmYearTitle').textContent = 'Skor IDM ' + latest.tahun;
+      document.getElementById('gaugeScore').textContent = skor.toFixed(4);
+      document.getElementById('gaugeFill').style.strokeDashoffset = Math.round(251 * (1 - Math.min(1, Math.max(0, skor))));
+      document.getElementById('idmStatusBadge').innerHTML = `<i class="ti ti-trending-up"></i> DESA ${String(latest.status_desa).toUpperCase()}`;
+      document.getElementById('idmNote').textContent = `Berdasarkan SK Kemendesa PDTT ${latest.tahun}`;
+
+      document.getElementById('barIks').style.width = Math.round(iks * 100) + '%';
+      document.getElementById('valIks').textContent = iks.toFixed(4);
+      document.getElementById('barIke').style.width = Math.round(ike * 100) + '%';
+      document.getElementById('valIke').textContent = ike.toFixed(4);
+      document.getElementById('barIkl').style.width = Math.round(ikl * 100) + '%';
+      document.getElementById('valIkl').textContent = ikl.toFixed(4);
+
+      document.getElementById('idmHistoryBody').innerHTML = list.map((row, idx) => {
+        const isLast = idx === list.length - 1;
+        const st = String(row.status_desa || '');
+        const badgeStyle = st.includes('Tertinggal')
+          ? 'background:#fee2e2;color:#991b1b;'
+          : st === 'Maju' || st === 'Mandiri' || isLast
+          ? 'background:#d1fae5;color:#059669;'
+          : 'background:#fef3c7;color:#92400e;';
+        return `<tr ${isLast ? 'style="background:var(--primary-soft)"' : ''}>
+          <td>${row.tahun}</td>
+          <td style="font-weight:700;${isLast ? 'color:var(--primary)' : ''}">${Number(row.skor_idm).toFixed(4)}</td>
+          <td><span style="${badgeStyle}padding:.15rem .4rem;border-radius:.25rem;font-size:.75rem;font-weight:600">${st}</span></td>
+          <td>${Number(row.iks).toFixed(4)}</td>
+          <td>${Number(row.ike).toFixed(4)}</td>
+          <td>${Number(row.ikl).toFixed(4)}</td>
+        </tr>`;
+      }).join('');
+    }).catch(() => {});
+  </script>
+</body>
+</html>

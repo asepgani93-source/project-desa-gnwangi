@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Arsip Desa - Desa Gunungwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .arsip-list { overflow-x: auto; }
+    @media (max-width: 700px) {
+      .arsip-list { padding: 0; background: transparent; border: 0; box-shadow: none; overflow: visible; }
+      .arsip-list table, .arsip-list tbody { display: block; }
+      .arsip-list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .arsip-list tbody { display: grid; gap: .8rem; }
+      .arsip-list tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--bg-card); }
+      .arsip-list td { padding: 0; border: 0; overflow-wrap: break-word; }
+      .arsip-list td:first-child { font-weight: 700; color: var(--text-heading); }
+      .arsip-list td[data-label] { font-size: .9rem; }
+      .arsip-list td[data-label]::before { content: attr(data-label) " · "; color: var(--text-secondary); }
+      .arsip-list td:last-child { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; }
+      .arsip-list .btn-dl { min-height: 44px; white-space: nowrap; }
+      #arsipModal > div { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <div class="page-hero"><h1><i class="ti ti-archive"></i> Arsip Desa</h1><p>Dokumen Arsip Kewilayahan dan Aset</p></div>
+  <div class="container">
+    <p style="margin-bottom:1rem"><a href="/#lacak-layanan">Lacak pengajuan arsip dengan nomor resi</a></p>
+    <section id="arsipReceipt" class="card" hidden tabindex="-1" style="margin-bottom:1rem">
+      <h2>Pengajuan arsip diterima</h2>
+      <p>Simpan nomor resi ini untuk memeriksa keputusan petugas.</p>
+      <p><strong id="receiptCode" style="overflow-wrap:anywhere"></strong></p>
+      <a id="receiptLink" href="/#lacak-layanan">Lihat status pengajuan</a>
+    </section>
+    <div class="card arsip-list">
+      <table>
+        <thead><tr><th>Nama Dokumen</th><th>Jenis Arsip</th><th>Tahun</th><th>Akses</th></tr></thead>
+        <tbody id="dataList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Pengajuan Akses Arsip -->
+  <div id="arsipModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:999; align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:var(--bg-card); border-radius:var(--radius-lg); max-width:460px; width:100%; padding:1.5rem; box-shadow:var(--shadow-xl);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:0.5rem;">
+        <h3 style="margin:0; font-size:1.05rem;"><i class="ti ti-lock-open"></i> Ajukan Izin Akses Arsip</h3>
+        <button onclick="closeArsipModal()" style="border:none;background:none;font-size:1.25rem;cursor:pointer;color:var(--text-secondary);"><i class="ti ti-x"></i></button>
+      </div>
+      <form onsubmit="submitArsipReq(event)">
+        <input type="hidden" id="arId">
+        <p id="arDocName" style="font-size:0.85rem; font-weight:600; color:var(--primary); margin-bottom:0.85rem;"></p>
+        <div style="margin-bottom:0.75rem;"><label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Nama Pemohon *</label><input id="arPemohon" required style="width:100%;padding:0.55rem;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-page);color:var(--text-primary);"></div>
+        <div style="margin-bottom:0.75rem;"><label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">NIK (16 Digit) *</label><input id="arNik" required maxlength="16" style="width:100%;padding:0.55rem;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-page);color:var(--text-primary);"></div>
+        <div style="margin-bottom:1rem;"><label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Keperluan *</label><textarea id="arKeperluan" rows="3" required placeholder="Jelaskan tujuan akses dokumen..." style="width:100%;padding:0.55rem;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-page);color:var(--text-primary);"></textarea></div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" onclick="closeArsipModal()" style="padding:0.5rem 1rem;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-page);cursor:pointer;">Batal</button>
+          <button type="submit" class="btn-dl" style="border:none;padding:0.5rem 1rem;cursor:pointer;">Kirim Permohonan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+    fetch('/api/arsip').then(r=>r.json()).then(d=>{
+      document.getElementById('dataList').innerHTML = (d.data||[]).map(i=>`<tr><td>${esc(i.nama)}</td><td data-label="Jenis arsip">${esc(i.jenis)}</td><td data-label="Tahun">${esc(i.tahun)}</td><td>${i.file?`<a href="${esc(i.file)}" target="_blank" class="btn-dl"><i class="ti ti-download"></i> Unduh</a> `:' '}<button type="button" class="btn-dl" style="border:none;cursor:pointer;" onclick="openArsipModal(${i.id}, '${esc(i.nama).replace(/'/g,"\\'")}')"><i class="ti ti-lock"></i> Ajukan Akses</button></td></tr>`).join('');
+    });
+
+    function openArsipModal(id, nama){
+      document.getElementById('arId').value = id;
+      document.getElementById('arDocName').textContent = 'Dokumen: ' + nama;
+      document.getElementById('arsipModal').style.display = 'flex';
+    }
+    function closeArsipModal(){ document.getElementById('arsipModal').style.display = 'none'; }
+    async function submitArsipReq(e){
+      e.preventDefault();
+      const form = e.currentTarget;
+      const submit = form.querySelector('[type=submit]');
+      if (submit.disabled) return;
+      submit.disabled = true;
+      try {
+      const id = document.getElementById('arId').value;
+      const res = await fetch('/api/arsip/' + id + '/request', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          nama_pemohon: document.getElementById('arPemohon').value,
+          nik: document.getElementById('arNik').value,
+          keperluan: document.getElementById('arKeperluan').value
+        })
+      });
+      const json = await res.json();
+      if (json.status !== 'success') { alert(json.message); return; }
+      document.getElementById('receiptCode').textContent = json.data.kode_resi;
+      document.getElementById('receiptLink').href = '/#lacak-layanan/' + encodeURIComponent(json.data.kode_resi);
+      form.reset();
+      closeArsipModal();
+      const receipt = document.getElementById('arsipReceipt');
+      receipt.hidden = false;
+      receipt.focus();
+      } catch {
+        alert('Konfirmasi pengajuan belum diterima. Periksa koneksi Anda.');
+      } finally { submit.disabled = false; }
+    }
+  </script>
+</body>
+</html>

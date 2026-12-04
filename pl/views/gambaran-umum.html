@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Gambaran Umum Desa - Desa Gunungwangi</title>
+  <meta name="description" content="Gambaran Umum Geografis, Administrasi, Batas Wilayah, dan Potensi Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body { background: var(--bg-page); color: var(--text-primary); }
+    .topbar { background: var(--bg-surface-header); padding: 0.85rem 1.75rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; z-index: 100; }
+    [data-theme="dark"] .topbar { background: #18181b; border-bottom-color: var(--border-color); }
+    .topbar a, .topbar-btn { color: #ffffff; font-family: var(--font-heading); font-weight: 600; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.75rem; border-radius: var(--radius-sm); background: transparent; border: none; cursor: pointer; transition: var(--transition); }
+    .topbar a:hover, .topbar-btn:hover, .topbar-nav a.active { background: rgba(255,255,255,0.16); color: #ffffff; }
+    .topbar-nav { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+
+    .hero-sub { background: var(--bg-surface-header); color: #ffffff; padding: 2.75rem 1.5rem 4.75rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    [data-theme="dark"] .hero-sub { background: #18181b; border-bottom-color: var(--border-color); }
+    .hero-sub h1 { color: #ffffff; font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 0.45rem; display: inline-flex; align-items: center; gap: 0.55rem; }
+    .hero-sub p { color: rgba(255,255,255,0.85); max-width: 640px; margin: 0 auto; font-size: 0.95rem; }
+
+    .sub-shell { max-width: 1060px; margin: -2.5rem auto 3.5rem; padding: 0 1.25rem; position: relative; z-index: 10; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 1.2rem 1.25rem; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 0.9rem; }
+    .kpi-icon { width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
+    .kpi-val { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-heading); line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .kpi-lbl { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.15rem; }
+
+    .profil-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); margin-bottom: 1.5rem; overflow: hidden; }
+    .profil-card-header { background: var(--bg-surface-header); color: #ffffff; padding: 1rem 1.5rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 0.55rem; border-bottom: 1px solid var(--border-color); }
+    .profil-card-header i { color: #86efac; }
+    .profil-card-body { padding: 1.5rem; }
+
+    .info-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.5rem; }
+    @media (max-width: 820px) { .info-grid { grid-template-columns: 1fr; } }
+
+    .meta-table { width: 100%; border-collapse: collapse; }
+    .meta-table td { padding: 0.72rem 0.5rem; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+    .meta-table tr:last-child td { border-bottom: none; }
+    .meta-table td:first-child { width: 42%; font-weight: 600; color: var(--text-secondary); }
+    .meta-table td:last-child { font-weight: 600; color: var(--text-heading); }
+
+    .potensi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+    .potensi-item { background: var(--bg-page); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.15rem; }
+    .potensi-item i { font-size: 1.4rem; color: var(--primary); margin-bottom: 0.5rem; display: inline-flex; }
+    .potensi-item h3 { font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--text-heading); }
+    .potensi-item p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+
+    .quick-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .quick-cta a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1.1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; background: var(--primary-solid); color: #ffffff; }
+    .quick-cta a.outline { background: var(--bg-page); color: var(--text-heading); border: 1px solid var(--border-strong); }
+    .quick-cta a:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    @media (max-width: 768px) { .topbar { padding: 0.75rem 1rem; } .topbar-nav a span { display: none; } }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a>
+    <nav class="topbar-nav">
+      <a href="/sejarah-visi-misi"><i class="ti ti-history"></i> <span>Sejarah &amp; Visi Misi</span></a>
+      <a href="/struktur-organisasi"><i class="ti ti-hierarchy-3"></i> <span>Struktur Organisasi</span></a>
+      <a href="/gambaran-umum" class="active"><i class="ti ti-info-circle"></i> <span>Gambaran Umum</span></a>
+      <a href="/idm"><i class="ti ti-chart-donut-3"></i> <span>Status IDM</span></a>
+      <button type="button" class="topbar-btn" id="themeToggle" aria-label="Ganti Tema"><i class="ti ti-moon"></i></button>
+    </nav>
+  </div>
+
+  <header class="hero-sub">
+    <h1><i class="ti ti-info-circle"></i> Gambaran Umum Desa Gunungwangi</h1>
+    <p>Profil geografis, batas administrasi, demografi singkat, dan potensi unggulan Desa Gunungwangi.</p>
+  </header>
+
+  <main class="sub-shell">
+    <!-- Ringkasan Geografis & Demografi -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="ti ti-map-2"></i></div>
+        <div><div class="kpi-val">± 850 Ha</div><div class="kpi-lbl">Luas Wilayah</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="ti ti-trending-up"></i></div>
+        <div><div class="kpi-val">800–1.200 m</div><div class="kpi-lbl">Ketinggian (mdpl)</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="ti ti-users"></i></div>
+        <div><div class="kpi-val" id="guTotalPenduduk">2.527 Jiwa</div><div class="kpi-lbl">Total Penduduk</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="ti ti-map-pin"></i></div>
+        <div><div class="kpi-val" id="guWilayah">11 Blok / 12 RW</div><div class="kpi-lbl">Sebaran Wilayah</div></div>
+      </div>
+    </section>
+
+    <div class="info-grid">
+      <!-- Identitas Administratif -->
+      <section class="profil-card">
+        <div class="profil-card-header"><i class="ti ti-file-info"></i> Identitas Administrasi Desa</div>
+        <div class="profil-card-body">
+          <table class="meta-table">
+            <tr><td>Nama Desa</td><td>Gunungwangi</td></tr>
+            <tr><td>Kecamatan</td><td>Argapura</td></tr>
+            <tr><td>Kabupaten</td><td>Majalengka</td></tr>
+            <tr><td>Provinsi</td><td>Jawa Barat</td></tr>
+            <tr><td>Kode Pos</td><td>45462</td></tr>
+            <tr><td>Luas Wilayah</td><td>± 850 Hektar</td></tr>
+            <tr><td>Ketinggian</td><td>800 – 1.200 mdpl</td></tr>
+            <tr><td>Kepala Desa</td><td style="color:var(--primary)">TATA WIHARTA</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- Kondisi Geografis & Akses -->
+      <section class="profil-card">
+        <div class="profil-card-header"><i class="ti ti-map-pin"></i> Kondisi Geografis &amp; Iklim</div>
+        <div class="profil-card-body" style="line-height:1.75; font-size:0.92rem;">
+          <p>Desa Gunungwangi berada di kawasan dataran tinggi kaki Gunung Ciremai dengan kontur wilayah perbukitan dan terasering yang subur.</p>
+          <p style="margin-top:0.85rem">Suhu rata-rata harian berkisar <strong>18°C – 25°C</strong> dengan curah hujan yang mendukung aktivitas pertanian hortikultura sepanjang tahun.</p>
+          <div class="quick-cta">
+            <a href="/peta"><i class="ti ti-map-2"></i> Buka Peta Desa</a>
+            <a href="/galeri" class="outline"><i class="ti ti-photo"></i> Lihat Galeri Alam</a>
+            <a href="/penduduk" class="outline"><i class="ti ti-chart-bar"></i> Statistik Penduduk</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Potensi Unggulan Desa -->
+    <section class="profil-card">
+      <div class="profil-card-header"><i class="ti ti-leaf"></i> Potensi Unggulan Desa</div>
+      <div class="profil-card-body">
+        <div class="potensi-grid">
+          <div class="potensi-item">
+            <i class="ti ti-coffee"></i>
+            <h3>Perkebunan Kopi Argapura</h3>
+            <p>Kopi arabika dan robusta rakyat yang tumbuh subur di ketinggian lereng Ciremai dengan cita rasa khas.</p>
+          </div>
+          <div class="potensi-item">
+            <i class="ti ti-leaf"></i>
+            <h3>Pertanian Hortikultura</h3>
+            <p>Sentra bawang daun, sayuran dataran tinggi, serta inovasi budidaya hidroponik ramah lingkungan.</p>
+          </div>
+          <div class="potensi-item">
+            <i class="ti ti-photo"></i>
+            <h3>Wisata Alam Terasering</h3>
+            <p>Panorama terasering perbukitan hijau yang menjadi daya tarik wisata alam dan edukasi pertanian.</p>
+          </div>
+          <div class="potensi-item">
+            <i class="ti ti-building-store"></i>
+            <h3>BUMDes &amp; UMKM Lokal</h3>
+            <p>Produk olahan pangan lokal, kerajinan warga, Bank Sampah, serta penguatan ekonomi melalui BUMDes Saluyu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Sinkronisasi angka penduduk & wilayah real-time dari database SIAK
+    fetch('/api/penduduk/stats').then(r=>r.json()).then(d=>{
+      if(d.status==='success'){
+        const fmt = n => Number(n||0).toLocaleString('id-ID');
+        if(d.total_penduduk) document.getElementById('guTotalPenduduk').textContent = fmt(d.total_penduduk) + ' Jiwa';
+        const rwCnt = d.rw_summary ? d.rw_summary.filter(r => r.rw.startsWith('RW')).length : 12;
+        const blokCnt = d.dusun ? d.dusun.length : 11;
+        document.getElementById('guWilayah').textContent = `${blokCnt} Blok / ${rwCnt} RW`;
+      }
+    }).catch(()=>{});
+
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function apply(s){
+        if(meta) meta.content = s || 'light dark';
+        const r = (s==='light'||s==='dark') ? s : (mql && mql.matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', r);
+        if(btn) btn.innerHTML = r==='dark' ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+      }
+      let cur = null; try{ cur = localStorage.getItem('theme'); }catch(_){}
+      apply(cur);
+      if(btn) btn.addEventListener('click', ()=>{
+        const target = document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+        const os = mql && mql.matches ? 'dark' : 'light';
+        try{ if(target===os){ localStorage.removeItem('theme'); apply(null); } else { localStorage.setItem('theme', target); apply(target); } }catch(_){ apply(target); }
+      });
+      if(mql && mql.addEventListener) mql.addEventListener('change', ()=>{ let s=null; try{s=localStorage.getItem('theme');}catch(_){} if(!s) apply(null); });
+      window.addEventListener('storage', e=>{ if(e.key==='theme') apply(e.newValue); });
+    })();
+  </script>
+</body>
+</html>

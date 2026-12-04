@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Agenda Kegiatan Desa - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body { background: var(--bg-page); color: var(--text-primary); }
+    .topbar { background: var(--bg-surface-header); padding: 0.85rem 1.75rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    [data-theme="dark"] .topbar { background: #18181b; border-bottom-color: var(--border-color); }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .theme-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-sm); padding: 0.4rem 0.65rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; }
+    .theme-btn:hover { background: rgba(255,255,255,0.22); }
+
+    .container { max-width: 1100px; margin: -2.25rem auto 3rem; padding: 0 1.25rem; position: relative; z-index: 10; }
+    .filter-bar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .search-box { flex: 1 1 240px; display: flex; align-items: center; gap: 0.5rem; background: var(--bg-page); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 0.5rem 0.85rem; }
+    .search-box input { border: none; background: transparent; color: var(--text-heading); font-family: var(--font-body); font-size: 0.88rem; width: 100%; outline: none; }
+    .cat-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .cat-chip { border: 1px solid var(--border-color); background: var(--bg-page); color: var(--text-secondary); padding: 0.42rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .cat-chip.active, .cat-chip:hover { background: var(--primary-solid); color: #fff; border-color: var(--primary-solid); }
+
+    .agenda-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+    .agenda-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+    .agenda-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    #agendaStatus { color: var(--text-secondary); font-size: .85rem; }
+    .agenda-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: 1.25rem 1.35rem; display: flex; gap: 1rem; align-items: flex-start; transition: var(--transition); }
+    .agenda-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .date-badge { width: 58px; height: 64px; border-radius: var(--radius-lg); background: var(--primary-soft); color: var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(22,101,52,0.16); }
+    .date-day { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; line-height: 1.05; }
+    .date-mon { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.1rem; }
+    .agenda-body { flex: 1; min-width: 0; }
+    .agenda-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0.16rem 0.55rem; border-radius: 999px; background: var(--bg-subtle); color: var(--primary); margin-bottom: 0.4rem; }
+    .agenda-title { font-family: var(--font-heading); font-size: 0.98rem; font-weight: 700; color: var(--text-heading); margin: 0 0 0.45rem; line-height: 1.35; }
+    .agenda-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.45rem; }
+    .agenda-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .agenda-desc { font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+    .empty-state { grid-column: 1 / -1; text-align: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 2.5rem 1.5rem; color: var(--text-secondary); }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+  <link rel="stylesheet" href="/css/direktori-desa.css">
+</head>
+<body class="desa-page agenda-page">
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a>
+    <button type="button" class="theme-btn" id="themeToggle"><i class="ti ti-moon"></i> Tema</button>
+  </div>
+
+  <div class="page-hero">
+    <h1><i class="ti ti-calendar-event"></i> Agenda Kegiatan Desa</h1>
+    <p>Musyawarah, pelayanan warga, dan kegiatan masyarakat Gunungwangi.</p>
+  </div>
+
+  <div class="container">
+    <div class="filter-bar">
+      <div class="search-box">
+        <i class="ti ti-search" style="color:var(--text-muted)"></i>
+        <input aria-label="Cari kegiatan" type="search" id="qSearch" placeholder="Cari agenda, lokasi, atau kegiatan..." oninput="renderAgenda()">
+      </div>
+      <div class="agenda-tools">
+        <label>Bulan <input type="month" id="agendaMonth" onchange="renderAgenda()"></label>
+        <label>Periode <select id="period" class="cat-chip" onchange="renderAgenda()">
+          <option value="">Semua tanggal</option>
+          <option value="upcoming">Hari ini dan mendatang</option>
+          <option value="past">Sudah lewat</option>
+        </select></label>
+        <label><input type="checkbox" id="savedOnly" onchange="renderAgenda()"> Tersimpan</label>
+      </div>
+      <div class="cat-chips" id="catChips">
+        <button type="button" class="cat-chip active" data-cat="" onclick="setCat('')">Semua</button>
+      </div>
+    </div>
+
+    <p id="agendaStatus" role="status">Memuat agenda…</p>
+    <div class="agenda-grid" id="agendaList"></div>
+  </div>
+
+  <script src="/js/agenda-calendar.js"></script>
+  <script>
+    let allAgenda = [];
+    let activeCat = '';
+    let agendaSource = 'desa';
+    let loaded = false;
+    const savedKey = 'gunungwangi.agenda.tersimpan.v1';
+    let saved = new Set();
+    try {
+      const stored = JSON.parse(localStorage.getItem(savedKey));
+      if (Array.isArray(stored)) saved = new Set(stored);
+    } catch (_) {}
+    const itemKey = id => agendaSource + '/' + id;
+    const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+    const esc = s => {
+      if (s === null || s === undefined) return '';
+      const d = document.createElement('div');
+      d.textContent = String(s);
+      return d.innerHTML;
+    };
+
+    function initTheme() {
+      const btn = document.getElementById('themeToggle');
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const apply = (mode, persist) => {
+        const eff = mode || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', eff);
+        if (meta) meta.content = mode || 'light dark';
+        if (persist) localStorage.setItem('theme', eff);
+        if (btn) btn.innerHTML = eff === 'dark' ? '<i class="ti ti-sun"></i> Terang' : '<i class="ti ti-moon"></i> Gelap';
+      };
+      apply(localStorage.getItem('theme'), false);
+      if (btn) btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        apply(cur === 'dark' ? 'light' : 'dark', true);
+      });
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+      renderAgenda();
+    }
+
+    function renderAgenda() {
+      if (!loaded) return;
+      const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jakarta' }).format(new Date());
+      const period = document.getElementById('period').value;
+      const savedOnly = document.getElementById('savedOnly').checked;
+      const month = document.getElementById('agendaMonth').value;
+      const q = (document.getElementById('qSearch').value || '').toLowerCase().trim();
+      const filtered = allAgenda.filter(a => {
+        if (month && !a.tanggal.startsWith(month + '-')) return false;
+        if (period === 'upcoming' && a.tanggal < today) return false;
+        if (period === 'past' && a.tanggal >= today) return false;
+        if (savedOnly && !saved.has(itemKey(a.id))) return false;
+        if (activeCat && (a.kategori || 'Kegiatan') !== activeCat) return false;
+        if (!q) return true;
+        return `${a.judul || ''} ${a.lokasi || ''} ${a.deskripsi || ''} ${a.kategori || ''}`.toLowerCase().includes(q);
+      }).sort((a, b) => {
+        const order = a.tanggal.localeCompare(b.tanggal) || String(a.waktu || '').localeCompare(String(b.waktu || ''));
+        return period === 'past' ? -order : order;
+      });
+
+      document.getElementById('agendaStatus').textContent =
+        (agendaSource === 'contoh' ? 'Menampilkan data contoh. ' : '') + filtered.length + ' kegiatan';
+      const box = document.getElementById('agendaList');
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty-state"><i class="ti ti-calendar-event" style="font-size:2rem;color:var(--primary)"></i><p style="margin:0.5rem 0 0;">Belum ada agenda kegiatan yang sesuai filter.</p></div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(a => {
+        const parts = String(a.tanggal || '2026-01-01').split('-');
+        const day = parts[2] || '01';
+        const monIdx = Math.max(0, Math.min(11, parseInt(parts[1] || '1', 10) - 1));
+        const mon = MONTHS[monIdx];
+        return `<article class="agenda-card">
+          <div class="date-badge">
+            <span class="date-day">${esc(day)}</span>
+            <span class="date-mon">${esc(mon)}</span>
+            <small>${esc(parts[0])}</small>
+          </div>
+          <div class="agenda-body">
+            <span class="agenda-tag">${esc(a.kategori || 'Kegiatan')}</span>
+            <h3 class="agenda-title">${esc(a.judul)}</h3>
+            <div class="agenda-meta">
+              <span><i class="ti ti-clock"></i> ${esc(a.waktu || '08:00 WIB')}</span>
+              <span><i class="ti ti-map-pin"></i> ${esc(a.lokasi || 'Balai Desa Gunungwangi')}</span>
+            </div>
+            ${a.deskripsi ? `<p class="agenda-desc">${esc(a.deskripsi)}</p>` : ''}
+            <div class="agenda-actions" data-id="${Number(a.id)}">
+              <button class="cat-chip" type="button" data-action="save" aria-pressed="${saved.has(itemKey(a.id))}">${saved.has(itemKey(a.id)) ? 'Tersimpan ✓' : 'Simpan'}</button>
+              <button class="cat-chip" type="button" data-action="calendar">Unduh kalender</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    document.getElementById('agendaList').addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const item = allAgenda.find(a => Number(a.id) === Number(button.parentElement.dataset.id));
+      if (!item) return;
+      if (button.dataset.action === 'calendar') {
+        const url = URL.createObjectURL(new Blob([agendaCalendar(item, agendaSource)], { type: 'text/calendar;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'agenda-' + Number(item.id) + '.ics';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return;
+      }
+      const next = new Set(saved);
+      const key = itemKey(item.id);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      try {
+        localStorage.setItem(savedKey, JSON.stringify([...next]));
+      } catch (_) {
+        document.getElementById('agendaStatus').textContent = 'Browser tidak dapat menyimpan agenda di perangkat ini.';
+        return;
+      }
+      saved = next;
+      renderAgenda();
+      (document.querySelector(`.agenda-actions[data-id="${Number(item.id)}"] [data-action="save"]`) || document.getElementById('savedOnly')).focus();
+    });
+
+    initTheme();
+    fetch('/api/agenda').then(r => {
+      if (!r.ok) throw new Error();
+      return r.json();
+    }).then(res => {
+      allAgenda = res.data || [];
+      agendaSource = res.source === 'contoh' ? 'contoh' : 'desa';
+      const cats = [...new Set(allAgenda.map(a => a.kategori || 'Kegiatan').filter(Boolean))];
+      const chipWrap = document.getElementById('catChips');
+      for (const cat of cats) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'cat-chip';
+        chip.dataset.cat = cat;
+        chip.textContent = cat;
+        chip.addEventListener('click', () => setCat(cat));
+        chipWrap.appendChild(chip);
+      }
+      loaded = true;
+      renderAgenda();
+    }).catch(() => { document.getElementById('agendaStatus').textContent = 'Gagal memuat agenda. Muat ulang halaman untuk mencoba lagi.'; });
+  </script>
+</body>
+</html>

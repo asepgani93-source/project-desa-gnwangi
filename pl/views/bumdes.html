@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>BUMDes Saluyu - Desa Gunungwangi</title>
+  <meta name="description" content="Profil BUMDes Saluyu Desa Gunungwangi - Badan Usaha Milik Desa, pengurus, unit usaha, dan dokumen legal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    :root {
+      --bumdes-primary: #166534;
+      --bumdes-secondary: #15803d;
+      --bumdes-bg: #f0f4f8;
+      --bumdes-card: #ffffff;
+      --bumdes-text: #1e293b;
+      --bumdes-heading: #0f172a;
+      --grad-1: linear-gradient(135deg, #2563eb, #1d4ed8);
+      --grad-2: linear-gradient(135deg, #7c3aed, #6d28d9);
+      --grad-3: linear-gradient(135deg, #f59e0b, #d97706);
+      --grad-4: linear-gradient(135deg, #10b981, #059669);
+      --grad-5: linear-gradient(135deg, #16a34a, #15803d);
+      --shadow-soft: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 24px rgba(22, 101, 52, 0.14);
+      --radius-xl: 14px;
+    }
+    
+    body { background: var(--bumdes-bg); font-family: 'Inter', sans-serif; color: var(--bumdes-text); margin: 0; padding: 0; }
+
+    /* Topbar Fixed */
+    .topbar { background: linear-gradient(135deg, var(--bumdes-primary), var(--bumdes-secondary)); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .topbar a { color: #fff; text-decoration: none; font-family: 'Poppins', sans-serif; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; }
+    .topbar-nav { display: flex; gap: 1rem; }
+    .topbar-nav a { background: rgba(255,255,255,0.2); font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 8px; transition: all 0.3s; backdrop-filter: blur(5px); }
+    .topbar-nav a:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero-bumdes { background: var(--bg-surface-header); padding: 8rem 2rem 6rem; text-align: center; color: #fff; position: relative; overflow: hidden; margin-top: 0; }
+    .hero-bumdes::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 50px; background: var(--bumdes-bg); clip-path: polygon(0 100%, 100% 100%, 100% 0, 50% 100%, 0 0); }
+    .hero-bumdes h1 { font-family: 'Poppins', sans-serif; font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; color: #fff; position: relative; z-index: 1; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    .hero-bumdes p { opacity: 0.9; color: #e2e8f0; position: relative; z-index: 1; max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 0.6rem 1.5rem; border-radius: 2rem; font-size: 0.9rem; margin-top: 1.5rem; border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 1; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .hero-badge .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #34d399; animation: pulse 2s infinite; box-shadow: 0 0 10px #34d399; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
+
+    /* Container */
+    .bumdes-container { max-width: 1100px; margin: -2rem auto 4rem; padding: 0 1.5rem; position: relative; z-index: 2; }
+
+    /* Cards */
+    .bumdes-card { background: var(--bumdes-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-soft); margin-bottom: 2rem; overflow: hidden; border: 1px solid rgba(0,0,0,0.03); }
+    .bumdes-card-header { background: #fff; border-bottom: 2px solid #f1f5f9; padding: 1.5rem; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 0.75rem; color: var(--bumdes-heading); }
+    .bumdes-card-header i { font-size: 1.5rem; background: -webkit-linear-gradient(135deg, var(--bumdes-primary), var(--bumdes-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bumdes-card-body { padding: 2rem; line-height: 1.8; color: var(--bumdes-text); }
+
+    /* Info Grid (Colorful) */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.5rem; margin-bottom: 1rem; }
+    .info-item { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.03); border: 1px solid #f1f5f9; transition: all 0.3s; }
+    .info-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: #e2e8f0; }
+    .info-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .icon-blue { background: var(--grad-1); }
+    .icon-purple { background: var(--grad-2); }
+    .icon-orange { background: var(--grad-3); }
+    .icon-green { background: var(--grad-4); }
+    .info-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 0.25rem; }
+    .info-value { font-weight: 700; color: var(--bumdes-heading); font-size: 1rem; line-height: 1.3; font-family: 'Poppins', sans-serif; }
+
+    /* Visi Misi */
+    .visi-box { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-left: 5px solid var(--bumdes-secondary); padding: 1.5rem 2rem; border-radius: 0 12px 12px 0; margin: 1rem 0 2rem; font-style: italic; font-weight: 600; color: #0f766e; font-size: 1.1rem; box-shadow: 0 2px 10px rgba(13,148,136,0.1); }
+    .misi-list { list-style: none; padding: 0; counter-reset: misi; display: grid; gap: 1rem; }
+    .misi-list li { counter-increment: misi; padding: 1rem 1.5rem 1rem 3.5rem; background: #f8fafc; border-radius: 12px; position: relative; border: 1px solid #e2e8f0; transition: all 0.3s; }
+    .misi-list li:hover { background: #fff; box-shadow: var(--shadow-soft); border-color: #cbd5e1; }
+    .misi-list li::before { content: counter(misi); position: absolute; left: 1rem; top: 1rem; background: var(--grad-1); color: #fff; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; box-shadow: 0 2px 5px rgba(59,130,246,0.3); }
+
+    /* Pengurus Grid */
+    .pengurus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 1.5rem; }
+    .pengurus-card { text-align: center; padding: 2rem 1.5rem; background: #fff; border-radius: 16px; transition: all 0.3s; border: 1px solid #f1f5f9; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .pengurus-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: #e2e8f0; }
+    .pengurus-avatar { width: 85px; height: 85px; border-radius: 50%; background: var(--grad-5); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2rem; font-weight: 700; font-family: 'Poppins', sans-serif; box-shadow: 0 5px 15px rgba(236,72,153,0.3); border: 4px solid #fff; outline: 2px solid #fce7f3; }
+    .pengurus-name { font-weight: 700; font-size: 1.05rem; color: var(--bumdes-heading); font-family: 'Poppins', sans-serif; }
+    .pengurus-jabatan { font-size: 0.8rem; color: #0f766e; margin-top: 0.5rem; background: #ccfbf1; display: inline-block; padding: 0.3rem 0.8rem; border-radius: 2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Unit Usaha */
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; }
+    .unit-card { background: #fff; border-radius: 16px; padding: 1.5rem; border: 1px solid #f1f5f9; transition: all 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.03); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .unit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: #e2e8f0; }
+    .unit-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--grad-1); opacity: 0.8; }
+    .unit-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .unit-jenis { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 4px; color: #fff; }
+    .unit-jenis.perdagangan { background: var(--grad-3); box-shadow: 0 2px 5px rgba(245,158,11,0.3); }
+    .unit-jenis.pertanian { background: var(--grad-4); box-shadow: 0 2px 5px rgba(16,185,129,0.3); }
+    .unit-jenis.pariwisata { background: var(--grad-2); box-shadow: 0 2px 5px rgba(139,92,246,0.3); }
+    .unit-jenis.keuangan { background: var(--grad-1); box-shadow: 0 2px 5px rgba(59,130,246,0.3); }
+    .unit-jenis.industri { background: var(--grad-5); box-shadow: 0 2px 5px rgba(236,72,153,0.3); }
+    .unit-status { font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 2rem; display: flex; align-items: center; gap: 0.2rem; }
+    .unit-status i { font-size: 0.8rem; }
+    .unit-status.aktif { background: #dcfce7; color: #166534; }
+    .unit-status.perencanaan { background: #fef9c3; color: #854d0e; }
+    .unit-nama { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--bumdes-heading); margin-bottom: 0.75rem; line-height: 1.4; }
+    .unit-desc { font-size: 0.9rem; color: #475569; line-height: 1.6; margin-bottom: 1.5rem; flex: 1; }
+    .unit-stats { display: flex; gap: 1rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0; background: #f8fafc; margin: 0 -1.5rem -1.5rem; padding: 1rem 1.5rem; border-radius: 0 0 16px 16px; }
+    .unit-stat { flex: 1; }
+    .unit-stat-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+    .unit-stat-value { font-weight: 800; color: var(--bumdes-primary); font-size: 1rem; margin-top: 0.25rem; font-family: 'Poppins', sans-serif; }
+
+    /* Dokumen */
+    .doc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+    .doc-item { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: #fff; border-radius: 12px; border: 1px solid #f1f5f9; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .doc-item:hover { border-color: #cbd5e1; box-shadow: var(--shadow-soft); transform: translateX(5px); }
+    .doc-icon { width: 50px; height: 50px; border-radius: 12px; background: #fee2e2; display: flex; align-items: center; justify-content: center; color: #ef4444; font-size: 1.5rem; flex-shrink: 0; }
+    .doc-info { flex: 1; min-width: 0; }
+    .doc-name { font-weight: 700; font-size: 0.95rem; color: var(--bumdes-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Poppins', sans-serif; }
+    .doc-meta { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.8rem; color: #64748b; }
+    .doc-badge { padding: 0.2rem 0.6rem; border-radius: 4px; background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; }
+    .doc-download { width: 40px; height: 40px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: var(--bumdes-primary); text-decoration: none; transition: all 0.3s; flex-shrink: 0; }
+    .doc-download:hover { background: var(--bumdes-primary); color: #fff; box-shadow: 0 4px 10px rgba(15,118,110,0.3); transform: scale(1.1); }
+
+    /* Loading & Empty */
+    .loading-state, .empty-state { text-align: center; padding: 4rem; color: #64748b; }
+    .loading-spinner { width: 40px; height: 40px; border: 3px solid #e2e8f0; border-top-color: var(--bumdes-primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty-state i { font-size: 4rem; opacity: 0.2; display: block; margin-bottom: 1rem; }
+
+    @media(max-width: 768px) {
+      .hero-bumdes { padding: 6rem 1rem 4rem; }
+      .hero-bumdes h1 { font-size: 2rem; }
+      .info-grid, .unit-grid, .doc-list { grid-template-columns: 1fr; }
+      .bumdes-card-body { padding: 1.25rem; }
+      .topbar { padding: 0.75rem 1rem; }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <!-- Topbar Fixed -->
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a>
+    <div class="topbar-nav">
+      <a href="/bumdes"><i class="ti ti-building-store"></i> <span>BUMDes</span></a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-bumdes">
+    <h1><i class="ti ti-building-store" style="vertical-align: middle;"></i> BUMDes Saluyu</h1>
+    <p>Badan Usaha Milik Desa Gunungwangi — Pilar Ekonomi Desa yang Mandiri dan Berdaya Saing</p>
+    <div class="hero-badge" id="heroBadge" style="display:none">
+      <span class="status-dot"></span>
+      <span id="heroStatus">Aktif</span>
+    </div>
+  </div>
+
+  <div class="bumdes-container" id="mainContent">
+    <!-- Loading State -->
+    <div class="loading-state" id="loadingState">
+      <div class="loading-spinner"></div>
+      <p>Memuat data BUMDes...</p>
+    </div>
+  </div>
+
+  <script>
+    const fmt = n => new Intl.NumberFormat('id-ID').format(n);
+    const initials = n => n.split(' ').filter(w => w.length > 1).map(w => w[0]).join('').substring(0, 2).toUpperCase();
+    const jenisClass = j => {
+      const map = { 'Perdagangan': 'perdagangan', 'Pertanian': 'pertanian', 'Pariwisata': 'pariwisata', 'Keuangan': 'keuangan', 'Industri Rumah Tangga': 'industri' };
+      return map[j] || 'perdagangan';
+    };
+    const statusClass = s => {
+      if (s === 'Aktif') return 'aktif';
+      if (s === 'Perencanaan') return 'perencanaan';
+      return 'aktif';
+    };
+    const jenisIcon = j => {
+      const map = { 'ART': 'ti-book', 'Perdes': 'ti-gavel', 'Proker': 'ti-clipboard-list', 'Berita Acara': 'ti-file-description', 'Sertifikat': 'ti-certificate' };
+      return map[j] || 'ti-file';
+    };
+
+    async function init() {
+      const container = document.getElementById('mainContent');
+      const loading = document.getElementById('loadingState');
+
+      try {
+        const [profilRes, dokumenRes] = await Promise.all([
+          fetch('/api/bumdes'),
+          fetch('/api/bumdes/dokumen')
+        ]);
+        const profilData = await profilRes.json();
+        const dokumenData = await dokumenRes.json();
+
+        const bumdes = profilData.data;
+        const dokumen = dokumenData.data || [];
+
+        if (!bumdes) {
+          loading.innerHTML = '<div class="empty-state"><i class="ti ti-building-store"></i><p>Data BUMDes belum tersedia.</p></div>';
+          return;
+        }
+
+        // Show status badge
+        document.getElementById('heroBadge').style.display = 'inline-flex';
+        document.getElementById('heroStatus').textContent = bumdes.status;
+
+        // Build HTML
+        let html = '';
+
+        // === Info Dasar ===
+        html += `
+          <div class="bumdes-card">
+            <div class="bumdes-card-header"><i class="ti ti-info-circle"></i> Informasi Umum</div>
+            <div class="bumdes-card-body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <div class="info-icon icon-blue"><i class="ti ti-building-store"></i></div>
+                  <div><div class="info-label">Nama BUMDes</div><div class="info-value">${bumdes.nama}</div></div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon icon-purple"><i class="ti ti-certificate"></i></div>
+                  <div><div class="info-label">Nomor AHU</div><div class="info-value">${bumdes.nomor_ahu || '-'}</div></div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon icon-orange"><i class="ti ti-calendar"></i></div>
+                  <div><div class="info-label">Tanggal Pendirian</div><div class="info-value">${bumdes.tanggal_pendirian ? new Date(bumdes.tanggal_pendirian).toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'}) : '-'}</div></div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon icon-green"><i class="ti ti-map-pin"></i></div>
+                  <div><div class="info-label">Alamat</div><div class="info-value">${bumdes.alamat || '-'}</div></div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+
+        // === Visi Misi ===
+        const misiList = Array.isArray(bumdes.misi) ? bumdes.misi : [];
+        html += `
+          <div class="bumdes-card">
+            <div class="bumdes-card-header"><i class="ti ti-target"></i> Visi dan Misi</div>
+            <div class="bumdes-card-body">
+              <h3 style="font-family:'Poppins',sans-serif;color:var(--bumdes-heading);margin:0 0 0.5rem;font-size:1.15rem">Visi</h3>
+              <div class="visi-box">"${bumdes.visi || '-'}"</div>
+              ${misiList.length > 0 ? `
+                <h3 style="font-family:'Poppins',sans-serif;color:var(--bumdes-heading);margin:2rem 0 1rem;font-size:1.15rem">Misi</h3>
+                <ol class="misi-list">${misiList.map(m => `<li>${m}</li>`).join('')}</ol>
+              ` : ''}
+            </div>
+          </div>`;
+
+        // === Pengurus ===
+        const avatars = ['var(--grad-1)','var(--grad-2)','var(--grad-3)','var(--grad-4)','var(--grad-5)'];
+        html += `
+          <div class="bumdes-card">
+            <div class="bumdes-card-header"><i class="ti ti-users-group"></i> Susunan Pengurus</div>
+            <div class="bumdes-card-body">
+              ${bumdes.pengurus && bumdes.pengurus.length > 0 ? `
+                <div class="pengurus-grid">
+                  ${bumdes.pengurus.map((p, idx) => `
+                    <div class="pengurus-card">
+                      ${p.foto 
+                        ? `<img src="${p.foto}" alt="${p.nama}" class="pengurus-foto" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 3px solid var(--bg); box-shadow: 0 4px 10px rgba(0,0,0,0.1);">` 
+                        : `<div class="pengurus-avatar" style="background: ${avatars[idx % avatars.length]}">${initials(p.nama)}</div>`}
+                      <div class="pengurus-name">${p.nama}</div>
+                      <div class="pengurus-jabatan">${p.jabatan}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<div style="text-align:center; padding: 2rem; color: var(--text-secondary);"><i class="ti ti-user-off" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i><p>Belum ada data pengurus yang ditambahkan.</p></div>'}
+            </div>
+          </div>`;
+
+        // === Unit Usaha ===
+        html += `
+          <div class="bumdes-card">
+            <div class="bumdes-card-header"><i class="ti ti-briefcase"></i> Unit Usaha</div>
+            <div class="bumdes-card-body">
+              ${bumdes.unit_usaha && bumdes.unit_usaha.length > 0 ? `
+                <div class="unit-grid">
+                  ${bumdes.unit_usaha.map((u, i) => {
+                     // Adding different gradients for the top border dynamically based on index
+                     const gradClass = ['perdagangan', 'pariwisata', 'pertanian', 'keuangan', 'industri'][i % 5];
+                     return `
+                    <div class="unit-card">
+                      <div class="unit-card-top">
+                        <span class="unit-jenis ${gradClass}">${u.jenis || 'Lainnya'}</span>
+                        <span class="unit-status ${statusClass(u.status)}"><i class="ti ti-point-filled"></i> ${u.status}</span>
+                      </div>
+                      <div class="unit-nama">${u.nama_unit}</div>
+                      <div class="unit-desc">${u.deskripsi || '-'}</div>
+                      <div class="unit-stats">
+                        <div class="unit-stat">
+                          <div class="unit-stat-label">Modal Usaha</div>
+                          <div class="unit-stat-value">Rp ${fmt(u.modal || 0)}</div>
+                        </div>
+                        <div class="unit-stat">
+                          <div class="unit-stat-label">Pendapatan</div>
+                          <div class="unit-stat-value">Rp ${fmt(u.pendapatan || 0)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  `}).join('')}
+                </div>
+              ` : '<div style="text-align:center; padding: 2rem; color: var(--text-secondary);"><i class="ti ti-briefcase" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i><p>Belum ada data unit usaha yang ditambahkan.</p></div>'}
+            </div>
+          </div>`;
+
+        // === Dokumen ===
+        html += `
+          <div class="bumdes-card">
+            <div class="bumdes-card-header"><i class="ti ti-files"></i> Dokumen & Legalitas</div>
+            <div class="bumdes-card-body">
+              ${dokumen.length > 0 ? `
+                <div class="doc-list">
+                  ${dokumen.map(d => `
+                    <div class="doc-item">
+                      <div class="doc-icon"><i class="ti ${jenisIcon(d.jenis)}"></i></div>
+                      <div class="doc-info">
+                        <div class="doc-name" title="${d.nama}">${d.nama}</div>
+                        <div class="doc-meta">
+                          <span class="doc-badge">${d.jenis}</span>
+                          ${d.tanggal_upload ? `<span><i class="ti ti-calendar-event"></i> ${new Date(d.tanggal_upload).toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'})}</span>` : ''}
+                        </div>
+                      </div>
+                      <a href="${d.download_url}" target="_blank" class="doc-download" title="Unduh Dokumen"><i class="ti ti-download"></i></a>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<div style="text-align:center; padding: 2rem; color: var(--text-secondary);"><i class="ti ti-file-off" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i><p>Belum ada dokumen yang diunggah.</p></div>'}
+            </div>
+          </div>`;
+
+        loading.remove();
+        container.insertAdjacentHTML('beforeend', html);
+
+      } catch (error) {
+        console.error('Error loading BUMDes data:', error);
+        loading.innerHTML = '<div class="empty-state"><i class="ti ti-alert-triangle"></i><p>Gagal memuat data BUMDes. Silakan coba lagi nanti.</p></div>';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

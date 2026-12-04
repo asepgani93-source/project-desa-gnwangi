@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak Surat Resmi - Desa Gunungwangi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', Times, serif; background: #f1f5f9; color: #111827; padding: 1.5rem; }
+    .toolbar { max-width: 800px; margin: 0 auto 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: 'Inter', system-ui, sans-serif; }
+    .btn { padding: 0.6rem 1.2rem; border-radius: 0.5rem; border: none; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+    .btn-back { background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-print { background: #166534; color: #ffffff; }
+    .paper { max-width: 800px; margin: 0 auto; background: #ffffff; padding: 2.5rem 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); min-height: 950px; position: relative; }
+    .kop { display: flex; align-items: center; gap: 1.25rem; border-bottom: 4px double #111827; padding-bottom: 1rem; margin-bottom: 1.75rem; text-align: center; }
+    .kop img { width: 78px; height: auto; flex-shrink: 0; }
+    .kop-text { flex: 1; }
+    .kop-text h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5px; }
+    .kop-text h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; margin: 2px 0; }
+    .kop-text p { font-size: 0.85rem; }
+    .judul-surat { text-align: center; margin-bottom: 1.75rem; }
+    .judul-surat h1 { font-size: 1.25rem; text-transform: uppercase; text-decoration: underline; margin-bottom: 0.3rem; }
+    .judul-surat p { font-size: 0.95rem; }
+    .isi { font-size: 1.05rem; line-height: 1.8; text-align: justify; }
+    .data-table { width: 100%; margin: 1.25rem 0 1.25rem 1.5rem; border-collapse: collapse; }
+    .data-table td { padding: 0.3rem 0.5rem; vertical-align: top; font-size: 1.05rem; }
+    .data-table td:first-child { width: 190px; }
+    .data-table td:nth-child(2) { width: 20px; }
+    .ttd-wrap { margin-top: 3rem; display: flex; justify-content: space-between; align-items: flex-end; }
+    .qr-box { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #475569; border: 1px dashed #94a3b8; padding: 0.6rem 0.9rem; border-radius: 6px; }
+    .ttd-box { text-align: center; min-width: 240px; }
+    .ttd-space { height: 75px; }
+    .status-warn { max-width: 800px; margin: 0 auto 1rem; padding: 0.85rem 1rem; border-radius: 8px; background: #fef3c7; color: #92400e; font-family: 'Inter', sans-serif; font-size: 0.9rem; display: none; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .status-warn { display: none !important; }
+      .paper { box-shadow: none; padding: 1.5rem 2rem; margin: 0; max-width: 100%; }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="toolbar">
+    <a href="javascript:history.back()" class="btn btn-back"><i class="ti ti-arrow-left"></i> Kembali</a>
+    <button class="btn btn-print" onclick="window.print()"><i class="ti ti-printer"></i> Cetak / Simpan PDF</button>
+  </div>
+  <div class="status-warn" id="statusWarn"></div>
+
+  <div class="paper" id="paper">
+    <p style="text-align:center; font-family:sans-serif; padding:3rem;">Memuat dokumen surat...</p>
+  </div>
+
+  <script>
+    function escapeHtml(s) {
+      if (!s) return '';
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    async function loadSurat() {
+      const id = new URLSearchParams(window.location.search).get('id');
+      const paper = document.getElementById('paper');
+      if (!id) {
+        paper.innerHTML = '<p style="text-align:center;color:#dc2626;font-family:sans-serif;padding:3rem;">ID Surat tidak diberikan.</p>';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/surat/' + encodeURIComponent(id));
+        const json = await res.json();
+        if (json.status !== 'success') {
+          paper.innerHTML = `<p style="text-align:center;color:#dc2626;font-family:sans-serif;padding:3rem;">${escapeHtml(json.message)}</p>`;
+          return;
+        }
+
+        const s = json.data;
+        if (s.status !== 'Selesai') {
+          const warn = document.getElementById('statusWarn');
+          warn.style.display = 'block';
+          warn.innerHTML = `<strong>Perhatian:</strong> Status surat ini masih <strong>${escapeHtml(s.status)}</strong> (draft pratinjau).`;
+        }
+
+        const tgl = s.tanggal ? new Date(s.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '-';
+        const noSurat = s.nomor_surat || `470 / ${escapeHtml(s.id)} / Ds.GW / ${new Date().getFullYear()}`;
+
+        paper.innerHTML = `
+          <div class="kop">
+            <img src="/images/lambang.png" alt="Logo Kabupaten Majalengka">
+            <div class="kop-text">
+              <h3>PEMERINTAH KABUPATEN MAJALENGKA</h3>
+              <h3>KECAMATAN ARGAPURA</h3>
+              <h2>KANTOR KEPALA DESA GUNUNGWANGI</h2>
+              <p>Jalan Raya Desa Gunungwangi Kec. Argapura Kab. Majalengka Kode Pos 45462</p>
+              <p>Email: pemerintahdesa@gunungwangi.desa.id</p>
+            </div>
+          </div>
+
+          <div class="judul-surat">
+            <h1>${escapeHtml(s.jenis)}</h1>
+            <p>Nomor: ${escapeHtml(noSurat)}</p>
+          </div>
+
+          <div class="isi">
+            <p>Yang bertanda tangan di bawah ini Kepala Desa Gunungwangi Kecamatan Argapura Kabupaten Majalengka menerangkan dengan sebenarnya bahwa:</p>
+
+            <table class="data-table">
+              <tr><td>Nama Lengkap</td><td>:</td><td><strong>${escapeHtml(s.pemohon)}</strong></td></tr>
+              <tr><td>NIK</td><td>:</td><td>${escapeHtml(s.nik)}</td></tr>
+              <tr><td>Desa / Kecamatan</td><td>:</td><td>Gunungwangi, Kec. Argapura, Kab. Majalengka</td></tr>
+              <tr><td>Jenis Surat</td><td>:</td><td>${escapeHtml(s.jenis)}</td></tr>
+              <tr><td>Keperluan</td><td>:</td><td>${escapeHtml(s.keperluan || 'Administrasi Kependudukan')}</td></tr>
+              <tr><td>Tanggal Pengajuan</td><td>:</td><td>${tgl}</td></tr>
+            </table>
+
+            <p>Berdasarkan catatan administrasi kependudukan yang ada pada Pemerintah Desa Gunungwangi, nama tersebut di atas benar merupakan warga Desa Gunungwangi dan surat keterangan ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
+            <p style="margin-top: 1rem;">Demikian surat keterangan ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan seperlunya.</p>
+          </div>
+
+          <div class="ttd-wrap">
+            <div class="qr-box">
+              <div><strong>Kode Verifikasi:</strong> ${escapeHtml(s.id)}</div>
+              <div><strong>Status:</strong> ${escapeHtml(s.status)}</div>
+              <div><strong>Diterbitkan:</strong> Sistem Informasi Desa Gunungwangi</div>
+            </div>
+            <div class="ttd-box">
+              <div>Gunungwangi, ${tgl}</div>
+              <div>Kepala Desa Gunungwangi</div>
+              <div class="ttd-space"></div>
+              <div style="font-weight:bold; text-decoration:underline;">TATA WIHARTA</div>
+              <div style="font-size:0.85rem;">NIPD. 19940805202308052013101</div>
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        paper.innerHTML = '<p style="text-align:center;color:#dc2626;font-family:sans-serif;padding:3rem;">Gagal memuat data surat.</p>';
+      }
+    }
+
+    loadSurat();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,47 @@
+.desa-page { --lebar-isi: 70rem; }
+.lapak-page { --sampul: url('/images/galeri/perkebunan-kopi.jpeg'); }
+.agenda-page { --sampul: url('/images/galeri/kegiatan-desa-1.jpeg'); }
+.idm-page { --sampul: url('/images/galeri/terasering-gunung.jpeg'); }
+.desa-page :is(.hero-umkm,.hero-idm,.page-hero) {
+  margin: 1.25rem auto 0;
+  width: min(calc(100% - 2rem), var(--lebar-isi));
+  border-radius: .9rem;
+  padding: clamp(1.4rem, 3.5vw, 2.8rem);
+  background: linear-gradient(95deg,#143c30 4%,rgba(20,60,48,.95) 40%,rgba(20,60,48,.22)), #264c36 var(--sampul) center 52% / cover;
+  text-align: left;
+}
+.desa-page :is(.hero-umkm,.hero-idm,.page-hero) p { max-width: 40rem; margin: 0; color: #eff7ef; opacity: 1; }
+.desa-page :is(.container,.idm-container) { width: min(calc(100% - 2rem),var(--lebar-isi)); max-width: none; padding: 0; margin: 1.25rem auto 3rem; }
+.lapak-page .kpi-grid { gap: 0; padding-block: .7rem; border-block: 1px solid var(--border-color); }
+.lapak-page .kpi-card { border: 0; background: transparent; box-shadow: none; padding: .55rem 1rem; }
+.lapak-page .umkm-card { border: 1px solid var(--border-color); border-radius: .75rem; box-shadow: none; padding: 1.05rem; }
+.lapak-page .umkm-header { margin-bottom: 0; }
+.business-badges { display: flex; gap: .4rem; flex-wrap: wrap; }
+.business-badges:has(.badge), .umkm-details:has(.detail-item) { margin-top: .7rem; }
+.umkm-details:not(:has(.detail-item)) { display: none; }
+.lapak-page .search-bar, .agenda-page .filter-bar { box-shadow: none; margin-bottom: .8rem; }
+.agenda-page .cat-chips { width: 100%; padding-top: .7rem; border-top: 1px solid var(--border-color); }
+.agenda-page .agenda-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.6rem; border-top: 2px solid var(--primary); }
+.agenda-page .agenda-card { background: transparent; border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0; box-shadow: none; padding: 1.15rem 0; transform: none; }
+.agenda-page .date-badge { height: auto; padding: .4rem; line-height: 1.25; border: none; border-top: 3px solid var(--primary); border-radius: .25rem; }
+.agenda-page .agenda-tag { background: none; padding: 0; }
+.agenda-page .agenda-actions button { background: transparent; border-radius: .4rem; }
+.agenda-page .agenda-actions [aria-pressed="true"] { background: var(--primary-soft); color: var(--primary); }
+.idm-page .idm-main { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.idm-page .card { box-shadow: none; border: 1px solid var(--border-color); }
+.idm-page .card-body { padding: clamp(1rem, 2.2vw, 1.7rem); }
+.idm-page .indicator-item { background: transparent; border-radius: 0; border-bottom: 1px solid var(--border-color); padding: .65rem 0; }
+.idm-page .indicator-icon { width: 2.4rem; height: 2.4rem; }
+.indicator-value, .history-table { font-variant-numeric: tabular-nums; }
+.history-scroll { overflow-x: auto; }
+.history-table { min-width: 34rem; }
+@media (max-width: 760px) {
+  .agenda-page .agenda-grid, .idm-page .idm-main { grid-template-columns: minmax(0,1fr); }
+  .desa-page :is(.hero-umkm,.hero-idm,.page-hero) { background-image: linear-gradient(95deg,rgba(14,47,36,.94),rgba(14,47,36,.68)),var(--sampul); }
+  .agenda-page .agenda-tools { width:100%; gap:.65rem; }
+  .agenda-tools label { min-width: 0; }
+  .agenda-page .filter-bar .search-box, .lapak-page .search-input-wrap { min-width: 0; flex-basis: 100%; }
+  .idm-page .indicator-item { gap: .55rem; }
+  .idm-page .indicator-info { min-width: 0; }
+  .lapak-page .kpi-card { padding: .45rem; }
+}

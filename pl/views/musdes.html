@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Musyawarah Desa Online - Desa Gunungwangi</title>
+  <meta name="description" content="Forum Musyawarah Desa Online Desa Gunungwangi - Platform diskusi digital untuk warga desa">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body { background: var(--bg-page); }
+
+    /* Topbar */
+    .topbar { background: linear-gradient(135deg, #4c1d95, #7c3aed); padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-heading); }
+    .topbar-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .topbar-actions a { color: rgba(255,255,255,0.8); font-size: 0.85rem; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); transition: var(--transition); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.4rem; }
+    .topbar-actions a:hover { background: rgba(255,255,255,0.15); color: white; }
+    .btn-logout { background: rgba(239,68,68,0.2); color: #fca5a5 !important; border: none; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; transition: var(--transition); display: flex; align-items: center; gap: 0.4rem; font-family: var(--font-body); }
+    .btn-logout:hover { background: #ef4444 !important; color: white !important; }
+
+    /* Hero */
+    .hero-musdes { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 40%, #7c3aed 70%, #a78bfa 100%); padding: 2.5rem 2rem 4rem; text-align: center; color: #fff; position: relative; overflow: hidden; }
+    .hero-musdes::before { content: ''; position: absolute; top: -50%; right: -20%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%); border-radius: 50%; }
+    .hero-musdes::after { content: ''; position: absolute; bottom: -30%; left: -10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%); border-radius: 50%; }
+    .hero-musdes h1 { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .hero-musdes p { opacity: 0.85; color: #fff; position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+    /* Container */
+    .musdes-container { max-width: 1100px; margin: -2rem auto 2rem; padding: 0 1rem; position: relative; z-index: 1; }
+
+    /* Stats Row */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: white; border-radius: var(--radius-lg); padding: 1.25rem; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 1rem; transition: var(--transition); }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .stat-icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: white; flex-shrink: 0; }
+    .stat-icon.violet { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .stat-icon.indigo { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .stat-icon.fuchsia { background: linear-gradient(135deg, #d946ef, #a21caf); }
+    .stat-icon.emerald { background: linear-gradient(135deg, #10b981, #059669); }
+    .stat-info h3 { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--text-heading); }
+    .stat-info p { font-size: 0.8rem; color: var(--text-secondary); }
+
+    /* Controls */
+    .controls-bar { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+    .search-box { flex: 1; min-width: 200px; position: relative; }
+    .search-box input { width: 100%; padding: 0.7rem 0.75rem 0.7rem 2.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.9rem; background: white; transition: var(--transition); }
+    .search-box input:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+    .search-box i { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+    .filter-btn { padding: 0.7rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: white; font-family: var(--font-body); font-size: 0.85rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.4rem; color: var(--text-secondary); font-weight: 500; }
+    .filter-btn:hover, .filter-btn.active { border-color: #7c3aed; color: #7c3aed; background: #f5f3ff; }
+    .btn-new-topik { padding: 0.7rem 1.25rem; background: linear-gradient(135deg, #7c3aed, #5b21b6); color: white; border: none; border-radius: var(--radius-md); font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+    .btn-new-topik:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,58,237,0.4); }
+
+    /* Topic Cards */
+    .topik-list { display: flex; flex-direction: column; gap: 1rem; }
+    .topik-card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; cursor: pointer; transition: var(--transition); border-left: 4px solid transparent; }
+    .topik-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-left-color: #7c3aed; }
+    .topik-card.status-ditutup { opacity: 0.7; }
+    .topik-card.status-ditutup:hover { opacity: 0.85; }
+    .topik-card-body { padding: 1.25rem 1.5rem; }
+    .topik-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; gap: 1rem; }
+    .topik-title { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--text-heading); line-height: 1.4; }
+    .topik-desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .topik-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.8rem; color: var(--text-secondary); }
+    .topik-meta-item { display: flex; align-items: center; gap: 0.3rem; }
+    .topik-meta-item i { font-size: 0.9rem; }
+
+    /* Badges */
+    .badge { padding: 0.2rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+    .badge-aktif { background: #dcfce7; color: #16a34a; }
+    .badge-ditutup { background: #fee2e2; color: #dc2626; }
+    .badge-terjadwal { background: #fef3c7; color: #d97706; }
+    .badge-kategori { background: #f5f3ff; color: #7c3aed; }
+    .badge-polling { background: #ede9fe; color: #6d28d9; display: flex; align-items: center; gap: 0.3rem; }
+
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; backdrop-filter: blur(4px); justify-content: center; align-items: flex-start; padding: 2rem 1rem; overflow-y: auto; }
+    .modal-overlay.show { display: flex; }
+    .modal-content { background: white; border-radius: var(--radius-xl); width: 100%; max-width: 800px; box-shadow: var(--shadow-xl); animation: modalIn 0.3s ease; overflow: hidden; margin: auto 0; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-header { padding: 1.25rem 1.5rem; background: linear-gradient(135deg, #4c1d95, #7c3aed); color: white; display: flex; justify-content: space-between; align-items: flex-start; }
+    .modal-header h2 { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: white; flex: 1; margin-right: 1rem; }
+    .modal-close { background: rgba(255,255,255,0.15); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
+    .modal-close:hover { background: rgba(255,255,255,0.3); }
+    .modal-body { padding: 1.5rem; max-height: 70vh; overflow-y: auto; }
+    .modal-section { margin-bottom: 1.5rem; }
+    .modal-section-title { font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; color: var(--text-heading); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem; }
+    .modal-section-title i { color: #7c3aed; }
+
+    /* Detail Info */
+    .detail-info { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+    .detail-desc { font-size: 0.9rem; color: var(--text-primary); line-height: 1.7; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); }
+
+    /* Polling Widget */
+    .polling-widget { background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 1px solid #e9d5ff; border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+    .polling-title { font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; color: #5b21b6; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem; }
+    .polling-option { margin-bottom: 0.6rem; }
+    .polling-option-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; font-size: 0.85rem; }
+    .polling-option-label { color: var(--text-primary); font-weight: 500; flex: 1; }
+    .polling-option-pct { color: #7c3aed; font-weight: 700; font-size: 0.85rem; min-width: 40px; text-align: right; }
+    .polling-bar { height: 28px; background: #e9d5ff; border-radius: var(--radius-sm); overflow: hidden; position: relative; cursor: pointer; transition: var(--transition); }
+    .polling-bar:hover { box-shadow: 0 0 0 2px rgba(124,58,237,0.3); }
+    .polling-bar-fill { height: 100%; background: linear-gradient(90deg, #7c3aed, #a78bfa); border-radius: var(--radius-sm); transition: width 0.6s ease; display: flex; align-items: center; padding-left: 0.5rem; }
+    .polling-bar-votes { font-size: 0.7rem; color: white; font-weight: 600; }
+    .polling-bar.selected { box-shadow: 0 0 0 2px #7c3aed; }
+    .polling-bar.disabled { cursor: default; opacity: 0.8; }
+    .polling-bar.disabled:hover { box-shadow: none; }
+    .polling-deadline { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.3rem; }
+    .polling-deadline.expired { color: #dc2626; }
+    .polling-total { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.3rem; }
+    .btn-vote { margin-top: 0.75rem; padding: 0.6rem 1.25rem; background: linear-gradient(135deg, #7c3aed, #5b21b6); color: white; border: none; border-radius: var(--radius-md); font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.4rem; }
+    .btn-vote:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,58,237,0.4); }
+    .btn-vote:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .vote-success { color: #16a34a; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; }
+
+    /* Comments */
+    .komentar-item { padding: 1rem; border-bottom: 1px solid #f1f5f9; transition: var(--transition); }
+    .komentar-item:hover { background: #fafafe; }
+    .komentar-item:last-child { border-bottom: none; }
+    .komentar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .komentar-nama { font-weight: 600; font-size: 0.9rem; color: var(--text-heading); display: flex; align-items: center; gap: 0.4rem; }
+    .komentar-role-badge { font-size: 0.65rem; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 600; }
+    .komentar-role-badge.admin { background: #fef3c7; color: #b45309; }
+    .komentar-role-badge.operator { background: #dbeafe; color: #1d4ed8; }
+    .komentar-role-badge.user { background: #f1f5f9; color: #64748b; }
+    .komentar-waktu { font-size: 0.75rem; color: var(--text-secondary); }
+    .komentar-isi { font-size: 0.875rem; color: var(--text-primary); line-height: 1.6; }
+
+    /* Comment Form */
+    .komentar-form { display: flex; gap: 0.75rem; padding: 1rem; background: #f8fafc; border-radius: var(--radius-md); margin-top: 0.75rem; }
+    .komentar-form textarea { flex: 1; padding: 0.6rem 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.85rem; resize: none; min-height: 60px; transition: var(--transition); }
+    .komentar-form textarea:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+    .btn-komentar { padding: 0.6rem 1rem; background: linear-gradient(135deg, #7c3aed, #5b21b6); color: white; border: none; border-radius: var(--radius-md); font-family: var(--font-heading); font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: var(--transition); align-self: flex-end; white-space: nowrap; }
+    .btn-komentar:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,58,237,0.4); }
+    .login-prompt { text-align: center; padding: 1rem; color: var(--text-secondary); font-size: 0.85rem; background: #f8fafc; border-radius: var(--radius-md); }
+    .login-prompt a { color: #7c3aed; font-weight: 600; text-decoration: none; }
+    .login-prompt a:hover { text-decoration: underline; }
+
+    /* New Topic Form */
+    .form-card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.5rem; }
+    .form-card-header { padding: 1rem 1.5rem; background: linear-gradient(135deg, #4c1d95, #7c3aed); color: white; font-family: var(--font-heading); font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .form-card-body { padding: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.9rem; transition: var(--transition); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { width: 100%; padding: 0.75rem; background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; border: none; border-radius: var(--radius-md); font-family: var(--font-heading); font-weight: 700; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,58,237,0.4); }
+
+    /* Empty State */
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-secondary); }
+    .empty-state i { font-size: 3rem; margin-bottom: 1rem; color: #c4b5fd; display: block; }
+    .empty-state p { font-size: 0.95rem; }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .topik-card { --stagger-time: 0.05s; animation: fadeIn 0.4s ease both; }
+    @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+      .topik-card { animation-delay: calc((sibling-index() - 1) * var(--stagger-time)); }
+    }
+    @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+      .topik-card:nth-child(2) { animation-delay: 0.05s; }
+      .topik-card:nth-child(3) { animation-delay: 0.1s; }
+      .topik-card:nth-child(4) { animation-delay: 0.15s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .topik-card { animation: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .controls-bar { flex-direction: column; }
+      .search-box { width: 100%; }
+      .filter-group { display: flex; gap: 0.5rem; flex-wrap: wrap; width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+      .topik-header { flex-direction: column; }
+      .modal-body { padding: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a>
+    <div class="topbar-actions">
+      <a href="/"><i class="ti ti-home"></i> Beranda</a>
+      <button id="btnLogout" class="btn-logout" onclick="doLogout()" style="display: none;"><i class="ti ti-logout"></i> Logout</button>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-musdes">
+    <h1><i class="ti ti-messages"></i> Musyawarah Desa Online</h1>
+    <p>Forum diskusi digital untuk warga Desa Gunungwangi. Sampaikan aspirasi, ikuti musyawarah, dan berikan suara Anda.</p>
+  </div>
+
+  <!-- Main Container -->
+  <div class="musdes-container">
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-icon violet"><i class="ti ti-messages"></i></div>
+        <div class="stat-info"><h3 id="sTotalTopik">-</h3><p>Total Musyawarah</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon indigo"><i class="ti ti-message-dots"></i></div>
+        <div class="stat-info"><h3 id="sTotalKomentar">-</h3><p>Total Diskusi</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon fuchsia"><i class="ti ti-chart-bar"></i></div>
+        <div class="stat-info"><h3 id="sPollingAktif">-</h3><p>Polling Aktif</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon emerald"><i class="ti ti-users"></i></div>
+        <div class="stat-info"><h3 id="sPartisipan">-</h3><p>Partisipan</p></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-bar">
+      <div class="search-box">
+        <i class="ti ti-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari topik musyawarah..." oninput="debounceSearch()">
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-kategori="" onclick="setFilter(this)"><i class="ti ti-list"></i> Semua</button>
+        <button class="filter-btn" data-kategori="Pembangunan" onclick="setFilter(this)"><i class="ti ti-building"></i> Pembangunan</button>
+        <button class="filter-btn" data-kategori="Keuangan" onclick="setFilter(this)"><i class="ti ti-coin"></i> Keuangan</button>
+        <button class="filter-btn" data-kategori="Sosial" onclick="setFilter(this)"><i class="ti ti-heart-handshake"></i> Sosial</button>
+        <button class="filter-btn" data-kategori="Umum" onclick="setFilter(this)"><i class="ti ti-clipboard"></i> Umum</button>
+      </div>
+      <button class="btn-new-topik" id="btnNewTopik" style="display:none;" onclick="toggleForm()">
+        <i class="ti ti-plus"></i> Buat Musyawarah
+      </button>
+    </div>
+
+    <!-- New Topic Form (Admin/Operator only) -->
+    <div class="form-card" id="formCard" style="display:none;">
+      <div class="form-card-header"><i class="ti ti-pencil-plus"></i> Buat Topik Musyawarah Baru</div>
+      <div class="form-card-body">
+        <form id="topikForm" onsubmit="submitTopik(event)">
+          <div class="form-group">
+            <label>Judul Musyawarah *</label>
+            <input type="text" id="fJudul" required placeholder="Contoh: Rencana Pembangunan Jalan Dusun...">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Kategori</label>
+              <select id="fKategori">
+                <option value="Umum">Umum</option>
+                <option value="Pembangunan">Pembangunan</option>
+                <option value="Keuangan">Keuangan</option>
+                <option value="Sosial">Sosial</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="fStatus">
+                <option value="Aktif">Aktif</option>
+                <option value="Terjadwal">Terjadwal</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Deskripsi / Agenda *</label>
+            <textarea id="fDeskripsi" rows="4" required placeholder="Jelaskan agenda dan latar belakang musyawarah ini..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit"><i class="ti ti-send"></i> Publikasikan Musyawarah</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Topic List -->
+    <div class="topik-list" id="topikList">
+      <div class="empty-state">
+        <i class="ti ti-loader-2" style="animation: spin 1s linear infinite;"></i>
+        <p>Memuat data musyawarah...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">-</h2>
+        <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
+  <script>
+    // =====================================================
+    // State
+    // =====================================================
+    let currentUser = null;
+    let currentFilter = '';
+    let searchTimeout = null;
+
+    // =====================================================
+    // Init
+    // =====================================================
+    async function init() {
+      try {
+        // Check auth
+        const authRes = await fetch('/api/auth/status');
+        const authData = await authRes.json();
+        if (authData.loggedIn) {
+          currentUser = authData.user;
+          document.getElementById('btnLogout').style.display = 'flex';
+          if (currentUser.role === 'admin' || currentUser.role === 'operator') {
+            document.getElementById('btnNewTopik').style.display = 'flex';
+          }
+        }
+
+        // Load stats and topics
+        await Promise.all([loadStats(), loadTopik()]);
+      } catch (e) { console.error('Init error:', e); }
+    }
+
+    // =====================================================
+    // Load Stats
+    // =====================================================
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/musdes/stats');
+        const { data } = await res.json();
+        document.getElementById('sTotalTopik').textContent = data.total_topik;
+        document.getElementById('sTotalKomentar').textContent = data.total_komentar;
+        document.getElementById('sPollingAktif').textContent = data.polling_aktif;
+        document.getElementById('sPartisipan').textContent = data.partisipan_unik;
+      } catch (e) { console.error('Stats error:', e); }
+    }
+
+    // =====================================================
+    // Load Topics
+    // =====================================================
+    async function loadTopik() {
+      try {
+        const search = document.getElementById('searchInput').value;
+        const params = new URLSearchParams();
+        if (currentFilter) params.set('kategori', currentFilter);
+        if (search) params.set('search', search);
+
+        const res = await fetch(`/api/musdes?${params.toString()}`);
+        const { data } = await res.json();
+
+        if (!data || data.length === 0) {
+          document.getElementById('topikList').innerHTML = `
+            <div class="empty-state">
+              <i class="ti ti-message-off"></i>
+              <p>Belum ada topik musyawarah${currentFilter ? ' untuk kategori "' + currentFilter + '"' : ''}</p>
+            </div>`;
+          return;
+        }
+
+        document.getElementById('topikList').innerHTML = data.map(t => {
+          const statusClass = t.status === 'Ditutup' ? 'status-ditutup' : '';
+          const statusBadge = t.status === 'Aktif' ? 'badge-aktif' :
+                              t.status === 'Ditutup' ? 'badge-ditutup' : 'badge-terjadwal';
+          const timeAgo = getTimeAgo(t.created_at);
+
+          return `<div class="topik-card ${statusClass}" onclick="openDetail(${t.id})">
+            <div class="topik-card-body">
+              <div class="topik-header">
+                <div class="topik-title">${escHtml(t.judul)}</div>
+                <div style="display:flex;gap:0.4rem;flex-shrink:0;">
+                  <span class="badge badge-kategori"><i class="ti ti-tag" style="font-size:0.65rem"></i> ${escHtml(t.kategori)}</span>
+                  <span class="badge ${statusBadge}">${t.status}</span>
+                  ${t.total_polling > 0 ? '<span class="badge badge-polling"><i class="ti ti-chart-bar" style="font-size:0.7rem"></i> Polling</span>' : ''}
+                </div>
+              </div>
+              <div class="topik-desc">${escHtml(t.deskripsi)}</div>
+              <div class="topik-meta">
+                <div class="topik-meta-item"><i class="ti ti-user"></i> ${escHtml(t.dibuat_oleh)}</div>
+                <div class="topik-meta-item"><i class="ti ti-clock"></i> ${timeAgo}</div>
+                <div class="topik-meta-item"><i class="ti ti-message-dots"></i> ${t.total_komentar} diskusi</div>
+                ${t.total_polling > 0 ? `<div class="topik-meta-item"><i class="ti ti-chart-bar"></i> ${t.total_polling} polling</div>` : ''}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      } catch (e) {
+        console.error('Load topik error:', e);
+        document.getElementById('topikList').innerHTML = `
+          <div class="empty-state">
+            <i class="ti ti-alert-triangle"></i>
+            <p>Gagal memuat data musyawarah. Silakan coba lagi.</p>
+          </div>`;
+      }
+    }
+
+    // =====================================================
+    // Open Detail Modal
+    // =====================================================
+    async function openDetail(id) {
+      try {
+        const res = await fetch(`/api/musdes/${id}`);
+        const { data } = await res.json();
+
+        document.getElementById('modalTitle').textContent = data.judul;
+
+        const statusBadge = data.status === 'Aktif' ? 'badge-aktif' :
+                            data.status === 'Ditutup' ? 'badge-ditutup' : 'badge-terjadwal';
+
+        let html = '';
+
+        // Detail Info
+        html += `<div class="detail-info">
+          <span class="badge badge-kategori"><i class="ti ti-tag" style="font-size:0.65rem"></i> ${escHtml(data.kategori)}</span>
+          <span class="badge ${statusBadge}">${data.status}</span>
+          <span style="font-size:0.8rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.3rem"><i class="ti ti-user" style="font-size:0.85rem"></i> ${escHtml(data.dibuat_oleh)}</span>
+          <span style="font-size:0.8rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.3rem"><i class="ti ti-calendar" style="font-size:0.85rem"></i> ${formatDate(data.created_at)}</span>
+        </div>`;
+
+        // Description
+        html += `<div class="detail-desc">${escHtml(data.deskripsi)}</div>`;
+
+        // Polling(s)
+        if (data.polling && data.polling.length > 0) {
+          html += `<div class="modal-section">
+            <div class="modal-section-title"><i class="ti ti-chart-bar"></i> Polling / Voting</div>`;
+
+          for (const p of data.polling) {
+            const isExpired = p.deadline && new Date(p.deadline) < new Date();
+            const hasVoted = p.user_voted !== null;
+            const canVote = currentUser && !hasVoted && !isExpired && data.status === 'Aktif';
+
+            html += `<div class="polling-widget" data-polling-id="${p.id}">
+              <div class="polling-title"><i class="ti ti-clipboard-check"></i> ${escHtml(p.judul)}</div>`;
+
+            p.opsi.forEach((opsi, idx) => {
+              const votes = p.vote_counts[idx] || 0;
+              const total = p.total_votes || 1;
+              const pct = p.total_votes > 0 ? Math.round((votes / total) * 100) : 0;
+              const isSelected = p.user_voted === idx;
+
+              html += `<div class="polling-option">
+                <div class="polling-option-header">
+                  <span class="polling-option-label">${escHtml(opsi)}</span>
+                  <span class="polling-option-pct">${pct}%</span>
+                </div>
+                <div class="polling-bar ${isSelected ? 'selected' : ''} ${!canVote ? 'disabled' : ''}" 
+                     ${canVote ? `onclick="doVote(${p.id}, ${idx})"` : ''}>
+                  <div class="polling-bar-fill" style="width:${pct}%">
+                    ${votes > 0 ? `<span class="polling-bar-votes">${votes} suara</span>` : ''}
+                  </div>
+                </div>
+              </div>`;
+            });
+
+            html += `<div class="polling-total"><i class="ti ti-users"></i> Total: ${p.total_votes} suara</div>`;
+
+            if (p.deadline) {
+              html += `<div class="polling-deadline ${isExpired ? 'expired' : ''}">
+                <i class="ti ti-clock"></i> ${isExpired ? 'Polling berakhir: ' : 'Batas waktu: '} ${formatDate(p.deadline)}
+              </div>`;
+            }
+
+            if (hasVoted) {
+              html += `<div class="vote-success"><i class="ti ti-circle-check"></i> Anda sudah memberikan suara</div>`;
+            } else if (!currentUser) {
+              html += `<div class="login-prompt" style="margin-top:0.75rem"><a href="/login">Login</a> untuk memberikan suara</div>`;
+            } else if (isExpired) {
+              html += `<div style="font-size:0.8rem;color:#dc2626;margin-top:0.5rem;"><i class="ti ti-clock-off"></i> Polling sudah berakhir</div>`;
+            }
+
+            html += `</div>`; // polling-widget end
+          }
+
+          html += `</div>`; // modal-section end
+        }
+
+        // Comments
+        html += `<div class="modal-section">
+          <div class="modal-section-title"><i class="ti ti-message-dots"></i> Diskusi (${data.komentar ? data.komentar.length : 0})</div>`;
+
+        if (data.komentar && data.komentar.length > 0) {
+          html += `<div style="border:1px solid var(--border-color);border-radius:var(--radius-md);overflow:hidden;">`;
+          for (const k of data.komentar) {
+            const roleBadge = k.role_penulis === 'admin' ? '<span class="komentar-role-badge admin">Admin</span>' :
+                              k.role_penulis === 'operator' ? '<span class="komentar-role-badge operator">Operator</span>' :
+                              '<span class="komentar-role-badge user">Warga</span>';
+            html += `<div class="komentar-item">
+              <div class="komentar-header">
+                <div class="komentar-nama">${escHtml(k.nama)} ${roleBadge}</div>
+                <div class="komentar-waktu">${getTimeAgo(k.created_at)}</div>
+              </div>
+              <div class="komentar-isi">${escHtml(k.isi)}</div>
+            </div>`;
+          }
+          html += `</div>`;
+        } else {
+          html += `<div style="text-align:center;padding:1.5rem;color:var(--text-secondary);font-size:0.85rem;">Belum ada diskusi. Jadilah yang pertama!</div>`;
+        }
+
+        // Comment form
+        if (data.status === 'Aktif') {
+          if (currentUser) {
+            html += `<div class="komentar-form">
+              <textarea id="komentarInput" placeholder="Tulis pendapat atau masukan Anda..."></textarea>
+              <button class="btn-komentar" onclick="submitKomentar(${id})"><i class="ti ti-send"></i> Kirim</button>
+            </div>`;
+          } else {
+            html += `<div class="login-prompt"><a href="/login">Login</a> untuk berpartisipasi dalam diskusi</div>`;
+          }
+        } else {
+          html += `<div class="login-prompt" style="background:#fef2f2;"><i class="ti ti-lock"></i> Musyawarah ini sudah ditutup</div>`;
+        }
+
+        html += `</div>`; // modal-section end
+
+        // Admin controls
+        if (currentUser && currentUser.role === 'admin') {
+          html += `<div class="modal-section" style="border-top:1px solid var(--border-color);padding-top:1rem;">
+            <div class="modal-section-title"><i class="ti ti-settings"></i> Kontrol Admin</div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">`;
+          
+          if (data.status === 'Aktif') {
+            html += `<button class="filter-btn" onclick="updateStatus(${id},'Ditutup')"><i class="ti ti-lock"></i> Tutup Musyawarah</button>`;
+            html += `<button class="filter-btn" onclick="showPollingForm(${id})"><i class="ti ti-chart-bar"></i> Buat Polling</button>`;
+          } else if (data.status === 'Ditutup') {
+            html += `<button class="filter-btn" onclick="updateStatus(${id},'Aktif')"><i class="ti ti-lock-open"></i> Buka Kembali</button>`;
+          }
+          html += `<button class="filter-btn" style="color:#dc2626;border-color:#fca5a5;" onclick="deleteTopik(${id})"><i class="ti ti-trash"></i> Hapus</button>`;
+          html += `</div></div>`;
+        }
+
+        document.getElementById('modalBody').innerHTML = html;
+        document.getElementById('detailModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+      } catch (e) {
+        console.error('Open detail error:', e);
+        alert('Gagal memuat detail musyawarah.');
+      }
+    }
+
+    // =====================================================
+    // Actions
+    // =====================================================
+    async function submitTopik(e) {
+      e.preventDefault();
+      try {
+        const res = await fetch('/api/musdes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            judul: document.getElementById('fJudul').value,
+            deskripsi: document.getElementById('fDeskripsi').value,
+            kategori: document.getElementById('fKategori').value,
+            status: document.getElementById('fStatus').value
+          })
+        });
+        const d = await res.json();
+        if (d.status === 'success') {
+          alert(d.message);
+          document.getElementById('topikForm').reset();
+          document.getElementById('formCard').style.display = 'none';
+          await Promise.all([loadStats(), loadTopik()]);
+        } else { alert(d.message); }
+      } catch (e) { alert('Gagal membuat topik.'); }
+    }
+
+    async function submitKomentar(topikId) {
+      const input = document.getElementById('komentarInput');
+      const isi = input.value.trim();
+      if (!isi) return alert('Komentar tidak boleh kosong.');
+
+      try {
+        const res = await fetch(`/api/musdes/${topikId}/komentar`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isi })
+        });
+        const d = await res.json();
+        if (d.status === 'success') {
+          await openDetail(topikId); // Refresh modal
+          loadStats();
+        } else { alert(d.message); }
+      } catch (e) { alert('Gagal mengirim komentar.'); }
+    }
+
+    async function doVote(pollingId, opsiIndex) {
+      if (!currentUser) return alert('Silakan login terlebih dahulu.');
+      if (!confirm('Yakin ingin memberikan suara? Pilihan tidak dapat diubah.')) return;
+
+      try {
+        const res = await fetch(`/api/musdes/polling/${pollingId}/vote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ opsi_index: opsiIndex })
+        });
+        const d = await res.json();
+        if (d.status === 'success') {
+          alert(d.message);
+          // Find the topik id from the polling widget
+          const widget = document.querySelector(`[data-polling-id="${pollingId}"]`);
+          if (widget) {
+            const modal = widget.closest('.modal-body');
+            // Re-fetch the detail. We need to find the topik ID.
+            // Easiest: just close and re-open.
+          }
+          // Refresh by re-reading the modal title to find topik
+          // Actually, we can just reload the current view
+          const modalTitle = document.getElementById('modalTitle').textContent;
+          // Let's use a simpler approach - search for the topik by polling
+          location.reload(); // Simple but effective
+        } else { alert(d.message); }
+      } catch (e) { alert('Gagal mencatat suara.'); }
+    }
+
+    async function updateStatus(topikId, newStatus) {
+      const ok = await window.DesaUI.confirmUpdate(
+        `Status topik musyawarah ini akan diubah menjadi "${newStatus}".`,
+        `Topik Musdes #${topikId} → ${newStatus}`
+      );
+      if (!ok) return;
+      try {
+        const res = await fetch(`/api/musdes/${topikId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const d = await res.json();
+        if (d.status === 'success') {
+          window.DesaUI.toast('Status topik berhasil diperbarui.', 'success');
+          await openDetail(topikId);
+          loadTopik();
+          loadStats();
+        } else { window.DesaUI.toast(d.message || 'Gagal mengubah status.', 'error'); }
+      } catch (e) { window.DesaUI.toast('Gagal mengubah status.', 'error'); }
+    }
+
+    async function deleteTopik(topikId) {
+      const ok = await window.DesaUI.confirmDelete(
+        'Topik musyawarah ini beserta seluruh komentar dan polling di dalamnya akan dihapus permanen.',
+        `Topik Musdes #${topikId}`
+      );
+      if (!ok) return;
+      try {
+        const res = await fetch(`/api/musdes/${topikId}`, { method: 'DELETE' });
+        const d = await res.json();
+        if (d.status === 'success') {
+          closeModal();
+          await Promise.all([loadStats(), loadTopik()]);
+          window.DesaUI.toast(d.message || 'Topik berhasil dihapus.', 'success');
+        } else { window.DesaUI.toast(d.message || 'Gagal menghapus topik.', 'error'); }
+      } catch (e) { window.DesaUI.toast('Gagal menghapus topik.', 'error'); }
+    }
+
+    function showPollingForm(topikId) {
+      const opsiCount = 3;
+      let html = `<div style="margin-top:1rem;padding:1rem;background:#f8fafc;border-radius:var(--radius-md);">
+        <h4 style="font-family:var(--font-heading);margin-bottom:0.75rem;font-size:0.9rem;display:flex;align-items:center;gap:0.4rem;"><i class="ti ti-chart-bar" style="color:#7c3aed"></i> Buat Polling Baru</h4>
+        <div class="form-group">
+          <label>Judul Polling *</label>
+          <input type="text" id="pollingJudul" placeholder="Contoh: Pilih opsi pembangunan...">
+        </div>
+        <div id="pollingOpsiContainer">`;
+      for (let i = 0; i < opsiCount; i++) {
+        html += `<div class="form-group">
+          <label>Opsi ${i+1} ${i < 2 ? '*' : ''}</label>
+          <input type="text" class="pollingOpsi" placeholder="Tulis opsi pilihan...">
+        </div>`;
+      }
+      html += `</div>
+        <button class="filter-btn" onclick="addPollingOpsi()" style="margin-bottom:0.75rem;"><i class="ti ti-plus"></i> Tambah Opsi</button>
+        <div class="form-group">
+          <label>Deadline (Opsional)</label>
+          <input type="datetime-local" id="pollingDeadline">
+        </div>
+        <button class="btn-submit" onclick="submitPolling(${topikId})"><i class="ti ti-check"></i> Buat Polling</button>
+      </div>`;
+
+      // Append to modal body
+      const adminSection = document.querySelector('.modal-section:last-child');
+      if (adminSection) {
+        // Remove existing polling form if any
+        const existingForm = adminSection.querySelector('[style*="margin-top:1rem"]');
+        if (existingForm) existingForm.remove();
+        adminSection.insertAdjacentHTML('beforeend', html);
+      }
+    }
+
+    function addPollingOpsi() {
+      const container = document.getElementById('pollingOpsiContainer');
+      const count = container.querySelectorAll('.form-group').length + 1;
+      container.insertAdjacentHTML('beforeend', `
+        <div class="form-group">
+          <label>Opsi ${count}</label>
+          <input type="text" class="pollingOpsi" placeholder="Tulis opsi pilihan...">
+        </div>`);
+    }
+
+    async function submitPolling(topikId) {
+      const judul = document.getElementById('pollingJudul').value.trim();
+      const opsiInputs = document.querySelectorAll('.pollingOpsi');
+      const opsi = Array.from(opsiInputs).map(i => i.value.trim()).filter(v => v);
+      const deadline = document.getElementById('pollingDeadline').value || null;
+
+      if (!judul) return alert('Judul polling wajib diisi.');
+      if (opsi.length < 2) return alert('Minimal 2 opsi wajib diisi.');
+
+      try {
+        const res = await fetch(`/api/musdes/${topikId}/polling`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ judul, opsi, deadline })
+        });
+        const d = await res.json();
+        if (d.status === 'success') {
+          alert(d.message);
+          await openDetail(topikId);
+          loadStats();
+        } else { alert(d.message); }
+      } catch (e) { alert('Gagal membuat polling.'); }
+    }
+
+    // =====================================================
+    // Utilities
+    // =====================================================
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function toggleForm() {
+      const form = document.getElementById('formCard');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+      if (form.style.display === 'block') form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setFilter(btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.kategori;
+      loadTopik();
+    }
+
+    function debounceSearch() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => loadTopik(), 300);
+    }
+
+    function escHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatDate(isoStr) {
+      if (!isoStr) return '-';
+      const d = new Date(isoStr);
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function getTimeAgo(isoStr) {
+      if (!isoStr) return '-';
+      const now = new Date();
+      const d = new Date(isoStr);
+      const diff = Math.floor((now - d) / 1000);
+      if (diff < 60) return 'Baru saja';
+      if (diff < 3600) return Math.floor(diff / 60) + ' menit lalu';
+      if (diff < 86400) return Math.floor(diff / 3600) + ' jam lalu';
+      if (diff < 2592000) return Math.floor(diff / 86400) + ' hari lalu';
+      return formatDate(isoStr);
+    }
+
+    async function doLogout() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Init
+    init();
+  </script>
+</body>
+</html>

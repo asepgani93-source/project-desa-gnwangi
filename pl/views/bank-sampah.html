@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Bank Sampah - Desa Gunungwangi</title>
+  <meta name="description" content="Sistem Pencatatan Bank Sampah Desa Gunungwangi - Kelola sampah, jaga lingkungan, raih berkah">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet">
+  <style>
+    /* ===== TOM SELECT OVERRIDES (Light & Dark Mode) ===== */
+    .ts-control { padding: .6rem .75rem; border: 1.5px solid var(--border-strong); border-radius: 8px; font-family: var(--font-body); font-size: .9rem; background: var(--bg-page); color: var(--text-heading); box-shadow: none; transition: all 0.25s ease; }
+    .ts-control input { color: var(--text-heading); }
+    .ts-control.focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .ts-dropdown { font-family: var(--font-body); font-size: .9rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-md); z-index: 9999; }
+    .ts-dropdown .option { padding: .6rem .75rem; color: var(--text-primary); }
+    .ts-dropdown .option.active { background-color: var(--primary-soft); color: var(--primary); }
+    
+    /* ===== BANK SAMPAH STYLES ===== */
+    .hero-bs{background:var(--bg-surface-header);padding:2.5rem 2rem 5rem;text-align:center;color:#fff;position:relative;overflow:hidden}
+    .hero-bs h1{font-family:var(--font-heading);font-size:2.1rem;font-weight:800;margin-bottom:.5rem;position:relative;z-index:1;color:#fff}
+    .hero-bs p{opacity:.88;font-size:1rem;position:relative;z-index:1;color:rgba(255,255,255,.9)}
+    .hero-bs .hero-icon{font-size:2.85rem;margin-bottom:.85rem;display:block;opacity:.92;position:relative;z-index:1}
+
+    .bs-container{max-width:1200px;margin:-3rem auto 2rem;padding:0 1rem;position:relative;z-index:2}
+
+    /* Tab Navigation (Fit cleanly on desktop, single-row scroll on small screens) */
+    .bs-tabs{display:flex;gap:.45rem;margin-bottom:1.5rem;overflow-x:auto;padding:.15rem .1rem .35rem;-webkit-overflow-scrolling:touch;scroll-snap-type:inline proximity;scrollbar-width:none}
+    .bs-tabs::-webkit-scrollbar{display:none}
+    .bs-tab{position:relative;flex:1 0 auto;justify-content:center;scroll-snap-align:start;padding:.6rem .92rem;border-radius:var(--radius-lg);font-family:var(--font-heading);font-weight:600;font-size:.81rem;border:1.5px solid var(--border-color);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:var(--transition);white-space:nowrap;display:inline-flex;align-items:center;gap:.38rem;box-shadow:var(--shadow-sm)}
+    .bs-tab:hover{border-color:var(--primary);color:var(--primary)}
+    .bs-tab[aria-selected="true"]{background:var(--primary-solid);color:#fff;border-color:var(--primary-solid);box-shadow:0 4px 12px rgba(22,101,52,0.28)}
+    .bs-tab[aria-selected="true"]::after{content:"";position:absolute;inset:auto 12px 3px 12px;border-block-end:3px solid #ffffff;border-radius:2px}
+    .bs-tab .tab-badge{background:#dc2626;color:#fff;font-size:.68rem;font-weight:700;padding:.08rem .42rem;border-radius:999px;font-family:var(--font-mono)}
+    .bs-tab[aria-selected="true"] .tab-badge{background:rgba(255,255,255,0.24)}
+    .bs-tab-content{animation:fadeUp .3s ease}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.bs-tab-content{animation:none}}
+
+    /* New Feature Cards (Jemput, Dampak, Jadwal & Panduan) */
+    .eco-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.5rem}
+    @media(max-width:960px){.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.eco-grid{grid-template-columns:1fr}}
+    .eco-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.25rem;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:.9rem}
+    .eco-ic{width:46px;height:46px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0}
+    .eco-val{font-family:var(--font-heading);font-size:1.35rem;font-weight:800;color:var(--text-heading);line-height:1.15;font-variant-numeric:tabular-nums}
+    .eco-lbl{font-size:.76rem;color:var(--text-secondary);margin-top:.15rem}
+    .sim-basket-list{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1rem}
+    .sim-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem .85rem;background:var(--bg-page);border:1px solid var(--border-color);border-radius:var(--radius-md);font-size:.85rem}
+    .sim-total-box{background:var(--primary-soft);border:1px solid rgba(22,101,52,0.24);border-radius:var(--radius-lg);padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+    .jemput-item{padding:.95rem 1.1rem;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:flex-start;gap:.85rem;flex-wrap:wrap}
+    .jemput-item:last-child{border-bottom:none}
+    .st-chip{padding:.2rem .58rem;border-radius:999px;font-size:.72rem;font-weight:700;display:inline-block}
+    .st-menunggu{background:#fef3c7;color:#b45309}
+    .st-dijadwalkan{background:#ccfbf1;color:#0f766e}
+    .st-selesai{background:#dcfce7;color:#15803d}
+    .st-dibatalkan{background:#fee2e2;color:#dc2626}
+    [data-theme="dark"] .st-menunggu{background:rgba(251,191,36,.16);color:#fde68a}
+    [data-theme="dark"] .st-dijadwalkan{background:rgba(45,212,191,.16);color:#5eead4}
+    [data-theme="dark"] .st-selesai{background:rgba(74,222,128,.16);color:#86efac}
+    [data-theme="dark"] .st-dibatalkan{background:rgba(248,113,113,.16);color:#fca5a5}
+    .live-status-banner{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.25rem 1.45rem;margin-bottom:1.35rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;box-shadow:var(--shadow-sm)}
+    .live-pill{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .85rem;border-radius:999px;font-size:.82rem;font-weight:700}
+    .live-open{background:#dcfce7;color:#15803d}
+    .live-closed{background:#fef3c7;color:#b45309}
+    [data-theme="dark"] .live-open{background:rgba(74,222,128,.16);color:#86efac}
+    [data-theme="dark"] .live-closed{background:rgba(251,191,36,.16);color:#fde68a}
+    .pilah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+    @media(max-width:768px){.pilah-grid{grid-template-columns:1fr}}
+    .pilah-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.25rem;box-shadow:var(--shadow-sm);border-top:3px solid var(--primary-solid)}
+    .pilah-card h4{margin:0 0 .45rem;font-size:.96rem;color:var(--text-heading);display:flex;align-items:center;gap:.45rem}
+    .pilah-card p{font-size:.83rem;color:var(--text-secondary);margin:0 0 .6rem;line-height:1.5}
+    .pilah-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+    .pilah-tag{font-size:.73rem;padding:.18rem .55rem;border-radius:999px;background:var(--bg-subtle);color:var(--text-primary);font-weight:500}
+
+    /* Stat Cards */
+    .bs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+    .bs-stat-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow-md);border-left:4px solid #10b981;transition:var(--transition);position:relative;overflow:hidden}
+    .bs-stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .bs-stat-card::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;background:linear-gradient(135deg,rgba(16,185,129,0.08),transparent);border-radius:0 0 0 80px}
+    .bs-stat-card .stat-icon{width:42px;height:42px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.75rem}
+    .bs-stat-card .stat-value{font-family:var(--font-heading);font-size:1.6rem;font-weight:800;color:var(--text-heading);line-height:1.2}
+    .bs-stat-card .stat-label{font-size:.78rem;color:var(--text-secondary);margin-top:.25rem;font-weight:500}
+
+    .bs-stat-card:nth-child(1){border-left-color:#15803d}
+    .bs-stat-card:nth-child(1) .stat-icon{background:rgba(21,128,61,0.12);color:#15803d}
+    .bs-stat-card:nth-child(2){border-left-color:#0f766e}
+    .bs-stat-card:nth-child(2) .stat-icon{background:rgba(15,118,110,0.12);color:#0f766e}
+    .bs-stat-card:nth-child(3){border-left-color:#d97706}
+    .bs-stat-card:nth-child(3) .stat-icon{background:rgba(217,119,6,0.12);color:#d97706}
+    .bs-stat-card:nth-child(4){border-left-color:#7c3aed}
+    .bs-stat-card:nth-child(4) .stat-icon{background:rgba(124,58,237,0.12);color:#7c3aed}
+    [data-theme="dark"] .bs-stat-card:nth-child(1) .stat-icon{color:#4ade80}
+    [data-theme="dark"] .bs-stat-card:nth-child(2) .stat-icon{color:#2dd4bf}
+    .calc-box{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.25rem 1.4rem;margin-bottom:1.35rem;box-shadow:var(--shadow-sm)}
+    .calc-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:0.9rem;align-items:end}
+    @media(max-width:768px){.calc-grid{grid-template-columns:1fr}}
+    .calc-result{background:var(--primary-soft);border:1px solid rgba(22,101,52,0.2);border-radius:var(--radius-md);padding:0.65rem 1rem;display:flex;justify-content:space-between;align-items:center}
+    .calc-result span{font-size:0.78rem;color:var(--text-secondary);font-weight:600}
+    .calc-result strong{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+
+    /* Cards */
+    .bs-card{background:var(--bg-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden;margin-bottom:1.5rem}
+    .bs-card-header{padding:1rem 1.25rem;font-family:var(--font-heading);font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem;color:#fff;background:linear-gradient(135deg,#065f46,#059669)}
+    .bs-card-body{padding:1.25rem}
+
+    /* Grid layouts */
+    .bs-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+    .bs-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+
+    /* Forms */
+    .bs-form-group{margin-bottom:1rem}
+    .bs-form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--text-secondary);margin-bottom:.35rem}
+    .bs-form-group input,.bs-form-group select,.bs-form-group textarea{width:100%;padding:.6rem .75rem;border:1.5px solid var(--border-color);border-radius:var(--radius-md);font-family:var(--font-body);font-size:.9rem;transition:var(--transition);background:var(--bg-card);color:var(--text-primary)}
+    .bs-form-group input:focus,.bs-form-group select:focus,.bs-form-group textarea:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.15)}
+    .bs-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+    .btn-bs{padding:.7rem 1.5rem;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:var(--radius-md);font-family:var(--font-heading);font-weight:700;font-size:.9rem;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:.5rem;width:100%}
+    .btn-bs:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,0.35)}
+    .btn-bs:active{transform:translateY(0)}
+    .btn-bs.btn-outline{background:transparent;color:#059669;border:2px solid #059669}
+    .btn-bs.btn-outline:hover{background:#059669;color:#fff}
+
+    /* Table */
+    .bs-table{width:100%;border-collapse:collapse}
+    .bs-table th{text-align:left;padding:.65rem .75rem;background:var(--bg-page);font-size:.72rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+    .bs-table td{padding:.65rem .75rem;border-bottom:1px solid var(--border-color);font-size:.85rem;vertical-align:middle}
+    .bs-table tr:hover td{background:rgba(16,185,129,0.03)}
+    .bs-table .mono{font-family:'Courier New',monospace;font-size:.78rem;color:var(--text-secondary)}
+
+    /* Badges */
+    .badge-setor{background:#d1fae5;color:#059669;padding:.2rem .6rem;border-radius:var(--radius-sm);font-size:.72rem;font-weight:600}
+    .badge-tarik{background:#fee2e2;color:#dc2626;padding:.2rem .6rem;border-radius:var(--radius-sm);font-size:.72rem;font-weight:600}
+    .badge-aktif{background:#d1fae5;color:#059669;padding:.2rem .6rem;border-radius:var(--radius-sm);font-size:.72rem;font-weight:600}
+
+    /* Kategori Card */
+    .kat-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:1rem;box-shadow:var(--shadow-sm);border:1px solid var(--border-color);transition:var(--transition);display:flex;align-items:center;gap:1rem}
+    .kat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:transparent}
+    .kat-icon{width:48px;height:48px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+    .kat-info h4{font-size:.9rem;font-weight:700;color:var(--text-heading);margin-bottom:.15rem}
+    .kat-info p{font-size:.78rem;color:var(--text-secondary)}
+    .kat-price{margin-left:auto;font-family:var(--font-heading);font-weight:800;font-size:1rem;color:#059669;white-space:nowrap}
+
+    /* Chart Area */
+    .bs-chart-area{height:220px;display:flex;align-items:flex-end;gap:6px;padding:1rem 0}
+    .bs-chart-bar{flex:1;border-radius:var(--radius-sm) var(--radius-sm) 0 0;background:linear-gradient(to top,#059669,#34d399);min-height:8px;transition:height .6s ease;position:relative;cursor:pointer}
+    .bs-chart-bar:hover{opacity:.85}
+    .bs-chart-bar .bar-tooltip{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--bg-dark);color:#fff;padding:.2rem .5rem;border-radius:var(--radius-sm);font-size:.68rem;white-space:nowrap;opacity:0;transition:var(--transition);pointer-events:none}
+    .bs-chart-bar:hover .bar-tooltip{opacity:1}
+    .bs-chart-labels{display:flex;gap:6px;padding:0}
+    .bs-chart-labels span{flex:1;text-align:center;font-size:.65rem;color:var(--text-secondary)}
+
+    /* Top Nasabah */
+    .top-item{display:flex;align-items:center;gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--border-color)}
+    .top-item:last-child{border:none}
+    .top-rank{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#059669,#34d399);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
+    .top-rank.rank-1{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+    .top-rank.rank-2{background:linear-gradient(135deg,#94a3b8,#cbd5e1);color:#475569}
+    .top-rank.rank-3{background:linear-gradient(135deg,#d97706,#f59e0b)}
+    .top-info{flex:1}
+    .top-info h5{font-size:.85rem;font-weight:600;color:var(--text-heading)}
+    .top-info p{font-size:.72rem;color:var(--text-secondary)}
+    .top-value{text-align:right}
+    .top-value .kg{font-family:var(--font-heading);font-weight:700;font-size:.9rem;color:#059669}
+    .top-value .rp{font-size:.72rem;color:var(--text-secondary)}
+
+    /* Kategori chart */
+    .kat-bar-container{margin-bottom:.75rem}
+    .kat-bar-label{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:.25rem}
+    .kat-bar-label span:first-child{font-weight:600;color:var(--text-heading)}
+    .kat-bar-label span:last-child{color:var(--text-secondary)}
+    .kat-bar-track{width:100%;height:8px;background:var(--bg-page);border-radius:4px;overflow:hidden}
+    .kat-bar-fill{height:100%;border-radius:4px;transition:width .8s ease}
+
+    /* Search */
+    .bs-search{position:relative;margin-bottom:1rem}
+    .bs-search input{width:100%;padding:.65rem 1rem .65rem 2.5rem;border:1.5px solid var(--border-color);border-radius:var(--radius-lg);font-family:var(--font-body);font-size:.88rem;background:var(--bg-card);color:var(--text-primary);transition:var(--transition)}
+    .bs-search input:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.12)}
+    .bs-search i{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:1rem}
+
+    /* Harga display */
+    .harga-display{background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(5,150,105,0.05));border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-md);padding:.75rem 1rem;margin-top:.5rem;display:flex;align-items:center;justify-content:space-between}
+    .harga-display .label{font-size:.82rem;color:var(--text-secondary)}
+    .harga-display .value{font-family:var(--font-heading);font-weight:800;font-size:1.1rem;color:#059669}
+
+    /* Empty state */
+    .empty-state{text-align:center;padding:2rem;color:var(--text-secondary)}
+    .empty-state i{font-size:2.5rem;opacity:.4;margin-bottom:.5rem;display:block}
+    .empty-state p{font-size:.88rem}
+
+    /* Responsive */
+    @media(max-width:1024px){.bs-stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){
+      .bs-stats{grid-template-columns:1fr 1fr}
+      .bs-grid-2{grid-template-columns:1fr}
+      .bs-grid-3{grid-template-columns:1fr 1fr}
+      .bs-form-row{grid-template-columns:1fr}
+      .hero-bs h1{font-size:1.6rem}
+    }
+    @media(max-width:480px){
+      .bs-stats{grid-template-columns:1fr}
+      .bs-grid-3{grid-template-columns:1fr}
+      .bs-stat-card .stat-value{font-size:1.3rem}
+    }
+
+    /* Modal */
+    .bs-modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
+    .bs-modal-overlay.show{display:flex}
+    .bs-modal{background:var(--bg-card);border-radius:var(--radius-xl);width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-xl);animation:fadeUp .3s ease}
+    .bs-modal-header{padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-color)}
+    .bs-modal-header h3{font-family:var(--font-heading);font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem;color:var(--text-heading)}
+    .bs-modal-close{background:none;border:none;font-size:1.2rem;color:var(--text-secondary);cursor:pointer;padding:.25rem}
+    .bs-modal-body{padding:1.25rem}
+
+    /* Pagination */
+    .pagination-wrapper{padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border-color);flex-wrap:wrap;gap:0.75rem;background:var(--bg-card)}
+    .pagination-info{font-size:0.85rem;color:var(--text-secondary)}
+    .pagination-info strong{color:var(--text-heading)}
+    .pagination-controls{display:flex;align-items:center;gap:0.3rem}
+    .page-btn{min-width:34px;height:34px;padding:0 0.5rem;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-page);color:var(--text-secondary);font-size:0.82rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+    .page-btn:hover:not(:disabled){background:var(--primary-solid);color:#fff;border-color:var(--primary-solid)}
+    .page-btn.active{background:var(--primary-solid);color:#fff;border-color:var(--primary-solid);font-weight:700}
+    .page-btn:disabled{opacity:0.4;cursor:not-allowed}
+    .page-dots{padding:0 0.35rem;color:var(--text-secondary);font-size:0.85rem}
+    .savings-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: .85rem; }
+    .savings-summary { color: var(--text-heading); margin-top: .75rem; line-height: 1.55; }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a></div>
+
+  <!-- HERO -->
+  <div class="hero-bs">
+    <i class="ti ti-recycle hero-icon"></i>
+    <h1><i class="ti ti-leaf"></i> Bank Sampah Desa Gunungwangi</h1>
+    <p>Kelola Sampah, Jaga Lingkungan, Raih Berkah — Sistem Pencatatan Terintegrasi</p>
+  </div>
+
+  <div class="bs-container">
+    <!-- TAB NAVIGATION -->
+    <div class="bs-tabs" id="bsTabs" focusgroup="tablist nomemory" role="tablist" aria-label="Menu Bank Sampah">
+      <button type="button" role="tab" id="bt-dashboard" class="bs-tab active" data-tab="dashboard" aria-selected="true" focusgroupstart><i class="ti ti-chart-bar"></i> Dashboard</button>
+      <button type="button" role="tab" id="bt-nasabah" class="bs-tab" data-tab="nasabah" aria-selected="false"><i class="ti ti-users"></i> Nasabah</button>
+      <button type="button" role="tab" id="bt-kategori" class="bs-tab" data-tab="kategori" aria-selected="false"><i class="ti ti-category"></i> Kategori</button>
+      <button type="button" role="tab" id="bt-jemput" class="bs-tab" data-tab="jemput" aria-selected="false"><i class="ti ti-truck-delivery"></i> Jemput Sampah <span class="tab-badge" id="badgeJemput" style="display:none">0</span></button>
+      <button type="button" role="tab" id="bt-dampak" class="bs-tab" data-tab="dampak" aria-selected="false"><i class="ti ti-leaf"></i> Dampak &amp; Simulasi</button>
+      <button type="button" role="tab" id="bt-jadwal" class="bs-tab" data-tab="jadwal" aria-selected="false"><i class="ti ti-calendar-event"></i> Jadwal &amp; Panduan</button>
+      <button type="button" role="tab" id="bt-riwayat" class="bs-tab" data-tab="riwayat" aria-selected="false"><i class="ti ti-history"></i> Riwayat</button>
+      <button type="button" role="tab" id="bt-transaksi" class="bs-tab staff-only-tab" data-tab="transaksi" aria-selected="false" focusgroup="none" style="display:none;"><i class="ti ti-transfer"></i> Catat Transaksi</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: DASHBOARD -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content active" id="tab-dashboard" role="tabpanel" aria-labelledby="bt-dashboard" tabindex="0">
+      <!-- Stat Cards -->
+      <div class="bs-stats" id="statsCards">
+        <div class="bs-stat-card">
+          <div class="stat-icon"><i class="ti ti-users"></i></div>
+          <div class="stat-value" id="statNasabah">0</div>
+          <div class="stat-label">Total Nasabah Aktif</div>
+        </div>
+        <div class="bs-stat-card">
+          <div class="stat-icon"><i class="ti ti-scale"></i></div>
+          <div class="stat-value" id="statSampah">0 kg</div>
+          <div class="stat-label">Total Sampah Terkumpul</div>
+        </div>
+        <div class="bs-stat-card">
+          <div class="stat-icon"><i class="ti ti-coin"></i></div>
+          <div class="stat-value" id="statNilai">Rp 0</div>
+          <div class="stat-label">Total Nilai Ekonomi</div>
+        </div>
+        <div class="bs-stat-card">
+          <div class="stat-icon"><i class="ti ti-arrows-exchange"></i></div>
+          <div class="stat-value" id="statTransaksi">0</div>
+          <div class="stat-label">Total Transaksi</div>
+        </div>
+      </div>
+
+      <div class="bs-grid-2">
+        <!-- Chart Bulanan -->
+        <div class="bs-card">
+          <div class="bs-card-header"><i class="ti ti-chart-area-line"></i> Tren Pengumpulan Sampah (6 Bulan)</div>
+          <div class="bs-card-body">
+            <div class="bs-chart-area" id="chartBulanan"></div>
+            <div class="bs-chart-labels" id="chartLabels"></div>
+          </div>
+        </div>
+
+        <!-- Top Nasabah -->
+        <div class="bs-card">
+          <div class="bs-card-header"><i class="ti ti-trophy"></i> Top 5 Nasabah</div>
+          <div class="bs-card-body" id="topNasabahList">
+            <div class="empty-state"><i class="ti ti-mood-empty"></i><p>Belum ada data</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per Kategori Chart -->
+      <div class="bs-card">
+        <div class="bs-card-header"><i class="ti ti-chart-donut"></i> Distribusi per Kategori Sampah</div>
+        <div class="bs-card-body" id="kategoriChart"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: NASABAH -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content" id="tab-nasabah" role="tabpanel" aria-labelledby="bt-nasabah" hidden="until-found">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem">
+        <div class="bs-search" style="flex:1;min-width:250px;margin-bottom:0">
+          <i class="ti ti-search"></i>
+          <input type="text" id="searchNasabah" placeholder="Cari berdasarkan nama, dusun, atau RT/RW..." oninput="onSearchNasabahInput()">
+        </div>
+        <button class="btn-bs" id="btnDaftarNasabah" style="width:auto; display:none;" onclick="openModal('modalNasabah')"><i class="ti ti-user-plus"></i> Daftar Nasabah Baru</button>
+      </div>
+      <div class="bs-card">
+        <div class="bs-card-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><i class="ti ti-users-group"></i> Daftar Nasabah Bank Sampah</div>
+          <span style="font-size:0.8rem; background:rgba(255,255,255,0.2); padding:0.2rem 0.65rem; border-radius:50px;" id="badgeTotalNasabah">2.538 nasabah</span>
+        </div>
+        <div class="bs-card-body" style="overflow-x:auto">
+          <table class="bs-table">
+            <thead><tr><th>No</th><th>Nama</th><th>Alamat</th><th>RT/RW</th><th>No. HP</th><th>Saldo (kg)</th><th>Saldo (Rp)</th><th>Terdaftar</th><th>Status</th><th class="staff-col" style="display:none;">Aksi</th></tr></thead>
+            <tbody id="nasabahBody"><tr><td colspan="10" class="empty-state">Memuat data...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pagination-wrapper" id="nasabahPagination">
+          <div class="pagination-info" id="nasabahPaginationInfo">Memuat halaman...</div>
+          <div class="pagination-controls" id="nasabahPaginationControls"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: CATAT TRANSAKSI -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content" id="tab-transaksi" role="tabpanel" aria-labelledby="bt-transaksi" hidden="until-found">
+      <div class="bs-grid-2">
+        <div class="bs-card">
+          <div class="bs-card-header"><i class="ti ti-clipboard-plus"></i> Form Pencatatan Setor Sampah</div>
+          <div class="bs-card-body">
+            <form id="formTransaksi" onsubmit="submitTransaksi(event)">
+              <div class="bs-form-group">
+                <label><i class="ti ti-user" style="margin-right:.25rem"></i> Nasabah *</label>
+                <select id="trxNasabah" required><option value="">-- Pilih Nasabah --</option></select>
+              </div>
+              <div class="bs-form-group">
+                <label><i class="ti ti-category" style="margin-right:.25rem"></i> Jenis Sampah *</label>
+                <select id="trxKategori" required onchange="updateHarga()"><option value="">-- Pilih Kategori --</option></select>
+              </div>
+              <div class="bs-form-row">
+                <div class="bs-form-group">
+                  <label><i class="ti ti-scale" style="margin-right:.25rem"></i> Berat (kg) *</label>
+                  <input type="number" id="trxBerat" step="0.1" min="0.1" required placeholder="Contoh: 2.5" oninput="updateHarga()">
+                </div>
+                <div class="bs-form-group">
+                  <label><i class="ti ti-arrows-exchange" style="margin-right:.25rem"></i> Jenis Transaksi</label>
+                  <select id="trxJenis"><option value="setor">Setor Sampah</option><option value="tarik">Tarik / Ambil</option></select>
+                </div>
+              </div>
+              <div class="bs-form-group">
+                <label><i class="ti ti-notes" style="margin-right:.25rem"></i> Catatan (opsional)</label>
+                <textarea id="trxCatatan" rows="2" placeholder="Catatan tambahan..."></textarea>
+              </div>
+
+              <div class="harga-display" id="hargaDisplay" style="display:none">
+                <div>
+                  <div class="label">Harga per kg</div>
+                  <div class="label" style="font-size:.72rem;margin-top:.15rem" id="hargaPerKg">-</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="label">Estimasi Total</div>
+                  <div class="value" id="estimasiTotal">Rp 0</div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-bs" style="margin-top:1rem"><i class="ti ti-check"></i> Simpan Transaksi</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Quick info side -->
+        <div>
+          <div class="bs-card">
+            <div class="bs-card-header"><i class="ti ti-info-circle"></i> Panduan Setor Sampah</div>
+            <div class="bs-card-body" style="font-size:.85rem;line-height:1.7;color:var(--text-secondary)">
+              <div style="display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.75rem">
+                <span style="background:#d1fae5;color:#059669;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0">1</span>
+                <span>Pilah sampah sesuai kategori (plastik, kertas, logam, dll)</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.75rem">
+                <span style="background:#d1fae5;color:#059669;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0">2</span>
+                <span>Bawa sampah ke pos bank sampah desa untuk ditimbang</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.75rem">
+                <span style="background:#d1fae5;color:#059669;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0">3</span>
+                <span>Petugas mencatat berat dan jenis sampah ke sistem</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:.75rem">
+                <span style="background:#d1fae5;color:#059669;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0">4</span>
+                <span>Saldo nasabah bertambah otomatis sesuai harga per kg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bs-card">
+            <div class="bs-card-header" style="background:linear-gradient(135deg,#d97706,#f59e0b)"><i class="ti ti-clock"></i> Jadwal Bank Sampah</div>
+            <div class="bs-card-body" style="font-size:.85rem">
+              <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border-color)">
+                <span style="font-weight:600">Senin</span><span style="color:var(--text-secondary)">08:00 - 11:00 WIB</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border-color)">
+                <span style="font-weight:600">Rabu</span><span style="color:var(--text-secondary)">08:00 - 11:00 WIB</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border-color)">
+                <span style="font-weight:600">Jumat</span><span style="color:var(--text-secondary)">13:00 - 15:00 WIB</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:.5rem 0">
+                <span style="font-weight:600">Sabtu</span><span style="color:var(--text-secondary)">08:00 - 12:00 WIB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: RIWAYAT -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content" id="tab-riwayat" role="tabpanel" aria-labelledby="bt-riwayat" hidden="until-found">
+      <div style="display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap">
+        <div class="bs-form-group" style="flex:1;min-width:200px;margin-bottom:0">
+          <select id="filterNasabah" onchange="loadRiwayat()" style="width:100%;padding:.6rem .75rem;border:1.5px solid var(--border-color);border-radius:var(--radius-md);font-family:var(--font-body);font-size:.88rem;background:var(--bg-card);color:var(--text-primary)">
+            <option value="">Semua Nasabah</option>
+          </select>
+        </div>
+      </div>
+      <div class="bs-card">
+        <div class="bs-card-header"><i class="ti ti-list-details"></i> Riwayat Transaksi Bank Sampah</div>
+        <div class="bs-card-body" style="overflow-x:auto">
+          <table class="bs-table">
+            <thead><tr><th>No</th><th>Tanggal</th><th>Nasabah</th><th>Kategori</th><th>Jenis</th><th>Berat</th><th>Nilai (Rp)</th><th>Petugas</th><th class="admin-col" style="display:none;">Aksi</th></tr></thead>
+            <tbody id="riwayatBody"><tr><td colspan="9" class="empty-state">Memuat data...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 5: KATEGORI -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content" id="tab-kategori" role="tabpanel" aria-labelledby="bt-kategori" hidden="until-found">
+      <div class="calc-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
+          <h3 style="margin:0;font-size:0.98rem;display:flex;align-items:center;gap:0.45rem;color:var(--text-heading);"><i class="ti ti-calculator" style="color:var(--primary)"></i> Simulasi Estimasi Nilai Sampah</h3>
+          <button class="btn-bs" id="btnTambahKategori" style="width:auto;display:none;padding:0.45rem 0.95rem;font-size:0.82rem;" onclick="openModal('modalKategori')"><i class="ti ti-plus"></i> Tambah Kategori</button>
+        </div>
+        <div class="calc-grid">
+          <div class="bs-form-group" style="margin-bottom:0">
+            <label for="calcKat">Pilih Jenis Sampah</label>
+            <select id="calcKat" onchange="hitungSimulasiSampah()"><option value="">-- Pilih Jenis Sampah --</option></select>
+          </div>
+          <div class="bs-form-group" style="margin-bottom:0">
+            <label for="calcBerat">Perkiraan Berat (kg)</label>
+            <input type="number" id="calcBerat" min="0.1" step="0.5" value="5" oninput="hitungSimulasiSampah()">
+          </div>
+          <div class="calc-result">
+            <span>Estimasi Saldo</span>
+            <strong id="calcOutput">Rp 0</strong>
+          </div>
+        </div>
+      </div>
+      <div class="bs-grid-3" id="kategoriGrid">
+        <div class="empty-state" style="grid-column:1/-1"><i class="ti ti-loader"></i><p>Memuat kategori...</p></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 6 (BARU): AJUKAN JEMPUT SAMPAH -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content" id="tab-jemput" role="tabpanel" aria-labelledby="bt-jemput" hidden="until-found">
+      <div class="bs-grid-2">
+        <div class="bs-card">
+          <div class="bs-card-header"><i class="ti ti-truck-delivery"></i> Form Permintaan Jemput Sampah</div>
+          <div class="bs-card-body">
+            <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:1rem;">Punya sampah terpilah cukup banyak di rumah? Ajukan penjemputan agar petugas Bank Sampah Desa Gunungwangi datang menimbang ke lokasi Anda.</p>
+            <form id="formJemput" onsubmit="submitJemput(event)">
+              <div class="bs-form-group">
+                <label for="jmpNama">Nama Warga / Pemohon *</label>
+                <input type="text" id="jmpNama" required placeholder="Nama lengkap Anda">
+              </div>
+              <div class="bs-form-group">
+                <label for="jmpAlamat">Alamat / Dusun / Blok *</label>
+                <input type="text" id="jmpAlamat" required placeholder="Contoh: Blok Selasa, dekat Masjid Jamie">
+              </div>
+              <div class="bs-form-row">
+                <div class="bs-form-group"><label for="jmpRt">RT</label><input type="text" id="jmpRt" maxlength="4" placeholder="001"></div>
+                <div class="bs-form-group"><label for="jmpRw">RW</label><input type="text" id="jmpRw" maxlength="4" placeholder="002"></div>
+              </div>
+              <div class="bs-form-row">
+                <div class="bs-form-group"><label for="jmpHp">No. HP / WhatsApp</label><input type="tel" id="jmpHp" placeholder="08xxxxxxxxxx"></div>
+                <div class="bs-form-group"><label for="jmpBerat">Perkiraan Berat (kg) *</label><input type="number" id="jmpBerat" min="1" step="0.5" value="5" required></div>
+              </div>
+              <div class="bs-form-row">
+                <div class="bs-form-group">
+                  <label for="jmpJenis">Jenis Sampah Dominan *</label>
+                  <select id="jmpJenis" required>
+                    <option value="Botol & Plastik Campur">Botol &amp; Plastik Campur</option>
+                    <option value="Kardus & Kertas">Kardus &amp; Kertas</option>
+                    <option value="Logam, Kaleng & Besi">Logam, Kaleng &amp; Besi</option>
+                    <option value="Botol Kaca / Beling">Botol Kaca / Beling</option>
+                    <option value="Campuran Terpilah">Campuran Terpilah</option>
+                  </select>
+                </div>
+                <div class="bs-form-group">
+                  <label for="jmpJadwal">Jadwal Pilihan</label>
+                  <select id="jmpJadwal">
+                    <option value="Pagi (08:00 - 11:00 WIB)">Pagi (08:00 - 11:00 WIB)</option>
+                    <option value="Siang (13:00 - 15:00 WIB)">Siang (13:00 - 15:00 WIB)</option>
+                    <option value="Sabtu Pagi (08:00 - 12:00 WIB)">Sabtu Pagi (08:00 - 12:00 WIB)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="bs-form-group">
+                <label for="jmpCatatan">Catatan Tambahan (opsional)</label>
+                <textarea id="jmpCatatan" rows="2" placeholder="Contoh: Sampah sudah dikemas 2 karung di depan rumah"></textarea>
+              </div>
+              <button type="submit" class="btn-bs"><i class="ti ti-send"></i> Kirim Permintaan Jemput</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="bs-card">
+          <div class="bs-card-header" style="justify-content:space-between;">
+            <span style="display:inline-flex;align-items:center;gap:.45rem;"><i class="ti ti-list-check"></i> Antrean Penjemputan Terbaru</span>
+            <button type="button" onclick="loadJemput()" style="background:rgba(255,255,255,0.18);color:#fff;border:none;border-radius:6px;padding:0.28rem 0.6rem;font-size:0.76rem;cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;"><i class="ti ti-refresh"></i> Muat Ulang</button>
+          </div>
+          <div class="bs-card-body" style="padding:0;" id="jemputList">
+            <div class="empty-state"><i class="ti ti-truck-delivery"></i><p>Memuat antrean penjemputan...</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 7 (BARU): DAMPAK LINGKUNGAN & SIMULASI KERANJANG -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content" id="tab-dampak" role="tabpanel" aria-labelledby="bt-dampak" hidden="until-found">
+      <div class="eco-grid">
+        <div class="eco-card">
+          <div class="eco-ic" style="background:var(--primary-soft);color:var(--primary)"><i class="ti ti-leaf"></i></div>
+          <div><div class="eco-val" id="ecoCo2">0 kg</div><div class="eco-lbl">Estimasi CO₂ Dicegah</div></div>
+        </div>
+        <div class="eco-card">
+          <div class="eco-ic" style="background:rgba(5,150,105,.14);color:#059669"><i class="ti ti-mountain"></i></div>
+          <div><div class="eco-val" id="ecoTpa">0 L</div><div class="eco-lbl">Ruang TPA Dihemat</div></div>
+        </div>
+        <div class="eco-card">
+          <div class="eco-ic" style="background:rgba(217,119,6,.14);color:#d97706"><i class="ti ti-bolt"></i></div>
+          <div><div class="eco-val" id="ecoEnergi">0 kWh</div><div class="eco-lbl">Energi Daur Ulang Hemat</div></div>
+        </div>
+        <div class="eco-card">
+          <div class="eco-ic" style="background:rgba(15,118,110,.14);color:#0f766e"><i class="ti ti-recycle"></i></div>
+          <div><div class="eco-val" id="ecoPohon">0</div><div class="eco-lbl">Setara Pohon Diselamatkan</div></div>
+        </div>
+      </div>
+
+      <div class="bs-card">
+        <div class="bs-card-header"><i class="ti ti-calculator"></i> Kalkulator Multi-Item Tabungan Sampah</div>
+        <div class="bs-card-body">
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:1rem;">Tambahkan beberapa jenis sampah sekaligus untuk menghitung estimasi total saldo tabungan dan kontribusi pengurangan emisi karbon Anda.</p>
+          <div class="calc-grid" style="margin-bottom:1.15rem;">
+            <div class="bs-form-group" style="margin-bottom:0">
+              <label for="simKat">Jenis Sampah</label>
+              <select id="simKat"><option value="">-- Pilih Kategori --</option></select>
+            </div>
+            <div class="bs-form-group" style="margin-bottom:0">
+              <label for="simBerat">Berat (kg)</label>
+              <input type="number" id="simBerat" min="0.1" step="0.5" value="2">
+            </div>
+            <button type="button" class="btn-bs" onclick="addSimItem()"><i class="ti ti-plus"></i> Tambah ke Simulasi</button>
+          </div>
+
+          <div class="sim-basket-list" id="simBasketList">
+            <div style="text-align:center;padding:1.25rem;color:var(--text-muted);font-size:0.84rem;border:1px dashed var(--border-strong);border-radius:var(--radius-md);">Belum ada item di simulasi. Pilih jenis sampah lalu klik <strong>Tambah ke Simulasi</strong>.</div>
+          </div>
+
+          <div class="sim-total-box">
+            <div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">Total Estimasi Tabungan</div>
+              <div style="font-family:var(--font-heading);font-size:1.45rem;font-weight:800;color:var(--primary);" id="simTotalRp">Rp 0</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.78rem;color:var(--text-secondary);" id="simTotalMeta">0,0 kg · Cegah 0,0 kg CO₂</div>
+              <button type="button" onclick="clearSimBasket()" style="margin-top:0.35rem;background:transparent;border:1px solid var(--border-strong);color:var(--text-secondary);padding:0.28rem 0.65rem;border-radius:6px;font-size:0.76rem;cursor:pointer;">Reset Simulasi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="bs-card" aria-labelledby="savingsTitle">
+        <h3 class="bs-card-header" id="savingsTitle">Rencana target tabungan</h3>
+        <div class="bs-card-body">
+          <div class="savings-fields">
+            <div class="bs-form-group"><label for="savingsGoal">Target tabungan (Rp)</label>
+              <input type="number" id="savingsGoal" min="1" step="1" placeholder="Contoh: 100000" oninput="updateSavingsPlan()"></div>
+            <div class="bs-form-group"><label for="savingsBalance">Saldo awal (Rp)</label>
+              <input type="number" id="savingsBalance" min="0" step="1" value="0" oninput="updateSavingsPlan()"></div>
+            <div class="bs-form-group"><label for="savingsInterval">Frekuensi setor</label>
+              <select id="savingsInterval" onchange="updateSavingsPlan()">
+                <option value="1">Setiap minggu</option><option value="2">Setiap dua minggu</option>
+                <option value="month">Setiap bulan</option>
+              </select></div>
+          </div>
+          <p class="savings-summary" id="savingsSummary" role="status">Isi target untuk menghitung rencana setoran.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 8 (BARU): JADWAL PELAYANAN & PANDUAN PILAH -->
+    <!-- ============================================================ -->
+    <div class="bs-tab-content" id="tab-jadwal" role="tabpanel" aria-labelledby="bt-jadwal" hidden="until-found">
+      <div class="live-status-banner">
+        <div>
+          <div style="font-size:0.76rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:0.25rem;">Status Pos Bank Sampah Desa Gunungwangi</div>
+          <h3 style="margin:0;font-size:1.12rem;color:var(--text-heading);" id="posStatusTitle">Memeriksa jam operasional...</h3>
+          <p style="margin:0.2rem 0 0;font-size:0.83rem;color:var(--text-secondary);" id="posStatusSub">Lokasi: Pos Bank Sampah Balai Desa Gunungwangi, Kec. Argapura</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <span class="live-pill live-closed" id="posStatusPill"><i class="ti ti-clock"></i> Memuat...</span>
+          <a href="/peta" class="btn-primary" style="text-decoration:none;"><i class="ti ti-map-pin"></i> Lihat Lokasi di Peta</a>
+        </div>
+      </div>
+
+      <div class="bs-grid-2" style="margin-bottom:1.35rem;">
+        <div class="bs-card" style="margin-bottom:0;">
+          <div class="bs-card-header"><i class="ti ti-clock"></i> Jadwal Penimbangan Mingguan</div>
+          <div class="bs-card-body" style="font-size:.86rem;">
+            <div style="display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border-color)"><strong>Senin</strong><span style="color:var(--text-secondary)">08:00 – 11:00 WIB</span></div>
+            <div style="display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border-color)"><strong>Rabu</strong><span style="color:var(--text-secondary)">08:00 – 11:00 WIB</span></div>
+            <div style="display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border-color)"><strong>Jumat</strong><span style="color:var(--text-secondary)">13:00 – 15:00 WIB</span></div>
+            <div style="display:flex;justify-content:space-between;padding:.6rem 0"><strong>Sabtu</strong><span style="color:var(--text-secondary)">08:00 – 12:00 WIB</span></div>
+          </div>
+        </div>
+        <div class="bs-card" style="margin-bottom:0;">
+          <div class="bs-card-header"><i class="ti ti-clipboard-check"></i> Syarat Sampah Layak Setor</div>
+          <div class="bs-card-body" style="font-size:.85rem;color:var(--text-secondary);line-height:1.65;">
+            <div style="display:flex;gap:.55rem;margin-bottom:.5rem;"><i class="ti ti-circle-check" style="color:var(--primary);margin-top:.2rem"></i><span>Sampah sudah <strong>dipilah</strong> berdasarkan jenis (plastik, kertas, logam, kaca).</span></div>
+            <div style="display:flex;gap:.55rem;margin-bottom:.5rem;"><i class="ti ti-circle-check" style="color:var(--primary);margin-top:.2rem"></i><span>Kondisi <strong>kering dan bersih</strong> dari sisa makanan atau cairan agar bernilai jual maksimal.</span></div>
+            <div style="display:flex;gap:.55rem;margin-bottom:.5rem;"><i class="ti ti-circle-check" style="color:var(--primary);margin-top:.2rem"></i><span>Botol plastik diremas/pipihkan dan lepas tutup botol bila memungkinkan.</span></div>
+            <div style="display:flex;gap:.55rem;"><i class="ti ti-circle-check" style="color:var(--primary);margin-top:.2rem"></i><span>Untuk volume di atas 5 kg, gunakan tab <strong>Jemput Sampah</strong> agar dijemput petugas.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pilah-grid">
+        <div class="pilah-card">
+          <h4><i class="ti ti-recycle" style="color:var(--primary)"></i> 1. Plastik Daur Ulang</h4>
+          <p>Pisahkan botol bening (PET) dari plastik keras/emberan agar mendapat harga beli terbaik.</p>
+          <div class="pilah-tags"><span class="pilah-tag">Botol Air Mineral</span><span class="pilah-tag">Gelas Plastik</span><span class="pilah-tag">Jerigen</span><span class="pilah-tag">Ember Pecah</span></div>
+        </div>
+        <div class="pilah-card">
+          <h4><i class="ti ti-files" style="color:#d97706"></i> 2. Kertas &amp; Kardus</h4>
+          <p>Pastikan kering, tidak berminyak, dan dilipat rapi supaya mudah ditimbang dan diikat.</p>
+          <div class="pilah-tags"><span class="pilah-tag">Kardus Bekas</span><span class="pilah-tag">Kertas HVS / Buku</span><span class="pilah-tag">Koran / Majalah</span><span class="pilah-tag">Duplek</span></div>
+        </div>
+        <div class="pilah-card">
+          <h4><i class="ti ti-tool" style="color:#0f766e"></i> 3. Logam &amp; Kaleng</h4>
+          <p>Memiliki nilai tukar tertinggi per kilogram. Bersihkan kaleng bekas minuman sebelum disetor.</p>
+          <div class="pilah-tags"><span class="pilah-tag">Kaleng Aluminium</span><span class="pilah-tag">Besi Tua</span><span class="pilah-tag">Tembaga / Kabel</span><span class="pilah-tag">Seng</span></div>
+        </div>
+        <div class="pilah-card">
+          <h4><i class="ti ti-droplet" style="color:#7c3aed"></i> 4. Kaca &amp; Minyak Jelantah</h4>
+          <p>Kumpulkan botol kaca utuh secara terpisah dan tampung minyak goreng bekas di jerigen tertutup.</p>
+          <div class="pilah-tags"><span class="pilah-tag">Botol Sirup / Kecap</span><span class="pilah-tag">Beling Bening</span><span class="pilah-tag">Minyak Jelantah</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Tambah Kategori Sampah -->
+  <div class="bs-modal-overlay" id="modalKategori">
+    <div class="bs-modal">
+      <div class="bs-modal-header">
+        <h3><i class="ti ti-category-plus"></i> Tambah Kategori Sampah</h3>
+        <button class="bs-modal-close" onclick="closeModal('modalKategori')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="bs-modal-body">
+        <form id="formKategori" onsubmit="submitKategori(event)">
+          <div class="bs-form-group"><label>Nama Kategori *</label><input type="text" id="katNama" required placeholder="Contoh: Kaleng Aluminium"></div>
+          <div class="bs-form-row">
+            <div class="bs-form-group"><label>Satuan</label><input type="text" id="katSatuan" value="kg"></div>
+            <div class="bs-form-group"><label>Harga / Satuan (Rp) *</label><input type="number" id="katHarga" required min="100" placeholder="3500"></div>
+          </div>
+          <div class="bs-form-group"><label>Deskripsi</label><input type="text" id="katDesc" placeholder="Keterangan jenis sampah..."></div>
+          <button type="submit" class="btn-bs"><i class="ti ti-check"></i> Simpan Kategori</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Daftar Nasabah -->
+  <div class="bs-modal-overlay" id="modalNasabah">
+    <div class="bs-modal">
+      <div class="bs-modal-header">
+        <h3><i class="ti ti-user-plus"></i> Daftar Nasabah Baru</h3>
+        <button class="bs-modal-close" onclick="closeModal('modalNasabah')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="bs-modal-body">
+        <form id="formNasabah" onsubmit="submitNasabah(event)">
+          <div class="bs-form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="nsbNama" required placeholder="Nama lengkap nasabah">
+          </div>
+          <div class="bs-form-group">
+            <label>Alamat</label>
+            <input type="text" id="nsbAlamat" placeholder="Contoh: Dusun Cibeureum">
+          </div>
+          <div class="bs-form-row">
+            <div class="bs-form-group"><label>RT</label><input type="text" id="nsbRT" placeholder="001" maxlength="3"></div>
+            <div class="bs-form-group"><label>RW</label><input type="text" id="nsbRW" placeholder="003" maxlength="3"></div>
+          </div>
+          <div class="bs-form-group">
+            <label>No. HP / WhatsApp</label>
+            <input type="tel" id="nsbHP" placeholder="08xxxxxxxxxx">
+          </div>
+          <button type="submit" class="btn-bs"><i class="ti ti-check"></i> Daftarkan Nasabah</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script>
+    // ===== DATA CACHE & AUTH =====
+    let kategoriCache = [];
+    let nasabahCache = [];
+    let isStaffBS = false;
+    let isAdminBS = false;
+
+    // ===== CONDITIONAL FOCUSGROUP POLYFILL + ACCESSIBLE TAB SWITCHING =====
+    if (typeof HTMLElement !== 'undefined' && !Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+      import('https://unpkg.com/@microsoft/focusgroup-polyfill@latest/dist/index.js')
+        .then(m => { if (m && typeof m.polyfill === 'function') m.polyfill(); })
+        .catch(() => {});
+    }
+
+    function activateBsTab(tabEl, shouldFocus = false) {
+      if (!tabEl) return;
+      const targetName = tabEl.dataset.tab;
+      document.querySelectorAll('.bs-tab').forEach(t => {
+        const isSelected = t === tabEl;
+        t.classList.toggle('active', isSelected);
+        t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        t.toggleAttribute('focusgroupstart', isSelected);
+      });
+      document.querySelectorAll('.bs-tab-content').forEach(panel => {
+        const isTarget = panel.id === 'tab-' + targetName;
+        panel.classList.toggle('active', isTarget);
+        if (isTarget) {
+          panel.removeAttribute('hidden');
+          panel.setAttribute('tabindex', '0');
+        } else {
+          panel.hidden = 'until-found';
+          panel.removeAttribute('tabindex');
+        }
+      });
+      try {
+        tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+      } catch (_) {
+        tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      if (shouldFocus) tabEl.focus();
+      if (targetName === 'jemput') loadJemput();
+      if (targetName === 'riwayat') loadRiwayat();
+    }
+
+    document.querySelectorAll('.bs-tab').forEach(tab => {
+      tab.addEventListener('click', () => activateBsTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const visibleTabs = Array.from(document.querySelectorAll('.bs-tab')).filter(t => t.style.display !== 'none');
+        const idx = visibleTabs.indexOf(tab);
+        if (e.key === 'ArrowRight') { e.preventDefault(); activateBsTab(visibleTabs[(idx + 1) % visibleTabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activateBsTab(visibleTabs[(idx - 1 + visibleTabs.length) % visibleTabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activateBsTab(visibleTabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activateBsTab(visibleTabs[visibleTabs.length - 1], true); }
+      });
+    });
+
+    // Sync find-in-page beforematch events on hidden="until-found" tabpanels
+    document.querySelectorAll('[role="tabpanel"]').forEach(panel => {
+      panel.addEventListener('beforematch', () => {
+        const name = panel.id.replace(/^tab-/, '');
+        const tabBtn = document.querySelector(`.bs-tab[data-tab="${name}"]`);
+        if (tabBtn && tabBtn.style.display !== 'none') activateBsTab(tabBtn, false);
+      });
+    });
+
+    // ===== FORMAT HELPERS =====
+    function formatRp(n) { return 'Rp ' + (n || 0).toLocaleString('id-ID'); }
+    function formatKg(n) { return parseFloat(n || 0).toLocaleString('id-ID', {minimumFractionDigits:1, maximumFractionDigits:1}) + ' kg'; }
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+    function getMonthName(ym) {
+      const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+      const parts = ym.split('-');
+      return months[parseInt(parts[1]) - 1] + ' ' + parts[0].slice(2);
+    }
+
+    // ===== MODAL =====
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    // ===== LOAD DASHBOARD STATS =====
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/bank-sampah/stats');
+        const { data } = await res.json();
+
+        const formattedTotal = (data.total_nasabah || 0).toLocaleString('id-ID');
+        document.getElementById('statNasabah').textContent = formattedTotal;
+        const badge = document.getElementById('badgeTotalNasabah');
+        if (badge) badge.textContent = `${formattedTotal} nasabah`;
+
+        document.getElementById('statSampah').textContent = formatKg(data.total_sampah_kg);
+        document.getElementById('statNilai').textContent = formatRp(data.total_nilai_rp);
+        document.getElementById('statTransaksi').textContent = (data.total_transaksi || 0).toLocaleString('id-ID');
+        updateEcoImpact(parseFloat(data.total_sampah_kg) || 0);
+
+        // Chart Bulanan
+        renderChart(data.per_bulan);
+
+        // Top Nasabah
+        renderTopNasabah(data.top_nasabah);
+
+        // Kategori Chart
+        renderKategoriChart(data.per_kategori);
+      } catch (e) { console.error('Error loading stats:', e); }
+    }
+
+    function renderChart(perBulan) {
+      const chartArea = document.getElementById('chartBulanan');
+      const chartLabels = document.getElementById('chartLabels');
+      if (!perBulan || perBulan.length === 0) {
+        chartArea.innerHTML = '<div class="empty-state" style="width:100%"><i class="ti ti-chart-bar-off"></i><p>Belum ada data</p></div>';
+        return;
+      }
+      const maxKg = Math.max(...perBulan.map(b => parseFloat(b.total_kg)), 1);
+      chartArea.innerHTML = perBulan.map(b => {
+        const pct = (parseFloat(b.total_kg) / maxKg * 100).toFixed(0);
+        return `<div class="bs-chart-bar" style="height:${Math.max(pct, 5)}%"><div class="bar-tooltip">${formatKg(b.total_kg)} | ${formatRp(b.total_rp)}</div></div>`;
+      }).join('');
+      chartLabels.innerHTML = perBulan.map(b => `<span>${getMonthName(b.bulan)}</span>`).join('');
+    }
+
+    function renderTopNasabah(topList) {
+      const container = document.getElementById('topNasabahList');
+      if (!topList || topList.length === 0) { container.innerHTML = '<div class="empty-state"><i class="ti ti-mood-empty"></i><p>Belum ada data</p></div>'; return; }
+      container.innerHTML = topList.map((n, i) => `
+        <div class="top-item">
+          <div class="top-rank ${i < 3 ? 'rank-' + (i+1) : ''}">${i+1}</div>
+          <div class="top-info"><h5>${n.nama}</h5><p>${n.alamat || '-'}</p></div>
+          <div class="top-value"><div class="kg">${formatKg(n.saldo_kg)}</div>${(n.saldo_rp !== null && n.saldo_rp !== undefined) ? `<div class="rp">${formatRp(n.saldo_rp)}</div>` : ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderKategoriChart(perKat) {
+      const container = document.getElementById('kategoriChart');
+      if (!perKat || perKat.length === 0) { container.innerHTML = '<div class="empty-state"><i class="ti ti-chart-donut"></i><p>Belum ada data</p></div>'; return; }
+      const maxKg = Math.max(...perKat.map(k => parseFloat(k.total_kg)), 1);
+      container.innerHTML = perKat.map(k => {
+        const pct = (parseFloat(k.total_kg) / maxKg * 100).toFixed(0);
+        return `
+          <div class="kat-bar-container">
+            <div class="kat-bar-label"><span><i class="ti ${k.icon}" style="margin-right:.25rem;color:${k.warna}"></i>${k.nama_kategori}</span><span>${formatKg(k.total_kg)} (${k.jumlah_transaksi} transaksi)</span></div>
+            <div class="kat-bar-track"><div class="kat-bar-fill" style="width:${pct}%;background:${k.warna}"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ===== LOAD NASABAH =====
+    let currentNasabahPage = 1;
+    let nasabahSearchDebounce = null;
+
+    function onSearchNasabahInput() {
+      clearTimeout(nasabahSearchDebounce);
+      nasabahSearchDebounce = setTimeout(() => {
+        loadNasabah(1);
+      }, 300);
+    }
+
+    async function loadNasabah(page = 1) {
+      currentNasabahPage = page;
+      try {
+        const search = document.getElementById('searchNasabah')?.value || '';
+        const res = await fetch(`/api/bank-sampah/nasabah?page=${page}&limit=20&search=${encodeURIComponent(search)}`);
+        const json = await res.json();
+        const data = json.data || [];
+        const pagination = json.pagination || { total_rows: data.length, current_page: 1, total_pages: 1, showing_from: 1, showing_to: data.length };
+        nasabahCache = data;
+
+        const tbody = document.getElementById('nasabahBody');
+        if (!data || data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="10" class="empty-state"><i class="ti ti-users-minus"></i><p>Tidak ada nasabah yang cocok</p></td></tr>';
+          renderNasabahPagination({ total_rows: 0, current_page: 1, total_pages: 0, showing_from: 0, showing_to: 0 });
+          return;
+        }
+
+        tbody.innerHTML = data.map((n, i) => `
+          <tr>
+            <td>${pagination.showing_from + i}</td>
+            <td style="font-weight:600;color:var(--text-heading)">${escapeHtml(n.nama)}</td>
+            <td>${escapeHtml(n.alamat || '-')}</td>
+            <td class="mono">${escapeHtml(n.rt || '-')}/${escapeHtml(n.rw || '-')}</td>
+            <td class="mono">${escapeHtml(n.no_hp || '-')}</td>
+            <td style="font-weight:600;color:#059669">${formatKg(n.saldo_kg)}</td>
+            <td style="font-weight:600;color:#d97706">${(n.saldo_rp !== null && n.saldo_rp !== undefined) ? formatRp(n.saldo_rp) : '-'}</td>
+            <td class="mono">${n.tanggal_daftar || '-'}</td>
+            <td><span class="badge-aktif">${n.status}</span></td>
+            <td class="staff-col" style="display:${isStaffBS ? 'table-cell' : 'none'};">
+              ${isAdminBS ? `<button onclick="deleteNasabah(${n.id})" style="background:#fee2e2;color:#dc2626;border:none;padding:0.25rem 0.5rem;border-radius:4px;cursor:pointer;" title="Hapus"><i class="ti ti-trash"></i></button>` : '-'}
+            </td>
+          </tr>
+        `).join('');
+
+        renderNasabahPagination(pagination);
+      } catch (e) {
+        console.error('Error loading nasabah:', e);
+      }
+    }
+
+    function renderNasabahPagination(p) {
+      const info = document.getElementById('nasabahPaginationInfo');
+      const controls = document.getElementById('nasabahPaginationControls');
+      if (!info || !controls) return;
+
+      if (!p || p.total_rows === 0) {
+        info.innerHTML = 'Tidak ada data nasabah';
+        controls.innerHTML = '';
+        return;
+      }
+
+      info.innerHTML = `Menampilkan <strong>${p.showing_from}</strong> - <strong>${p.showing_to}</strong> dari <strong>${new Intl.NumberFormat('id-ID').format(p.total_rows)}</strong> nasabah`;
+
+      if (p.total_pages <= 1) {
+        controls.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      html += `<button class="page-btn" ${p.current_page <= 1 ? 'disabled' : ''} onclick="loadNasabah(${p.current_page - 1})"><i class="ti ti-chevron-left"></i></button>`;
+
+      const pages = [];
+      if (p.total_pages <= 7) {
+        for (let i = 1; i <= p.total_pages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if (p.current_page > 3) pages.push('...');
+        for (let i = Math.max(2, p.current_page - 1); i <= Math.min(p.total_pages - 1, p.current_page + 1); i++) {
+          pages.push(i);
+        }
+        if (p.current_page < p.total_pages - 2) pages.push('...');
+        pages.push(p.total_pages);
+      }
+
+      pages.forEach(pg => {
+        if (pg === '...') {
+          html += `<span class="page-dots">…</span>`;
+        } else {
+          html += `<button class="page-btn ${pg === p.current_page ? 'active' : ''}" onclick="loadNasabah(${pg})">${pg}</button>`;
+        }
+      });
+
+      html += `<button class="page-btn" ${p.current_page >= p.total_pages ? 'disabled' : ''} onclick="loadNasabah(${p.current_page + 1})"><i class="ti ti-chevron-right"></i></button>`;
+
+      controls.innerHTML = html;
+    }
+
+    // ===== SUBMIT NASABAH =====
+    async function submitNasabah(e) {
+      e.preventDefault();
+      const body = {
+        nama: document.getElementById('nsbNama').value,
+        alamat: document.getElementById('nsbAlamat').value,
+        rt: document.getElementById('nsbRT').value,
+        rw: document.getElementById('nsbRW').value,
+        no_hp: document.getElementById('nsbHP').value
+      };
+      try {
+        const res = await fetch('/api/bank-sampah/nasabah', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (res.redirected) { alert('Silakan login sebagai Admin/Operator terlebih dahulu.'); window.location.href = '/admin/login'; return; }
+        const d = await res.json();
+        if (d.status === 'success') {
+          alert(d.message);
+          document.getElementById('formNasabah').reset();
+          closeModal('modalNasabah');
+          loadNasabah();
+          loadDropdowns();
+          loadStats();
+        } else { alert(d.message); }
+      } catch (e) { alert('Gagal mendaftarkan nasabah. Pastikan Anda login sebagai Admin/Operator.'); }
+    }
+
+    async function deleteNasabah(id) {
+      const n = (nasabahCache || []).find(x => x.id == id);
+      const ok = await window.DesaUI.confirmDelete(
+        'Hapus nasabah ini beserta seluruh riwayat transaksinya?',
+        n ? `${n.nama} (${n.alamat || '-'})` : `Nasabah #${id}`
+      );
+      if (!ok) return;
+      const res = await fetch('/api/bank-sampah/nasabah/' + id, { method: 'DELETE' });
+      const d = await res.json();
+      if (window.DesaUI) window.DesaUI.toast(d.message, d.status === 'success' ? 'success' : 'error');
+      else alert(d.message);
+      if (d.status === 'success') { loadNasabah(); loadDropdowns(); loadStats(); loadRiwayat(); }
+    }
+
+    async function submitKategori(e) {
+      e.preventDefault();
+      const body = {
+        nama_kategori: document.getElementById('katNama').value,
+        satuan: document.getElementById('katSatuan').value,
+        harga_per_kg: parseInt(document.getElementById('katHarga').value, 10),
+        deskripsi: document.getElementById('katDesc').value
+      };
+      const res = await fetch('/api/bank-sampah/kategori', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await res.json();
+      alert(d.message);
+      if (d.status === 'success') {
+        document.getElementById('formKategori').reset();
+        closeModal('modalKategori');
+        loadKategori();
+        loadDropdowns();
+      }
+    }
+
+    // ===== LOAD KATEGORI =====
+    async function loadKategori() {
+      try {
+        const res = await fetch('/api/bank-sampah/kategori');
+        const { data } = await res.json();
+        kategoriCache = data;
+
+        const grid = document.getElementById('kategoriGrid');
+        if (!data || data.length === 0) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><i class="ti ti-recycle-off"></i><p>Belum ada kategori sampah</p></div>';
+          return;
+        }
+        grid.innerHTML = data.map(k => `
+          <div class="kat-card">
+            <div class="kat-icon" style="background:${k.warna}20;color:${k.warna}"><i class="ti ${k.icon}"></i></div>
+            <div class="kat-info"><h4>${escapeHtml(k.nama_kategori)}</h4><p>${escapeHtml(k.deskripsi || '-')}</p></div>
+            <div class="kat-price">${formatRp(k.harga_per_kg)}/${escapeHtml(k.satuan)}</div>
+          </div>
+        `).join('');
+
+        const calcSel = document.getElementById('calcKat');
+        if (calcSel) {
+          calcSel.innerHTML = '<option value="">-- Pilih Jenis Sampah --</option>' +
+            data.map(k => `<option value="${k.harga_per_kg}">${escapeHtml(k.nama_kategori)} (${formatRp(k.harga_per_kg)}/${escapeHtml(k.satuan)})</option>`).join('');
+          if (data.length > 0 && !calcSel.value) {
+            calcSel.value = String(data[0].harga_per_kg);
+            hitungSimulasiSampah();
+          }
+        }
+        const simSel = document.getElementById('simKat');
+        if (simSel) {
+          simSel.innerHTML = '<option value="">-- Pilih Kategori --</option>' +
+            data.map(k => `<option value="${k.id}">${escapeHtml(k.nama_kategori)} (${formatRp(k.harga_per_kg)}/${escapeHtml(k.satuan)})</option>`).join('');
+        }
+      } catch (e) { console.error('Error loading kategori:', e); }
+    }
+
+    function hitungSimulasiSampah() {
+      const harga = parseFloat(document.getElementById('calcKat')?.value || '0') || 0;
+      const berat = parseFloat(document.getElementById('calcBerat')?.value || '0') || 0;
+      const out = document.getElementById('calcOutput');
+      if (out) out.textContent = formatRp(Math.round(harga * Math.max(0, berat)));
+    }
+
+    // ===== DAMPAK LINGKUNGAN & SIMULASI KERANJANG =====
+    let simBasket = [];
+    function updateSavingsPlan() {
+      const goalField = document.getElementById('savingsGoal');
+      const balanceField = document.getElementById('savingsBalance');
+      const summary = document.getElementById('savingsSummary');
+      const goal = goalField.valueAsNumber;
+      const balance = balanceField.valueAsNumber;
+      if (!Number.isSafeInteger(goal) || goal <= 0) {
+        summary.textContent = 'Isi target dalam rupiah bulat lebih dari nol.';
+        return;
+      }
+      if (!Number.isSafeInteger(balance) || balance < 0) {
+        summary.textContent = 'Isi saldo awal dalam rupiah bulat, atau isi 0 jika baru mulai.';
+        return;
+      }
+      const remaining = goal - balance;
+      if (remaining <= 0) {
+        summary.textContent = 'Target sudah tercapai dari saldo awal.';
+        return;
+      }
+      const perDeposit = simBasket.reduce((sum, item) => sum + item.total, 0);
+      if (!Number.isSafeInteger(perDeposit) || perDeposit <= 0) {
+        summary.textContent = 'Sisa target ' + formatRp(remaining) + '. Tambahkan sampah bernilai ke keranjang simulasi untuk menghitung jumlah setoran.';
+        return;
+      }
+      const deposits = Math.ceil(remaining / perDeposit);
+      const interval = document.getElementById('savingsInterval').value;
+      const duration = interval === 'month' ? deposits.toLocaleString('id-ID') + ' bulan'
+        : (deposits * Number(interval)).toLocaleString('id-ID') + ' minggu';
+      summary.textContent = 'Sisa target ' + formatRp(remaining) + '. Dengan nilai keranjang ' + formatRp(perDeposit)
+        + ' per setoran, diperlukan ' + deposits.toLocaleString('id-ID') + ' setoran. Perkiraan waktu ' + duration
+        + ' jika setoran pertama dilakukan pada akhir periode pertama.';
+    }
+    function updateEcoImpact(totalKg) {
+      const kg = Math.max(0, Number(totalKg) || 0);
+      const co2 = (kg * 2.1).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const tpa = Math.round(kg * 3.5).toLocaleString('id-ID');
+      const energi = (kg * 4.2).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const pohon = (kg / 50).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setEl('ecoCo2', co2 + ' kg');
+      setEl('ecoTpa', tpa + ' L');
+      setEl('ecoEnergi', energi + ' kWh');
+      setEl('ecoPohon', pohon);
+    }
+
+    function addSimItem() {
+      const katId = document.getElementById('simKat')?.value;
+      const berat = parseFloat(document.getElementById('simBerat')?.value || '0');
+      const kat = kategoriCache.find(k => String(k.id) === String(katId));
+      if (!kat || !(berat > 0)) {
+        if (window.DesaUI) window.DesaUI.toast('Pilih jenis sampah dan isi berat lebih dari 0 kg.', 'warn');
+        return;
+      }
+      simBasket.push({
+        nama: kat.nama_kategori,
+        satuan: kat.satuan || 'kg',
+        harga: Number(kat.harga_per_kg || 0),
+        berat,
+        total: Math.round(Number(kat.harga_per_kg || 0) * berat)
+      });
+      renderSimBasket();
+    }
+
+    function removeSimItem(idx) {
+      simBasket.splice(idx, 1);
+      renderSimBasket();
+    }
+
+    function clearSimBasket() {
+      simBasket = [];
+      renderSimBasket();
+    }
+
+    function renderSimBasket() {
+      updateSavingsPlan();
+      const listEl = document.getElementById('simBasketList');
+      const totalRpEl = document.getElementById('simTotalRp');
+      const metaEl = document.getElementById('simTotalMeta');
+      if (!listEl) return;
+      if (simBasket.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center;padding:1.25rem;color:var(--text-muted);font-size:0.84rem;border:1px dashed var(--border-strong);border-radius:var(--radius-md);">Belum ada item di simulasi. Pilih jenis sampah lalu klik <strong>Tambah ke Simulasi</strong>.</div>';
+        if (totalRpEl) totalRpEl.textContent = 'Rp 0';
+        if (metaEl) metaEl.textContent = '0,0 kg · Cegah 0,0 kg CO₂';
+        return;
+      }
+      listEl.innerHTML = simBasket.map((it, i) => `
+        <div class="sim-row">
+          <div><strong>${escapeHtml(it.nama)}</strong> <span style="color:var(--text-secondary);">(${it.berat} ${escapeHtml(it.satuan)} × ${formatRp(it.harga)})</span></div>
+          <div style="display:flex;align-items:center;gap:0.65rem;">
+            <strong style="color:var(--primary);">${formatRp(it.total)}</strong>
+            <button type="button" onclick="removeSimItem(${i})" aria-label="Hapus item" style="background:none;border:none;color:#dc2626;cursor:pointer;padding:0.2rem;"><i class="ti ti-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+      const totRp = simBasket.reduce((s, x) => s + x.total, 0);
+      const totKg = simBasket.reduce((s, x) => s + x.berat, 0);
+      if (totalRpEl) totalRpEl.textContent = formatRp(totRp);
+      if (metaEl) metaEl.textContent = `${formatKg(totKg)} · Cegah ${(totKg * 2.1).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg CO₂`;
+    }
+
+    // ===== JEMPUT SAMPAH =====
+    async function loadJemput() {
+      try {
+        const res = await fetch('/api/bank-sampah/jemput');
+        const json = await res.json();
+        const rows = json.data || [];
+        const pending = rows.filter(r => r.status === 'Menunggu').length;
+        const badge = document.getElementById('badgeJemput');
+        if (badge) {
+          badge.style.display = pending > 0 ? 'inline-block' : 'none';
+          badge.textContent = pending;
+        }
+        const wrap = document.getElementById('jemputList');
+        if (!wrap) return;
+        if (!rows.length) {
+          wrap.innerHTML = '<div class="empty-state"><i class="ti ti-truck-delivery"></i><p>Belum ada permintaan jemput sampah. Ajukan lewat formulir di samping!</p></div>';
+          return;
+        }
+        wrap.innerHTML = rows.map(r => {
+          const stCls = r.status === 'Selesai' ? 'st-selesai' : r.status === 'Dijadwalkan' ? 'st-dijadwalkan' : r.status === 'Dibatalkan' ? 'st-dibatalkan' : 'st-menunggu';
+          return `<div class="jemput-item">
+            <div style="flex:1;min-width:210px;">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">${escapeHtml(r.kode_jemput)} · ${escapeHtml(r.tanggal || '')}</div>
+              <div style="font-weight:700;color:var(--text-heading);font-size:0.92rem;margin:0.12rem 0;">${escapeHtml(r.nama_warga)} — ${escapeHtml(r.jenis_sampah)} (${formatKg(r.perkiraan_kg)})</div>
+              <div style="font-size:0.8rem;color:var(--text-secondary);"><i class="ti ti-map-pin"></i> ${escapeHtml(r.alamat)} · <i class="ti ti-clock"></i> ${escapeHtml(r.jadwal_pilihan)}</div>
+              ${isStaffBS && r.no_hp ? `<div style="font-size:0.78rem;color:var(--primary);margin-top:0.2rem;"><i class="ti ti-phone"></i> ${escapeHtml(r.no_hp)} ${r.catatan ? '· ' + escapeHtml(r.catatan) : ''}</div>` : ''}
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem;">
+              <span class="st-chip ${stCls}">${escapeHtml(r.status)}</span>
+              ${isStaffBS ? `<div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+                <button type="button" onclick="updJemput(${r.id}, 'Dijadwalkan')" style="background:#ccfbf1;color:#0f766e;border:none;padding:0.22rem 0.5rem;border-radius:5px;font-size:0.72rem;font-weight:600;cursor:pointer;">Jadwalkan</button>
+                <button type="button" onclick="updJemput(${r.id}, 'Selesai')" style="background:#dcfce7;color:#15803d;border:none;padding:0.22rem 0.5rem;border-radius:5px;font-size:0.72rem;font-weight:600;cursor:pointer;">Selesai</button>
+                ${isAdminBS ? `<button type="button" onclick="delJemput(${r.id})" style="background:#fee2e2;color:#dc2626;border:none;padding:0.22rem 0.45rem;border-radius:5px;font-size:0.72rem;cursor:pointer;" title="Hapus"><i class="ti ti-trash"></i></button>` : ''}
+              </div>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+      } catch (e) { console.error('Error loading jemput:', e); }
+    }
+
+    async function submitJemput(e) {
+      e.preventDefault();
+      const body = {
+        nama_warga: document.getElementById('jmpNama').value,
+        alamat: document.getElementById('jmpAlamat').value,
+        rt: document.getElementById('jmpRt').value,
+        rw: document.getElementById('jmpRw').value,
+        no_hp: document.getElementById('jmpHp').value,
+        jenis_sampah: document.getElementById('jmpJenis').value,
+        perkiraan_kg: document.getElementById('jmpBerat').value,
+        jadwal_pilihan: document.getElementById('jmpJadwal').value,
+        catatan: document.getElementById('jmpCatatan').value
+      };
+      const res = await fetch('/api/bank-sampah/jemput', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await res.json();
+      if (window.DesaUI) window.DesaUI.toast(d.message, d.status === 'success' ? 'success' : 'error', { duration: 6000 });
+      else alert(d.message);
+      if (d.status === 'success') {
+        document.getElementById('formJemput').reset();
+        loadJemput();
+      }
+    }
+
+    async function updJemput(id, status) {
+      const ok = await window.DesaUI.confirmUpdate(`Ubah status permintaan penjemputan #${id} menjadi "${status}"?`, `Penjemputan #${id} → ${status}`);
+      if (!ok) return;
+      const res = await fetch('/api/bank-sampah/jemput/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+      const d = await res.json();
+      if (window.DesaUI) window.DesaUI.toast(d.message, d.status === 'success' ? 'success' : 'error');
+      loadJemput();
+    }
+
+    async function delJemput(id) {
+      const ok = await window.DesaUI.confirmDelete('Permintaan penjemputan sampah ini akan dihapus permanen.', `Permintaan Jemput #${id}`);
+      if (!ok) return;
+      const res = await fetch('/api/bank-sampah/jemput/' + id, { method: 'DELETE' });
+      const d = await res.json();
+      if (window.DesaUI) window.DesaUI.toast(d.message, d.status === 'success' ? 'success' : 'error');
+      loadJemput();
+    }
+
+    // ===== STATUS LIVE POS BANK SAMPAH =====
+    function updatePosLiveStatus() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Min,1=Sen,3=Rab,5=Jum,6=Sab
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const schedule = {
+        1: { label: 'Senin', start: 480, end: 660, text: '08:00 – 11:00 WIB' },
+        3: { label: 'Rabu', start: 480, end: 660, text: '08:00 – 11:00 WIB' },
+        5: { label: 'Jumat', start: 780, end: 900, text: '13:00 – 15:00 WIB' },
+        6: { label: 'Sabtu', start: 480, end: 720, text: '08:00 – 12:00 WIB' }
+      };
+      const todaySch = schedule[day];
+      const isOpen = !!(todaySch && mins >= todaySch.start && mins < todaySch.end);
+      const pill = document.getElementById('posStatusPill');
+      const title = document.getElementById('posStatusTitle');
+      if (!pill || !title) return;
+      if (isOpen) {
+        pill.className = 'live-pill live-open';
+        pill.innerHTML = '<i class="ti ti-circle-check"></i> Sedang Buka Sekarang';
+        title.textContent = `Pos Bank Sampah Buka (${todaySch.label}, ${todaySch.text})`;
+      } else {
+        let nextDay = null;
+        for (let offset = 0; offset <= 7; offset++) {
+          const dIdx = (day + offset) % 7;
+          const sch = schedule[dIdx];
+          if (sch && (offset > 0 || mins < sch.start)) { nextDay = sch; break; }
+        }
+        pill.className = 'live-pill live-closed';
+        pill.innerHTML = '<i class="ti ti-clock"></i> Sedang Tutup';
+        title.textContent = nextDay
+          ? `Jadwal Buka Berikutnya: ${nextDay.label}, ${nextDay.text}`
+          : 'Pos Bank Sampah Sedang Tutup';
+      }
+    }
+
+    // ===== LOAD DROPDOWNS =====
+    async function loadDropdowns() {
+      // Load nasabah for dropdown
+      try {
+        const res = await fetch('/api/bank-sampah/nasabah');
+        const { data } = await res.json();
+        nasabahCache = data;
+        const sel = document.getElementById('trxNasabah');
+        const filterSel = document.getElementById('filterNasabah');
+        
+        if (sel.tomselect) sel.tomselect.destroy();
+        if (filterSel.tomselect) filterSel.tomselect.destroy();
+        
+        const currentVal = sel.value;
+        const currentFilter = filterSel.value;
+        sel.innerHTML = '<option value="">-- Pilih Nasabah --</option>' + data.map(n => `<option value="${n.id}">${n.nama} (${n.alamat || '-'})</option>`).join('');
+        filterSel.innerHTML = '<option value="">Semua Nasabah</option>' + data.map(n => `<option value="${n.id}">${n.nama}</option>`).join('');
+        if (currentVal) sel.value = currentVal;
+        if (currentFilter) filterSel.value = currentFilter;
+        
+        new TomSelect('#trxNasabah', {
+          create: false,
+          sortField: { field: "text", direction: "asc" },
+          placeholder: "-- Pilih Nasabah --"
+        });
+        
+        new TomSelect('#filterNasabah', {
+          create: false,
+          sortField: { field: "text", direction: "asc" },
+          placeholder: "Semua Nasabah"
+        });
+      } catch (e) {}
+
+      // Load kategori for dropdown
+      try {
+        const res = await fetch('/api/bank-sampah/kategori');
+        const { data } = await res.json();
+        kategoriCache = data;
+        const sel = document.getElementById('trxKategori');
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="">-- Pilih Kategori --</option>' + data.map(k => `<option value="${k.id}" data-harga="${k.harga_per_kg}" data-satuan="${k.satuan}">${k.nama_kategori} (${formatRp(k.harga_per_kg)}/${k.satuan})</option>`).join('');
+        if (currentVal) sel.value = currentVal;
+      } catch (e) {}
+    }
+
+    // ===== UPDATE HARGA ESTIMASI =====
+    function updateHarga() {
+      const sel = document.getElementById('trxKategori');
+      const berat = parseFloat(document.getElementById('trxBerat').value) || 0;
+      const opt = sel.options[sel.selectedIndex];
+      const display = document.getElementById('hargaDisplay');
+
+      if (sel.value && opt) {
+        const harga = parseInt(opt.dataset.harga) || 0;
+        const satuan = opt.dataset.satuan || 'kg';
+        display.style.display = 'flex';
+        document.getElementById('hargaPerKg').textContent = `${formatRp(harga)} per ${satuan}`;
+        document.getElementById('estimasiTotal').textContent = formatRp(Math.round(berat * harga));
+      } else {
+        display.style.display = 'none';
+      }
+    }
+
+    // ===== SUBMIT TRANSAKSI =====
+    async function submitTransaksi(e) {
+      e.preventDefault();
+      const body = {
+        nasabah_id: document.getElementById('trxNasabah').value,
+        kategori_id: document.getElementById('trxKategori').value,
+        berat_kg: document.getElementById('trxBerat').value,
+        jenis_transaksi: document.getElementById('trxJenis').value,
+        catatan: document.getElementById('trxCatatan').value
+      };
+      try {
+        const res = await fetch('/api/bank-sampah/transaksi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (res.redirected) { alert('Silakan login sebagai Admin/Operator terlebih dahulu.'); window.location.href = '/admin/login'; return; }
+        const d = await res.json();
+        if (d.status === 'success') {
+          alert(`${d.message}\nBerat: ${d.data.berat_kg} kg\nNilai: ${formatRp(d.data.total_rp)}`);
+          document.getElementById('formTransaksi').reset();
+          document.getElementById('hargaDisplay').style.display = 'none';
+          loadStats();
+          loadNasabah();
+          loadRiwayat();
+        } else { alert(d.message); }
+      } catch (e) { alert('Gagal mencatat transaksi. Pastikan Anda login sebagai Admin/Operator.'); }
+    }
+
+    async function deleteTransaksi(id) {
+      const ok = await window.DesaUI.confirmDelete(
+        'Batalkan transaksi ini dan kembalikan saldo nasabah seperti semula?',
+        `Transaksi Bank Sampah #${id}`
+      );
+      if (!ok) return;
+      const res = await fetch('/api/bank-sampah/transaksi/' + id, { method: 'DELETE' });
+      const d = await res.json();
+      if (window.DesaUI) window.DesaUI.toast(d.message, d.status === 'success' ? 'success' : 'error');
+      else alert(d.message);
+      if (d.status === 'success') { loadStats(); loadNasabah(); loadRiwayat(); }
+    }
+
+    // ===== LOAD RIWAYAT =====
+    async function loadRiwayat() {
+      try {
+        const nasabahId = document.getElementById('filterNasabah')?.value || '';
+        const url = '/api/bank-sampah/transaksi' + (nasabahId ? '?nasabah_id=' + nasabahId : '');
+        const res = await fetch(url);
+        const { data } = await res.json();
+
+        const tbody = document.getElementById('riwayatBody');
+        if (!data || data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" class="empty-state"><i class="ti ti-history-off"></i><p>Belum ada riwayat transaksi</p></td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.map((t, i) => `
+          <tr>
+            <td class="mono">${i+1}</td>
+            <td class="mono">${t.tanggal}</td>
+            <td style="font-weight:600">${t.nasabah_nama}</td>
+            <td><i class="ti ${t.icon}" style="color:${t.warna};margin-right:.25rem"></i>${t.nama_kategori}</td>
+            <td><span class="badge-${t.jenis_transaksi}">${t.jenis_transaksi === 'setor' ? '↑ Setor' : '↓ Tarik'}</span></td>
+            <td style="font-weight:600">${formatKg(t.berat_kg)}</td>
+            <td style="font-weight:600;color:#d97706">${formatRp(t.total_rp)}</td>
+            <td class="mono">${t.petugas || '-'}</td>
+            <td class="admin-col" style="display:${isAdminBS ? 'table-cell' : 'none'};">
+              <button onclick="deleteTransaksi(${t.id})" style="background:#fee2e2;color:#dc2626;border:none;padding:0.25rem 0.5rem;border-radius:4px;cursor:pointer;" title="Batalkan"><i class="ti ti-trash"></i></button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) { console.error('Error loading riwayat:', e); }
+    }
+
+    async function checkAuthBS() {
+      try {
+        const res = await fetch('/api/auth/status');
+        const auth = await res.json();
+        if (auth.loggedIn && auth.user) {
+          isAdminBS = auth.user.role === 'admin';
+          isStaffBS = isAdminBS || auth.user.role === 'operator';
+          if (isStaffBS) {
+            document.getElementById('btnDaftarNasabah').style.display = 'inline-flex';
+            document.querySelectorAll('.staff-only-tab').forEach(el => {
+              el.style.display = 'inline-flex';
+              el.removeAttribute('focusgroup');
+            });
+            document.querySelectorAll('.staff-col').forEach(el => el.style.display = el.tagName === 'TH' ? 'table-cell' : '');
+          }
+          if (isAdminBS) {
+            document.getElementById('btnTambahKategori').style.display = 'inline-flex';
+            document.querySelectorAll('.admin-col').forEach(el => el.style.display = el.tagName === 'TH' ? 'table-cell' : '');
+          }
+        }
+      } catch (_) {}
+    }
+
+    // ===== INIT =====
+    (async () => {
+      updatePosLiveStatus();
+      await checkAuthBS();
+      loadStats();
+      loadNasabah();
+      loadKategori();
+      loadJemput();
+      loadRiwayat();
+      if (isStaffBS) {
+        loadDropdowns();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Layanan Mandiri Warga - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body { background: var(--bg-page); }
+    .topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-logout { background: rgba(239,68,68,0.18); color: #fecaca; border: 1px solid rgba(239,68,68,0.3); padding: 0.45rem 0.9rem; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
+    .btn-logout:hover { background: #dc2626; color: #fff; }
+    .hero-warga h1 { color: #fff; font-size: 1.85rem; margin-bottom: 0.35rem; text-align: center; }
+    .hero-warga p { color: rgba(255,255,255,0.85); font-size: 0.95rem; text-align: center; }
+    .lm-container { max-width: 1050px; margin: -2.25rem auto 3rem; padding: 0 1.25rem; position: relative; z-index: 5; }
+    .pin-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; padding: 1rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; display: none; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border: 1px solid #fde68a; }
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin-bottom: 1.25rem; }
+    .tab-btn { border: none; background: transparent; padding: 0.6rem 1.05rem; border-radius: var(--radius-sm); font-family: var(--font-heading); font-weight: 600; font-size: 0.86rem; color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: var(--transition); }
+    .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .card { padding: 1.4rem; margin-bottom: 1.25rem; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; }
+    .profil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.85rem; }
+    .info-box { background: var(--bg-page); border: 1px solid var(--border-color); padding: 0.8rem 1rem; border-radius: var(--radius-sm); }
+    .info-box .lbl { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+    .info-box .val { font-weight: 600; color: var(--text-heading); font-size: 0.92rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-page); color: var(--text-primary); font-family: var(--font-body); }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.65rem 1.25rem; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .badge { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+    .badge-ok { background: #d1fae5; color: #059669; }
+    .badge-warn { background: #fef3c7; color: #d97706; }
+    .badge-wait { background: #e0e7ff; color: #4f46e5; }
+    .badge-err { background: #fee2e2; color: #dc2626; }
+    @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Beranda Desa Gunungwangi</a>
+    <div class="topbar-actions">
+      <a href="/musdes"><i class="ti ti-messages"></i> Musdes</a>
+      <a href="/pengaduan"><i class="ti ti-message-report"></i> Pengaduan</a>
+      <button class="btn-logout" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar</button>
+    </div>
+  </div>
+
+  <div class="hero-warga">
+    <h1><i class="ti ti-user-check"></i> Portal Layanan Mandiri Warga</h1>
+    <p id="welcomeText">Memuat data warga...</p>
+  </div>
+
+  <div class="lm-container">
+    <div class="pin-alert" id="pinAlert">
+      <div><i class="ti ti-shield-alert"></i> <strong>Keamanan Akun:</strong> Anda masih menggunakan password bawaan (<code>12345678</code>). Segera ganti password Anda demi keamanan data pribadi.</div>
+      <button class="btn-primary" onclick="switchTab('pin')"><i class="ti ti-key"></i> Ubah Password Sekarang</button>
+    </div>
+
+    <div class="tabs" id="tabNav">
+      <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')"><i class="ti ti-id"></i> Identitas Saya</button>
+      <button class="tab-btn" data-tab="surat" onclick="switchTab('surat')"><i class="ti ti-file-text"></i> Surat Saya</button>
+      <button class="tab-btn" data-tab="bansos" onclick="switchTab('bansos')"><i class="ti ti-heart-handshake"></i> Status Bansos</button>
+      <button class="tab-btn" data-tab="pin" onclick="switchTab('pin')"><i class="ti ti-lock"></i> Ganti Password</button>
+    </div>
+
+    <div id="staffNotice" class="card" style="display:none; text-align:center;">
+      <h3><i class="ti ti-shield-check"></i> Anda Login sebagai Perangkat / Admin Desa</h3>
+      <p style="margin-bottom:1rem; color:var(--text-secondary);">Halaman Layanan Mandiri dikhususkan untuk warga. Gunakan Panel Admin untuk mengelola layanan desa.</p>
+      <a href="/admin" class="btn-primary"><i class="ti ti-layout-dashboard"></i> Buka Panel Admin</a>
+    </div>
+
+    <div class="tab-pane active" id="pane-profil">
+      <div class="card">
+        <h3><i class="ti ti-user"></i> Data Kependudukan Pribadi</h3>
+        <div class="profil-grid" id="profilGrid">Memuat...</div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="pane-surat">
+      <div class="card">
+        <h3><i class="ti ti-file-plus"></i> Ajukan Surat Cepat</h3>
+        <form onsubmit="submitSuratMandiri(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Jenis Surat *</label>
+              <select id="lmJenis" required>
+                <option value="">-- Pilih Jenis Surat --</option>
+                <option>SK Domisili</option>
+                <option>SK Tidak Mampu</option>
+                <option>SK Usaha</option>
+                <option>Surat Pengantar</option>
+                <option>SK Kelahiran</option>
+                <option>SK Kematian</option>
+                <option>Surat Pindah</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Keperluan *</label>
+              <input type="text" id="lmKeperluan" required placeholder="Contoh: Pengajuan beasiswa / administrasi bank">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Permohonan</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3><i class="ti ti-history"></i> Riwayat Permohonan Surat Saya</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>No. Resi</th><th>Jenis Surat</th><th>Nomor Resmi</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="lmSuratBody"></tbody>
+          </table>
+        </div>
+        <p id="ratingStatus" role="status"></p>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="pane-bansos">
+      <div class="card">
+        <h3><i class="ti ti-packages"></i> Kepesertaan Bantuan Sosial</h3>
+        <div id="lmBansosList">Memuat data bansos...</div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="pane-pin">
+      <div class="card" style="max-width: 500px;">
+        <h3><i class="ti ti-key"></i> Ubah Password Layanan Mandiri</h3>
+        <form onsubmit="ubahPin(event)">
+          <div class="form-group">
+            <label>Password Lama *</label>
+            <input type="password" id="oldPin" maxlength="50" required placeholder="Masukkan password lama (default: 12345678)">
+          </div>
+          <div class="form-group">
+            <label>Password Baru (min. 6 karakter) *</label>
+            <input type="password" id="newPin" minlength="6" maxlength="50" required placeholder="Masukkan password baru">
+          </div>
+          <div class="form-group">
+            <label>Konfirmasi Password Baru *</label>
+            <input type="password" id="confirmPin" minlength="6" maxlength="50" required placeholder="Ulangi password baru">
+          </div>
+          <button type="submit" class="btn-primary"><i class="ti ti-device-floppy"></i> Simpan Password Baru</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let wargaProfil = null;
+
+    document.getElementById('lmSuratBody').addEventListener('submit', async event => {
+      const form = event.target;
+      if (!form.matches('[data-rating-id]')) return;
+      event.preventDefault();
+      const button = form.querySelector('button');
+      const status = document.getElementById('ratingStatus');
+      if (button.disabled) return;
+      button.disabled = true;
+      const select = form.elements.nilai;
+      select.disabled = true;
+      try {
+        const response = await fetch('/api/warga/surat/' + form.dataset.ratingId + '/penilaian', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nilai: Number(select.value) })
+        });
+        const result = await response.json();
+        status.textContent = result.message;
+      } catch {
+        status.textContent = 'Koneksi terputus. Coba simpan nilai kembali.';
+      } finally {
+        button.disabled = false;
+        select.disabled = false;
+      }
+    });
+
+    function esc(s) {
+      if (!s) return '-';
+      const d = document.createElement('div');
+      d.textContent = String(s);
+      return d.innerHTML;
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
+    }
+
+    async function loadProfil() {
+      try {
+        const res = await fetch('/api/warga/profil');
+        if (res.status === 401) { window.location.href = '/#layanan-mandiri'; return; }
+        if (res.status === 403) { window.location.href = '/admin'; return; }
+        const json = await res.json();
+        if (json.status !== 'success') return;
+
+        const d = json.data;
+        document.getElementById('welcomeText').textContent = `Selamat datang, ${d.user.nama} (${d.user.username})`;
+
+        if (d.is_staff) {
+          document.getElementById('tabNav').style.display = 'none';
+          document.getElementById('pane-profil').style.display = 'none';
+          document.getElementById('staffNotice').style.display = 'block';
+          return;
+        }
+
+        wargaProfil = d.profil;
+        if (wargaProfil && wargaProfil.is_default_pin) {
+          document.getElementById('pinAlert').style.display = 'flex';
+        } else {
+          document.getElementById('pinAlert').style.display = 'none';
+        }
+
+        if (wargaProfil) {
+          const fields = [
+            ['NIK', wargaProfil.nik],
+            ['No. KK', wargaProfil.no_kk],
+            ['Nama Lengkap', wargaProfil.nama],
+            ['Jenis Kelamin', wargaProfil.jk === 'L' ? 'Laki-laki' : 'Perempuan'],
+            ['Tempat / Tgl Lahir', `${wargaProfil.tempat_lahir || '-'}, ${wargaProfil.tgl_lahir || '-'}`],
+            ['Agama', wargaProfil.agama],
+            ['Status Perkawinan', wargaProfil.status_kawin],
+            ['SHDK', wargaProfil.shdk],
+            ['Pendidikan', wargaProfil.pendidikan],
+            ['Pekerjaan', wargaProfil.pekerjaan],
+            ['Alamat', wargaProfil.alamat],
+            ['RT / RW', `${wargaProfil.rt || '-'} / ${wargaProfil.rw || '-'}`]
+          ];
+          document.getElementById('profilGrid').innerHTML = fields.map(([k, v]) => `
+            <div class="info-box"><div class="lbl">${k}</div><div class="val">${esc(v)}</div></div>
+          `).join('');
+        }
+
+        // Render surat saya
+        const suratBody = document.getElementById('lmSuratBody');
+        if (!d.surat || d.surat.length === 0) {
+          suratBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">Anda belum pernah mengajukan surat.</td></tr>';
+        } else {
+          suratBody.innerHTML = d.surat.map(s => {
+            const cls = s.status === 'Selesai' ? 'badge-ok' : s.status === 'Diproses' ? 'badge-warn' : s.status === 'Ditolak' ? 'badge-err' : 'badge-wait';
+            return `<tr>
+              <td style="font-family:monospace;">${esc(s.id)}</td>
+              <td><strong>${esc(s.jenis)}</strong><div style="font-size:0.78rem;color:var(--text-secondary);">${esc(s.keperluan || '')}</div></td>
+              <td>${esc(s.nomor_surat || '-')}</td>
+              <td>${esc(s.tanggal)}</td>
+              <td><span class="badge ${cls}">${esc(s.status)}</span></td>
+              <td>${s.status === 'Selesai' ? `<a href="/cetak-surat?id=${encodeURIComponent(s.id)}" class="btn-dl"><i class="ti ti-printer"></i> Cetak</a>
+                <form class="directory-controls" data-rating-id="${encodeURIComponent(s.id)}">
+                  <label>Nilai pelayanan
+                    <select required name="nilai">
+                      <option value="">Pilih nilai</option>
+                      ${['Sangat tidak puas','Tidak puas','Cukup puas','Puas','Sangat puas'].map((label, i) =>
+                        `<option value="${i + 1}" ${Number(s.nilai_layanan) === i + 1 ? 'selected' : ''}>${i + 1} · ${label}</option>`).join('')}
+                    </select>
+                  </label>
+                  <button type="submit">Simpan nilai</button>
+                </form>` : '<span style="font-size:0.8rem;color:var(--text-secondary);">Menunggu selesai</span>'}</td>
+            </tr>`;
+          }).join('');
+        }
+
+        // Render bansos saya
+        const bansosEl = document.getElementById('lmBansosList');
+        if (!d.bansos || d.bansos.length === 0) {
+          bansosEl.innerHTML = '<p style="color:var(--text-secondary);">NIK Anda saat ini belum terdaftar pada program bantuan sosial aktif.</p>';
+        } else {
+          bansosEl.innerHTML = d.bansos.map(b => `
+            <div class="info-box" style="margin-bottom:0.75rem; border-left:4px solid ${b.warna || 'var(--primary)'}; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+              <div>
+                <div style="font-weight:700;color:var(--text-heading);">${esc(b.nama_program)} (${esc(b.singkatan)})</div>
+                <div style="font-size:0.85rem;color:var(--text-secondary);">Besaran: ${esc(b.besaran)} · Sumber: ${esc(b.sumber_dana)} · Periode: ${esc(b.periode)}</div>
+              </div>
+              <span class="badge ${b.status_penyaluran === 'Sudah Disalurkan' ? 'badge-ok' : 'badge-warn'}">${esc(b.status_penyaluran)}</span>
+            </div>
+          `).join('');
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function submitSuratMandiri(e) {
+      e.preventDefault();
+      if (!wargaProfil) return;
+      const jenis = document.getElementById('lmJenis').value;
+      const keperluan = document.getElementById('lmKeperluan').value;
+      const res = await fetch('/api/surat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jenis, pemohon: wargaProfil.nama, nik: wargaProfil.nik, keperluan })
+      });
+      const d = await res.json();
+      alert(d.status === 'success' ? `${d.message}\nNomor Resi: ${d.data.id}` : d.message);
+      if (d.status === 'success') {
+        e.target.reset();
+        loadProfil();
+      }
+    }
+
+    async function ubahPin(e) {
+      e.preventDefault();
+      const oldPin = document.getElementById('oldPin').value;
+      const newPin = document.getElementById('newPin').value;
+      const confirmPin = document.getElementById('confirmPin').value;
+      if (newPin !== confirmPin) return alert('Konfirmasi PIN baru tidak cocok!');
+
+      const res = await fetch('/api/warga/change-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ oldPin, newPin })
+      });
+      const d = await res.json();
+      alert(d.message);
+      if (d.status === 'success') {
+        e.target.reset();
+        loadProfil();
+      }
+    }
+
+    async function doLogout() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/';
+    }
+
+    loadProfil();
+  </script>
+</body>
+</html>
+

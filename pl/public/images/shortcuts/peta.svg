@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <filter id="peta-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-opacity="0.15"/>
+    </filter>
+    <filter id="pin-shadow" x="-20%" y="-10%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="1.5" flood-opacity="0.3"/>
+    </filter>
+    <linearGradient id="pinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4757"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </linearGradient>
+  </defs>
+  <!-- Map base 3 folds -->
+  <g filter="url(#peta-shadow)">
+    <!-- Left fold -->
+    <polygon points="5,11 18,7 18,37 5,41" fill="#48dbfb"/>
+    <path d="M5,16 Q10,14 18,20 L18,37 L5,41 Z" fill="#1dd1a1" opacity="0.85"/>
+    <path d="M8,26 Q12,24 16,30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.9"/>
+    
+    <!-- Middle fold -->
+    <polygon points="18,7 31,11 31,41 18,37" fill="#54a0ff"/>
+    <path d="M18,20 Q24,25 31,18 L31,35 Q25,32 18,37 Z" fill="#10ac84" opacity="0.85"/>
+    <path d="M18,30 Q24,26 31,32" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.9"/>
+
+    <!-- Right fold -->
+    <polygon points="31,11 43,7 43,37 31,41" fill="#0abde3"/>
+    <path d="M31,18 Q37,14 43,21 L43,37 L31,41 Z" fill="#2ed573" opacity="0.85"/>
+    <path d="M33,28 Q38,24 41,29" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.9"/>
+  </g>
+
+  <!-- Location Pin in Center -->
+  <g filter="url(#pin-shadow)">
+    <!-- Pin shadow on map surface -->
+    <ellipse cx="24.5" cy="27" rx="3.5" ry="1.5" fill="rgba(0,0,0,0.25)"/>
+    <!-- Teardrop Pin -->
+    <path d="M24.5,9 C20.36,9 17,12.36 17,16.5 C17,21.8 24.5,27 24.5,27 C24.5,27 32,21.8 32,16.5 C32,12.36 28.64,9 24.5,9 Z" fill="url(#pinGrad)"/>
+    <!-- Inner White Dot -->
+    <circle cx="24.5" cy="16.5" r="3.2" fill="#ffffff"/>
+  </g>
+</svg>

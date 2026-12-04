@@ -1,0 +1,3874 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try { var m = document.querySelector('meta[name="color-scheme"]'), t = localStorage.getItem('theme'); if (m && t) m.content = t; var d = t || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', d); } catch (_) { }</script>
+  <title>Panel Admin Terpadu - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    .layout {
+      max-width: 1340px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 246px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .sidebar-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 0.85rem;
+      height: fit-content;
+      position: sticky;
+      top: 4.75rem;
+    }
+
+    .side-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem 0.5rem;
+    }
+
+    .side-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 0.62rem 0.7rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.22rem;
+      transition: var(--transition);
+      line-height: 1.3;
+    }
+
+    .side-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-heading);
+    }
+
+    .side-btn.active {
+      background: var(--primary-solid);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 101, 52, 0.22);
+    }
+
+    .side-btn > i { width: 1.2rem; text-align: center; flex: none; }
+    @media (min-width: 961px) {
+      .sidebar-nav { max-height: calc(100dvh - 5.75rem); overflow-y: auto; }
+      .side-btn[data-sec="surat"], .side-btn[data-sec="keuangan"], .side-btn[data-sec="akun"] {
+        margin-top: .35rem;
+        border-top: 1px solid var(--border-color);
+      }
+    }
+
+    .side-btn .pill {
+      margin-left: auto;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    .side-btn.active .pill {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Overview Welcome Header */
+    .welcome-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(95deg, #163d32 12%, rgba(20,57,45,.96) 42%, rgba(18,54,42,.62)),
+        url('/images/galeri/terasering-gunung.jpeg') center 54% / cover;
+      border: 0;
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+    .welcome-banner h1 { font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.22; color: white; margin: 0 0 .4rem; }
+    .welcome-banner p { font-size: .87rem; color: #e5f2e9; margin: 0; }
+    .welcome-actions .btn.btn-ghost { background: #204738; border-color: #96b7a6; color: white; }
+    .welcome-actions .btn.btn-primary { background: #f2faf4; border-color: #f2faf4; color: #17482e; }
+    #sec-overview :is(a,button):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    .welcome-actions :is(a,button):focus-visible { outline-color: white !important; }
+    .welcome-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* KPI Stat Cards */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 1080px) {
+      .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      text-align: left;
+      width: 100%;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-ic {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .stat-val {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Overview 2-Column Live Activity */
+    .overview-dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 900px) {
+      .overview-dual {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .activity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.72rem 0.85rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .activity-row:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .activity-main {
+      min-width: 0;
+    }
+
+    .activity-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .activity-meta {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 0.12rem;
+    }
+
+    /* Module Launcher Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 1190px) { .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 600px) { .module-grid { grid-template-columns: minmax(0,1fr); } }
+    .module-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.95rem 1.05rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-ic {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .module-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tbl-wrap {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 72vh);
+      container-type: inline-size;
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th,
+    td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-toolbar input,
+    .filter-toolbar select {
+      padding: 0.42rem 0.72rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-heading);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .filter-toolbar input:focus,
+    .filter-toolbar select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .input-with-action {
+      display: flex;
+      gap: 0.45rem;
+      align-items: stretch;
+    }
+
+    .input-with-action input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .module-info h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin: 0 0 0.12rem;
+    }
+
+    .module-info p {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .module-arrow {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .module-card:hover .module-arrow {
+      transform: translateX(3px);
+      color: var(--primary);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .card-head h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+      color: var(--text-heading);
+    }
+
+    .card-head h2 i {
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 0.85rem;
+    }
+
+    .fg {
+      margin-bottom: 0.75rem;
+    }
+
+    .fg label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      width: 100%;
+      padding: 0.58rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-heading);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.52rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      text-decoration: none;
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .btn-primary {
+      background: var(--primary-solid);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #14532d;
+    }
+
+    .btn-warn {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .btn-warn:hover {
+      background: #b45309;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-ghost {
+      background: var(--bg-page);
+      color: var(--text-heading);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      padding: 0.34rem 0.62rem;
+      font-size: 0.76rem;
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th,
+    td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .b-green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .b-amber {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .b-blue {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .b-red {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #101817;
+      --bg-card: #1d2927;
+      --bg-subtle: #263632;
+      --border-color: #364943;
+      --text-heading: #f2f8f5;
+      --text-secondary: #c3d2cb;
+      --text-muted: #a6b9af;
+    }
+
+    [data-theme="dark"] .admin-bar {
+      background: #18362b;
+      border-bottom-color: #395749;
+    }
+
+    [data-theme="dark"] .side-btn.active {
+      background: #264b39;
+      color: #c7f5d8;
+      box-shadow: inset 3px 0 #76d69d;
+    }
+
+    [data-theme="dark"] .stat-box {
+      font-family: var(--font-body);
+    }
+
+    [data-theme="dark"] .stat-lbl {
+      color: var(--text-heading);
+    }
+
+    [data-theme="dark"] .stat-ic > i {
+      color: color-mix(in srgb, currentColor 48%, white);
+    }
+
+    [data-theme="dark"] .layout :focus-visible {
+      outline: 2px solid #8ae7b0;
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .b-green {
+      background: rgba(74, 222, 128, 0.15);
+      color: #86efac;
+    }
+
+    [data-theme="dark"] .b-amber {
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+    }
+
+    [data-theme="dark"] .b-blue {
+      background: rgba(45, 212, 191, 0.16);
+      color: #5eead4;
+    }
+
+    [data-theme="dark"] .b-red {
+      background: rgba(248, 113, 113, 0.16);
+      color: #fca5a5;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .admin-only {
+      display: none;
+    }
+
+    .mobile-toggle { display: none; }
+    .layout main, .form-grid > * { min-width: 0; }
+    .security-form { grid-template-columns: 1.2fr 1.5fr 1fr; }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sidebar-nav {
+        position: static;
+        padding: .5rem;
+      }
+
+      .side-group-title { display: none; }
+      .sidebar-nav .mobile-toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: .6rem .8rem;
+        background: var(--bg-subtle);
+        color: var(--text-heading);
+      }
+      .mobile-toggle {
+        min-height: 44px;
+        border: 0;
+        border-radius: var(--radius-md);
+        font: 600 .88rem var(--font-body);
+        cursor: pointer;
+      }
+      #adminSections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem; margin-top: .5rem; }
+      #sectionToggle[aria-expanded="false"] + #adminSections { display: none; }
+      .side-btn { min-height: 44px; margin: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .admin-bar { padding: .45rem .8rem; gap: .45rem; }
+      .admin-bar .brand { flex: 1; min-width: 0; white-space: normal; line-height: 1.25; }
+      .admin-bar .mobile-toggle { display: inline-flex; align-items: center; padding: 0 .8rem; background: rgba(255,255,255,.15); color: white; }
+      #siteToggle[aria-expanded="false"] + .links { display: none; }
+      .admin-bar .links { width: 100%; max-height: 55vh; overflow-y: auto; }
+      .admin-bar .links :is(a,button) { min-height: 44px; }
+      .layout { margin: .75rem auto 2rem; padding: 0 .75rem; gap: .75rem; }
+      .card, .welcome-banner { padding: 1rem; }
+      .filter-toolbar, .filter-toolbar > *, .fg :is(input,select,textarea) { max-width: 100%; }
+      .filter-toolbar :is(input, select) { flex: 1 1 10rem; min-width: 0; }
+      .form-grid { grid-template-columns: minmax(0,1fr); }
+      .tbl-wrap table { min-width: 36rem; }
+      .welcome-actions .btn, .filter-toolbar > *, .fg :is(input,select) { min-height: 44px; }
+      .desa-dialog-inner { padding: 1rem; }
+      .welcome-banner, .card { overflow-wrap: anywhere; }
+    }
+    @media (max-width: 430px) {
+      #adminSections { grid-template-columns: minmax(0,1fr); }
+      .filter-toolbar { width: 100%; }
+      .filter-toolbar :is(input,select) {
+        flex-basis: 100%;
+      }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <script src="/js/subpage-ui.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+
+<body>
+  <div class="admin-bar">
+    <a href="/" class="brand"><img src="/images/lambang.png?v=1.1" alt="Logo"> Panel Admin Desa Gunungwangi</a>
+    <button type="button" class="mobile-toggle" id="siteToggle" aria-controls="siteLinks" aria-expanded="false" onclick="toggleAdminMenu(this)">Navigasi</button>
+    <div class="links" id="siteLinks">
+      <a href="/"><i class="ti ti-home"></i> Beranda</a>
+      <a href="/admin" class="active"><i class="ti ti-layout-dashboard"></i> Panel Terpadu</a>
+      <a href="/admin-berita"><i class="ti ti-news"></i> Kelola Berita</a>
+      <a href="/admin-penduduk"><i class="ti ti-users"></i> Data Penduduk</a>
+      <a href="/dashboard"><i class="ti ti-chart-bar"></i> Statistik</a>
+      <span class="user-chip"><i class="ti ti-user-shield"></i> <span id="userBadge">Admin</span></span>
+      <button type="button" class="bar-btn" id="themeToggle" aria-label="Ganti Tema" title="Mode Terang / Gelap"><i class="ti ti-moon"></i></button>
+      <button type="button" class="btn-logout" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar</button>
+    </div>
+  </div>
+  <script>try{var b=sessionStorage.getItem('desa_staff_badge'),el=document.getElementById('userBadge');if(b&&el)el.textContent=b;}catch(_){}</script>
+
+  <div class="layout">
+    <aside class="sidebar-nav">
+      <div class="side-group-title">Menu Administrasi</div>
+      <button type="button" class="mobile-toggle" id="sectionToggle" aria-controls="adminSections" aria-expanded="false" onclick="toggleAdminMenu(this)">
+        <span>Menu administrasi · <span id="currentSection">Ringkasan</span></span><i class="ti ti-chevron-down"></i>
+      </button>
+      <div id="adminSections">
+      <button class="side-btn active" data-sec="overview" onclick="openSec('overview')"><i class="ti ti-dashboard"></i>
+        Ringkasan</button>
+      <button class="side-btn" data-sec="surat" onclick="openSec('surat')"><i class="ti ti-mail"></i> Permohonan Surat
+        <span class="pill" id="pillSurat" style="display:none">0</span></button>
+      <button class="side-btn" data-sec="pengaduan" onclick="openSec('pengaduan')"><i class="ti ti-message-report"></i>
+        Pengaduan Warga <span class="pill" id="pillPgd" style="display:none">0</span></button>
+      <button class="side-btn" data-sec="bansos" onclick="openSec('bansos')"><i class="ti ti-heart-handshake"></i>
+        Kelola Bansos</button>
+      <button class="side-btn admin-only" data-sec="bumdes" onclick="openSec('bumdes')"><i
+          class="ti ti-building-store"></i> BUMDes Saluyu</button>
+      <button class="side-btn" data-sec="lapak" onclick="openSec('lapak')"><i class="ti ti-shopping-bag"></i> UMKM /
+        Lapak</button>
+      <button class="side-btn" data-sec="keuangan" onclick="openSec('keuangan')"><i class="ti ti-report-money"></i>
+        Agenda, Pembangunan &amp; APBDes</button>
+      <button class="side-btn" data-sec="dokumen" onclick="openSec('dokumen')"><i class="ti ti-files"></i> Galeri,
+        Hukum, Info &amp; Arsip</button>
+      <button class="side-btn" data-sec="pengumuman" onclick="openSec('pengumuman')"><i class="ti ti-speakerphone"></i>
+        Pengumuman Desa</button>
+      <button class="side-btn" data-sec="akun" onclick="openSec('akun')"><i class="ti ti-key"></i> Akun &amp; PIN
+        Warga</button>
+      <button class="side-btn admin-only" data-sec="keamanan" onclick="openSec('keamanan')"><i class="ti ti-shield-lock"></i>
+        Keamanan Data</button>
+      </div>
+    </aside>
+
+    <main>
+      <div id="lockdownAlertBanner" style="display:none;margin-bottom:1rem;padding:0.85rem 1.1rem;border-radius:var(--radius-lg);background:rgba(220,38,38,0.12);border:1.5px solid rgba(220,38,38,0.45);color:var(--text-heading);align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.86rem;">
+          <i class="ti ti-alert-triangle" style="color:#dc2626;font-size:1.25rem;flex-shrink:0;"></i>
+          <span><strong>MODE KUNCI DARURAT AKTIF:</strong> Seluruh perubahan data dari Operator dan publik sedang dibekukan (hanya-baca).</span>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="openSec('keamanan')"><i class="ti ti-shield-lock"></i> Kelola Lockdown</button>
+      </div>
+
+      <!-- 1. OVERVIEW -->
+      <section class="tab-section active" id="sec-overview">
+        <div class="welcome-banner">
+          <div>
+            <h1 id="welcomeHeading">Selamat Datang di Panel Terpadu</h1>
+            <p id="welcomeDate">Memuat ringkasan layanan dan data desa hari ini...</p>
+          </div>
+          <div class="welcome-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="loadSummary()"><i class="ti ti-refresh"></i>
+              Muat Ulang</button>
+            <a href="/" target="_blank" class="btn btn-primary btn-sm"><i class="ti ti-external-link"></i> Lihat
+              Website</a>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="summaryCards">
+          <div class="stat-box">
+            <div class="stat-ic" style="background:var(--primary-soft);color:var(--primary)"><i
+                class="ti ti-loader"></i></div>
+            <div>
+              <div class="stat-val">...</div>
+              <div class="stat-lbl">Memuat ringkasan...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-bolt"></i> Pintasan Modul</h2>
+          </div>
+          <div class="module-grid">
+            <a href="/admin-berita" class="module-card">
+              <div class="module-ic" style="background:rgba(22,101,52,0.12);color:var(--primary);"><i
+                  class="ti ti-news"></i></div>
+              <div class="module-info">
+                <h3>Kelola Berita</h3>
+                <p>Tulis dan terbitkan artikel</p>
+              </div>
+              <i class="ti ti-chevron-right module-arrow"></i>
+            </a>
+            <a href="/admin-penduduk" class="module-card">
+              <div class="module-ic" style="background:rgba(16,185,129,0.14);color:#059669;"><i class="ti ti-users"></i>
+              </div>
+              <div class="module-info">
+                <h3>Data Penduduk</h3>
+                <p>Data warga dan ekspor Excel</p>
+              </div>
+              <i class="ti ti-chevron-right module-arrow"></i>
+            </a>
+            <a href="/bank-sampah" class="module-card">
+              <div class="module-ic" style="background:rgba(217,119,6,0.14);color:#d97706;"><i
+                  class="ti ti-recycle"></i></div>
+              <div class="module-info">
+                <h3>Bank Sampah</h3>
+                <p>Setoran dan penarikan nasabah</p>
+              </div>
+              <i class="ti ti-chevron-right module-arrow"></i>
+            </a>
+            <a href="/musdes" class="module-card">
+              <div class="module-ic" style="background:rgba(15,118,110,0.14);color:#0f766e;"><i
+                  class="ti ti-messages"></i></div>
+              <div class="module-info">
+                <h3>Forum Musdes</h3>
+                <p>Aspirasi warga &amp; jajak pendapat</p>
+              </div>
+              <i class="ti ti-chevron-right module-arrow"></i>
+            </a>
+            <a href="/dashboard" class="module-card">
+              <div class="module-ic" style="background:rgba(124,58,237,0.14);color:#7c3aed;"><i
+                  class="ti ti-chart-bar"></i></div>
+              <div class="module-info">
+                <h3>Dashboard Statistik</h3>
+                <p>Statistik kependudukan</p>
+              </div>
+              <i class="ti ti-chevron-right module-arrow"></i>
+            </a>
+            <a href="/galeri" class="module-card">
+              <div class="module-ic" style="background:rgba(225,29,72,0.14);color:#e11d48;"><i class="ti ti-photo"></i>
+              </div>
+              <div class="module-info">
+                <h3>Galeri Foto Desa</h3>
+                <p>Foto kegiatan dan potensi desa</p>
+              </div>
+              <i class="ti ti-chevron-right module-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SURAT -->
+      <section class="tab-section" id="sec-surat">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-mail"></i> Manajemen Permohonan Surat</h2>
+            <div class="filter-toolbar">
+              <input id="filterSuratSearch" placeholder="Cari resi, nama, NIK..." oninput="renderSuratTable()">
+              <select id="filterSuratStatus" onchange="renderSuratTable()">
+                <option value="">Semua Status</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+              <button type="button" class="btn btn-success btn-sm" onclick="exportSuratCsv()"><i class="ti ti-download"></i> Export CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="loadSurat()"><i class="ti ti-refresh"></i> Muat Ulang</button>
+            </div>
+          </div>
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabel Permohonan Surat">
+            <table>
+              <thead>
+                <tr>
+                  <th>Resi</th>
+                  <th>Jenis</th>
+                  <th>Pemohon & NIK</th>
+                  <th>Keperluan</th>
+                  <th>Nomor Surat</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbSurat"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Penilaian pelayanan surat</h2></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Jenis surat</th><th>Jumlah penilaian</th><th>Rata-rata (1–5)</th></tr></thead>
+            <tbody id="ratingSummary"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- 3. PENGADUAN -->
+      <section class="tab-section" id="sec-pengaduan">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-message-report"></i> Manajemen Pengaduan Masyarakat</h2>
+            <div class="filter-toolbar">
+              <input id="filterPgdSearch" placeholder="Cari tiket, pelapor, subjek..." oninput="renderPengaduanTable()">
+              <select id="filterPgdStatus" onchange="renderPengaduanTable()">
+                <option value="">Semua Status</option>
+                <option value="Dikirim">Dikirim</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+              <button type="button" class="btn btn-success btn-sm" onclick="exportPgdCsv()"><i class="ti ti-download"></i> Export CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="loadPengaduan()"><i class="ti ti-refresh"></i> Muat Ulang</button>
+            </div>
+          </div>
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabel Pengaduan Masyarakat">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tiket</th>
+                  <th>Pelapor & Kategori</th>
+                  <th>Subjek & Isi</th>
+                  <th>Balasan Desa</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbPengaduan"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BANSOS -->
+      <section class="tab-section" id="sec-bansos">
+        <div class="card admin-only">
+          <div class="card-head">
+            <h2><i class="ti ti-user-plus"></i> Tambah Penerima Bantuan Sosial</h2>
+          </div>
+          <form onsubmit="addBansosPenerima(event)">
+            <div class="form-grid">
+              <div class="fg"><label>Program *</label><select id="bnsProg" required></select></div>
+              <div class="fg"><label>NIK (16 Digit) *</label><input id="bnsNik" required maxlength="16"
+                  placeholder="3210..."></div>
+              <div class="fg"><label>Nama Lengkap *</label><input id="bnsNama" required></div>
+              <div class="fg"><label>Alamat</label><input id="bnsAlamat"></div>
+              <div class="fg"><label>RT</label><input id="bnsRt" maxlength="4"></div>
+              <div class="fg"><label>RW</label><input id="bnsRw" maxlength="4"></div>
+              <div class="fg"><label>Periode</label><input id="bnsPeriode" placeholder="Tahap I 2026"></div>
+              <div class="fg"><label>Status Penyaluran</label><select id="bnsStatus">
+                  <option>Belum Disalurkan</option>
+                  <option>Sudah Disalurkan</option>
+                  <option>Dikembalikan</option>
+                </select></div>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-plus"></i> Tambah Penerima</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-list"></i> Daftar Penerima Bansos</h2>
+            <div class="filter-toolbar">
+              <select id="filterBnsProg" onchange="loadBansosPenerima()">
+                <option value="">Semua Program</option>
+              </select>
+              <input id="filterBnsSearch" placeholder="Cari nama/NIK..." oninput="loadBansosPenerima()">
+              <button type="button" class="btn btn-success btn-sm" onclick="exportBansosCsv()"><i class="ti ti-download"></i> Export CSV</button>
+            </div>
+          </div>
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Daftar Penerima Bansos">
+            <table>
+              <thead>
+                <tr>
+                  <th>Program</th>
+                  <th>Nama & NIK</th>
+                  <th>Wilayah</th>
+                  <th>Status Penyaluran</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbBansos"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card admin-only">
+          <div class="card-head">
+            <h2><i class="ti ti-packages"></i> Tambah Program Bansos Baru</h2>
+          </div>
+          <form onsubmit="addBansosProgram(event)">
+            <div class="form-grid">
+              <div class="fg"><label>Nama Program *</label><input id="progNama" required
+                  placeholder="Bantuan Pendidikan Desa"></div>
+              <div class="fg"><label>Singkatan</label><input id="progSingkat" placeholder="BPD"></div>
+              <div class="fg"><label>Sumber Dana</label><input id="progSumber" placeholder="Dana Desa"></div>
+              <div class="fg"><label>Besaran</label><input id="progBesar" placeholder="Rp 500.000"></div>
+              <div class="fg"><label>Periode</label><input id="progPeriode" placeholder="Semester 1 2026"></div>
+            </div>
+            <button type="submit" class="btn btn-success"><i class="ti ti-plus"></i> Simpan Program</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. BUMDES -->
+      <section class="tab-section" id="sec-bumdes">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-building-store"></i> Edit Profil BUMDes Saluyu</h2>
+          </div>
+          <form onsubmit="saveBumdesProfil(event)">
+            <div class="form-grid">
+              <div class="fg"><label>Nama BUMDes</label><input id="bmNama" required></div>
+              <div class="fg"><label>Nomor AHU</label><input id="bmAhu"></div>
+              <div class="fg"><label>Tanggal Pendirian</label><input type="date" id="bmTgl"></div>
+              <div class="fg"><label>Status</label><select id="bmStatus">
+                  <option>Aktif</option>
+                  <option>Tidak Aktif</option>
+                </select></div>
+            </div>
+            <div class="fg"><label>Alamat</label><input id="bmAlamat"></div>
+            <div class="fg"><label>Visi</label><textarea id="bmVisi" rows="2"></textarea></div>
+            <div class="fg"><label>Misi (satu baris per poin)</label><textarea id="bmMisi" rows="4"></textarea></div>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy"></i> Simpan Profil
+              BUMDes</button>
+          </form>
+        </div>
+
+        <div class="form-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="ti ti-users"></i> Pengurus BUMDes</h2>
+            </div>
+            <form onsubmit="addBumdesPengurus(event)" style="margin-bottom:1rem;">
+              <div class="fg"><label>Nama Pengurus *</label><input id="bpNama" required></div>
+              <div class="form-grid">
+                <div class="fg"><label>Jabatan *</label><input id="bpJabatan" required
+                    placeholder="Direktur / Sekretaris / Bendahara"></div>
+                <div class="fg"><label>Periode</label><input id="bpPeriode" value="2026-2031"></div>
+              </div>
+              <button type="submit" class="btn btn-success btn-sm"><i class="ti ti-plus"></i> Tambah Pengurus</button>
+            </form>
+            <div id="listBmPengurus"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="ti ti-briefcase"></i> Unit Usaha BUMDes</h2>
+            </div>
+            <form onsubmit="addBumdesUnit(event)" style="margin-bottom:1rem;">
+              <div class="fg"><label>Nama Unit *</label><input id="buNama" required
+                  placeholder="Wisata Desa / Kedai Kopi"></div>
+              <div class="form-grid">
+                <div class="fg"><label>Jenis</label><select id="buJenis">
+                    <option>Perdagangan</option>
+                    <option>Pertanian</option>
+                    <option>Pariwisata</option>
+                    <option>Keuangan</option>
+                    <option>Industri Rumah Tangga</option>
+                  </select></div>
+                <div class="fg"><label>Modal (Rp)</label><input type="number" id="buModal" value="0"></div>
+                <div class="fg"><label>Pendapatan (Rp)</label><input type="number" id="buPendapatan" value="0"></div>
+              </div>
+              <div class="fg"><label>Deskripsi</label><input id="buDesc"></div>
+              <button type="submit" class="btn btn-success btn-sm"><i class="ti ti-plus"></i> Tambah Unit Usaha</button>
+            </form>
+            <div id="listBmUnit"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-file-type-pdf"></i> Dokumen Legalitas BUMDes</h2>
+          </div>
+          <form onsubmit="addBumdesDok(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Nama Dokumen *</label><input id="bdNama" required></div>
+              <div class="fg"><label>Jenis</label><select id="bdJenis">
+                  <option>ART</option>
+                  <option>Perdes</option>
+                  <option>Proker</option>
+                  <option>Berita Acara</option>
+                  <option>Sertifikat</option>
+                </select></div>
+              <div class="fg"><label>Upload PDF *</label><input type="file" id="bdFile" accept="application/pdf"
+                  required></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-upload"></i> Unggah Dokumen</button>
+          </form>
+          <div id="listBmDok"></div>
+        </div>
+      </section>
+
+      <!-- 6. LAPAK UMKM -->
+      <section class="tab-section" id="sec-lapak">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-plus"></i> Tambah UMKM / Lapak Desa</h2>
+          </div>
+          <form onsubmit="addLapak(event)">
+            <div class="form-grid">
+              <div class="fg"><label>Nama Pemilik *</label><input id="lpPemilik" required></div>
+              <div class="fg"><label>Jenis Usaha *</label><input id="lpJenis" required
+                  placeholder="Kuliner / Klontongan / Kerajinan"></div>
+              <div class="fg"><label>NIK</label><input id="lpNik" maxlength="16"></div>
+              <div class="fg"><label>No. NIB</label><input id="lpNib"></div>
+              <div class="fg"><label>Sertifikat Halal</label><input id="lpHalal"></div>
+              <div class="fg"><label>No. PIRT</label><input id="lpPirt"></div>
+              <div class="fg"><label for="lpLokasi">Koordinat lokasi usaha</label><input id="lpLokasi" placeholder="Lintang, bujur">
+                <details ontoggle="toggleLapakMap(this, 'lpLokasi')"><summary>Pilih titik di peta</summary></details>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-plus"></i> Simpan UMKM</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-shopping-bag"></i> Direktori UMKM Terdaftar</h2>
+            <div class="filter-toolbar">
+              <input id="filterLapakSearch" placeholder="Cari pemilik / usaha / NIB..." oninput="renderLapakTable()">
+              <select id="filterLapakLegal" onchange="renderLapakTable()">
+                <option value="">Semua Legalitas</option>
+                <option value="nib">Memiliki NIB</option>
+                <option value="halal">Sertifikat Halal</option>
+              </select>
+              <button type="button" class="btn btn-success btn-sm" onclick="exportLapakCsv()"><i class="ti ti-download"></i> Export CSV</button>
+            </div>
+          </div>
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Direktori UMKM Terdaftar">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pemilik</th>
+                  <th>Jenis Usaha</th>
+                  <th>NIB</th>
+                  <th>Halal / PIRT</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbLapak"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. AGENDA, PEMBANGUNAN, APBDES, IDM -->
+      <section class="tab-section" id="sec-keuangan">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-calendar-event"></i> Kelola Agenda Kegiatan</h2>
+          </div>
+          <form id="agendaForm" onsubmit="saveAgenda(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Judul Kegiatan *</label><input id="agJudul" required></div>
+              <div class="fg"><label>Tanggal *</label><input type="date" id="agTgl" required></div>
+              <div class="fg"><label>Waktu</label><input id="agWaktu" value="09:00"></div>
+              <div class="fg"><label>Lokasi</label><input id="agLokasi" value="Balai Desa Gunungwangi"></div>
+              <div class="fg"><label>Kategori</label><select id="agKat">
+                  <option>Kegiatan</option>
+                  <option>Rapat</option>
+                  <option>Musyawarah</option>
+                  <option>Kesehatan</option>
+                  <option>Pelatihan</option>
+                  <option>Upacara</option>
+                </select></div>
+            </div>
+            <div class="fg"><label>Deskripsi</label><input id="agDesc"></div>
+            <button type="submit" id="agSubmit" class="btn btn-primary btn-sm">Tambah Agenda</button>
+            <button type="button" id="agCancel" hidden onclick="resetAgendaForm()">Batal Edit</button>
+          </form>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Kegiatan</th>
+                  <th>Lokasi</th>
+                  <th>Kategori</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbAgenda"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-hammer"></i> Kelola Proyek Pembangunan</h2>
+          </div>
+          <form onsubmit="addPembangunan(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Nama Proyek *</label><input id="pmNama" required></div>
+              <div class="fg"><label>Lokasi *</label><input id="pmLokasi" required></div>
+              <div class="fg"><label>Sumber Dana</label><input id="pmSumber" value="Dana Desa"></div>
+              <div class="fg"><label>Anggaran (Rp)</label><input type="number" id="pmAngg" value="50000000"></div>
+              <div class="fg"><label>Progres (%)</label><input type="number" id="pmProg" min="0" max="100" value="0">
+              </div>
+              <div class="fg"><label>Tahun</label><input type="number" id="pmTahun" value="2026"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i> Tambah Proyek</button>
+          </form>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Proyek</th>
+                  <th>Lokasi & Dana</th>
+                  <th>Anggaran</th>
+                  <th>Progres</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbPembangunan"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card admin-only">
+          <div class="card-head">
+            <h2><i class="ti ti-report-money"></i> Kelola APBDes (2026)</h2>
+          </div>
+          <form onsubmit="addApbdesItem(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Tipe *</label><select id="apbTipe">
+                  <option value="pendapatan">Pendapatan</option>
+                  <option value="belanja">Belanja</option>
+                </select></div>
+              <div class="fg"><label>Nama Pos / Bidang *</label><input id="apbNama" required></div>
+              <div class="fg"><label>Anggaran (Rp)</label><input type="number" id="apbAngg" required></div>
+              <div class="fg"><label>Realisasi (Rp)</label><input type="number" id="apbReal" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i> Tambah Pos APBDes</button>
+          </form>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipe</th>
+                  <th>Uraian</th>
+                  <th>Anggaran</th>
+                  <th>Realisasi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbApbdes"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card admin-only">
+          <div class="card-head">
+            <h2><i class="ti ti-chart-donut-3"></i> Perbarui Skor IDM</h2>
+          </div>
+          <form onsubmit="saveIdm(event)">
+            <div class="form-grid">
+              <div class="fg"><label>Tahun *</label><input type="number" id="idmTahun" value="2026" required></div>
+              <div class="fg"><label>Skor IDM *</label><input type="number" step="0.0001" id="idmSkor" value="0.7025"
+                  required></div>
+              <div class="fg"><label>Status Desa *</label><select id="idmStatus">
+                  <option>Sangat Tertinggal</option>
+                  <option>Tertinggal</option>
+                  <option selected>Berkembang</option>
+                  <option>Maju</option>
+                  <option>Mandiri</option>
+                </select></div>
+              <div class="fg"><label>IKS</label><input type="number" step="0.0001" id="idmIks" value="0.7200"></div>
+              <div class="fg"><label>IKE</label><input type="number" step="0.0001" id="idmIke" value="0.6500"></div>
+              <div class="fg"><label>IKL</label><input type="number" step="0.0001" id="idmIkl" value="0.7375"></div>
+            </div>
+            <button type="submit" class="btn btn-success btn-sm"><i class="ti ti-device-floppy"></i> Simpan Data
+              IDM</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 8. GALERI, HUKUM, INFO, ARSIP -->
+      <section class="tab-section" id="sec-dokumen">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-photo"></i> Galeri Desa</h2>
+          </div>
+          <form onsubmit="addGaleri(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Judul Foto *</label><input id="glJudul" required></div>
+              <div class="fg"><label>Kategori</label><select id="glKat">
+                  <option>Kegiatan</option>
+                  <option>Potensi Desa</option>
+                  <option>Pemandangan</option>
+                </select></div>
+              <div class="fg"><label>Upload Foto *</label><input type="file" id="glFile" accept="image/*" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-upload"></i> Tambah Foto</button>
+          </form>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Judul</th>
+                  <th>Kategori</th>
+                  <th>File</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbGaleri"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-gavel"></i> Produk Hukum Desa</h2>
+          </div>
+          <form onsubmit="addHukum(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Jenis *</label><select id="hkJenis">
+                  <option>Peraturan Desa</option>
+                  <option>Peraturan Kepala Desa</option>
+                  <option>Peraturan Daerah</option>
+                  <option>Undang-Undang</option>
+                </select></div>
+              <div class="fg"><label>Nomor & Tahun *</label><input id="hkNomor" required placeholder="04 Tahun 2026">
+              </div>
+              <div class="fg"><label>Tanggal</label><input type="date" id="hkTgl"></div>
+              <div class="fg"><label>Upload PDF (Opsional)</label><input type="file" id="hkFile"
+                  accept="application/pdf"></div>
+            </div>
+            <div class="fg"><label>Tentang *</label><input id="hkTentang" required></div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i> Tambah Produk Hukum</button>
+          </form>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jenis</th>
+                  <th>Nomor</th>
+                  <th>Tentang</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbHukum"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-info-circle"></i> Info Publik (PPID)</h2>
+          </div>
+          <form onsubmit="addInfo(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Judul Dokumen *</label><input id="inJudul" required></div>
+              <div class="fg"><label>Kategori</label><input id="inKat" value="Laporan Keuangan"></div>
+              <div class="fg"><label>Tahun</label><input type="number" id="inTahun" value="2026"></div>
+              <div class="fg"><label>Upload PDF (Opsional)</label><input type="file" id="inFile"
+                  accept="application/pdf"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i> Tambah Info Publik</button>
+          </form>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Judul</th>
+                  <th>Kategori</th>
+                  <th>Tahun</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbInfo"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-archive"></i> Arsip Desa & Permohonan Akses Warga</h2>
+          </div>
+          <form onsubmit="addArsip(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label>Nama Arsip *</label><input id="arNama" required></div>
+              <div class="fg"><label>Jenis *</label><input id="arJenis" required
+                  placeholder="Arsip Tanah / Kewilayahan"></div>
+              <div class="fg"><label>Tahun</label><input type="number" id="arTahun" value="2026"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i> Tambah Arsip</button>
+          </form>
+          <h3 style="font-size:0.95rem; margin:1rem 0 0.5rem;">Permohonan Akses Arsip Masuk</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Arsip</th>
+                  <th>Pemohon & NIK</th>
+                  <th>Keperluan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbArsipReq"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. AKUN & PIN -->
+      <section class="tab-section" id="sec-akun">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-key"></i> Reset Password Layanan Mandiri Warga</h2>
+          </div>
+          <form onsubmit="resetPinWarga(event)">
+            <div class="form-grid">
+              <div class="fg"><label>NIK Warga *</label><input id="rstNik" maxlength="16" required
+                  placeholder="16 digit NIK warga"></div>
+              <div class="fg"><label>Password Baru (Kosongkan untuk reset ke 12345678)</label><input id="rstPin"
+                  maxlength="50" placeholder="Opsional (min. 6 karakter)"></div>
+            </div>
+            <button type="submit" class="btn btn-warn"><i class="ti ti-refresh"></i> Reset Password Warga</button>
+          </form>
+        </div>
+
+        <div class="card admin-only">
+          <div class="card-head">
+            <h2><i class="ti ti-user-shield"></i> Kelola Akun Admin & Operator</h2>
+          </div>
+          <form onsubmit="addUser(event)" style="margin-bottom:1rem;">
+            <div class="form-grid">
+              <div class="fg"><label for="uUser">Username *</label><input id="uUser" autocomplete="username"
+                  spellcheck="false" required></div>
+              <div class="fg"><label for="uNama">Nama Lengkap *</label><input id="uNama" autocomplete="name" required>
+              </div>
+              <div class="fg"><label for="uPass">Password (min. 5 karakter) *</label><input type="password" id="uPass"
+                  autocomplete="new-password" required minlength="5"></div>
+              <div class="fg"><label>Role</label><select id="uRole">
+                  <option value="operator">Operator</option>
+                  <option value="admin">Admin</option>
+                </select></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="ti ti-user-plus"></i> Buat Akun</button>
+          </form>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Nama</th>
+                  <th>Role</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbUsers"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-lock"></i> Ganti Password Akun Saya</h2>
+          </div>
+          <form onsubmit="changeMyPassword(event)" style="max-width:420px;">
+            <div class="fg"><label for="myOldPwd">Password Lama</label><input type="password" id="myOldPwd"
+                autocomplete="current-password" required></div>
+            <div class="fg"><label for="myNewPwd">Password Baru</label><input type="password" id="myNewPwd"
+                autocomplete="new-password" required minlength="5" oninput="renderPwdStrength(this.value)">
+              <div id="pwdStrengthBox" style="margin-top:0.45rem;display:none;">
+                <div style="height:6px;border-radius:999px;background:var(--border-color);overflow:hidden;">
+                  <div id="pwdStrengthBar" style="height:100%;width:0%;transition:width 0.2s,background 0.2s;"></div>
+                </div>
+                <div id="pwdStrengthText" style="font-size:0.74rem;margin-top:0.25rem;color:var(--text-secondary);"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success"><i class="ti ti-check"></i> Perbarui Password</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 10. PENGUMUMAN DESA -->
+      <section class="tab-section" id="sec-pengumuman">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-speakerphone"></i> Terbitkan Pengumuman Resmi Desa</h2>
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:1rem;">Pengumuman aktif otomatis muncul di panel lonceng notifikasi pada beranda website desa.</p>
+          <form onsubmit="addPengumuman(event)">
+            <div class="form-grid">
+              <div class="fg"><label for="pmgJudul">Judul Pengumuman *</label><input id="pmgJudul" required placeholder="Contoh: Jadwal Posyandu Balita Bulan Ini"></div>
+              <div class="fg"><label for="pmgPrio">Prioritas</label>
+                <select id="pmgPrio">
+                  <option value="Normal">Normal</option>
+                  <option value="Penting">Penting</option>
+                  <option value="Darurat">Darurat</option>
+                </select>
+              </div>
+              <div class="fg"><label for="pmgTautan">Tautan Halaman (opsional)</label>
+                <select id="pmgTautan">
+                  <option value="/">Beranda (/)</option>
+                  <option value="/agenda">Agenda Kegiatan (/agenda)</option>
+                  <option value="/surat">Surat Online (/surat)</option>
+                  <option value="/bansos">Cek Bansos (/bansos)</option>
+                  <option value="/bank-sampah">Bank Sampah (/bank-sampah)</option>
+                  <option value="/berita">Berita Desa (/berita)</option>
+                  <option value="/musdes">Forum Musdes (/musdes)</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg"><label for="pmgIsi">Isi Pengumuman *</label><textarea id="pmgIsi" rows="3" required placeholder="Tulis informasi penting untuk warga Desa Gunungwangi..."></textarea></div>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> Terbitkan Pengumuman</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-bell"></i> Daftar Pengumuman Desa</h2>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="loadPengumuman()"><i class="ti ti-refresh"></i> Muat Ulang</button>
+          </div>
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Daftar Pengumuman Desa">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Judul &amp; Isi</th>
+                  <th>Prioritas</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbPengumuman"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. KEAMANAN DATA (ADMIN ONLY — SECURITY COMMAND CENTER) -->
+      <section class="tab-section" id="sec-keamanan">
+        <div class="card">
+          <div class="card-head">
+            <h2><i class="ti ti-shield-lock"></i> Pusat Keamanan &amp; Forensik Data Desa</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <label class="sec-live-pill" title="Segarkan otomatis data keamanan setiap 15 detik">
+                <input type="checkbox" id="secLiveToggle" onchange="toggleSecLiveMonitor(this.checked)">
+                <span class="sec-live-dot" aria-hidden="true"></span>
+                <span>Pantau Live (15d)</span>
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="loadSecurityCenter()"><i class="ti ti-refresh"></i> Muat Ulang</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="printSecurityReport()"><i class="ti ti-printer"></i> Cetak Laporan Audit</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchSecSubTab('backup')"><i class="ti ti-download"></i> Pusat Backup</button>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="secStatsGrid" style="margin-bottom:0.25rem;">
+            <div class="stat-box"><div class="stat-ic" style="background:var(--primary-soft);color:var(--primary);"><i class="ti ti-shield-check"></i></div><div><div class="stat-val" id="secScoreVal">--%</div><div class="stat-lbl">Skor Keamanan</div><div class="stat-sub" id="secPillarsSub">11 pilar proteksi</div></div></div>
+            <div class="stat-box"><div class="stat-ic" style="background:rgba(15,118,110,0.12);color:#0f766e;"><i class="ti ti-history"></i></div><div><div class="stat-val" id="secAudit24Val">0</div><div class="stat-lbl">Log Audit (24 Jam)</div><div class="stat-sub" id="secAuditTotalSub">0 total tercatat</div></div></div>
+            <div class="stat-box"><div class="stat-ic" style="background:rgba(220,38,38,0.12);color:#dc2626;"><i class="ti ti-alert-triangle"></i></div><div><div class="stat-val" id="secFail24Val">0</div><div class="stat-lbl">Ancaman / Gagal Login</div><div class="stat-sub" id="secLockAccSub">0 akun terkunci</div></div></div>
+            <div class="stat-box"><div class="stat-ic" style="background:rgba(22,101,52,0.12);color:var(--primary);"><i class="ti ti-users"></i></div><div><div class="stat-val" id="secSessVal">0</div><div class="stat-lbl">Sesi Staf Aktif</div><div class="stat-sub" id="secIpBlockSub">0 IP diblokir</div></div></div>
+            <div class="stat-box"><div class="stat-ic" style="background:rgba(217,119,6,0.14);color:#d97706;"><i class="ti ti-trash"></i></div><div><div class="stat-val" id="secTrashVal">0</div><div class="stat-lbl">Arsip Pemulihan</div><div class="stat-sub">Siap dipulihkan (Vault)</div></div></div>
+            <div class="stat-box"><div class="stat-ic" style="background:rgba(124,58,237,0.12);color:#7c3aed;"><i class="ti ti-lock"></i></div><div><div class="stat-val" id="secLockdownVal">Normal</div><div class="stat-lbl">Mode Lockdown</div><div class="stat-sub" id="secChainShortSub">Rantai SHA-256 aktif</div></div></div>
+          </div>
+
+          <div class="sec-subtabs" role="tablist" focusgroup="tablist nomemory" aria-label="Menu Pusat Keamanan Data" id="secSubTablist">
+            <button type="button" role="tab" id="sectab-ikhtisar" data-sectab="ikhtisar" aria-selected="true" focusgroupstart onclick="switchSecSubTab('ikhtisar')">
+              <i class="ti ti-chart-bar"></i> <span>Ikhtisar &amp; Analitik</span>
+            </button>
+            <button type="button" role="tab" id="sectab-backup" data-sectab="backup" aria-selected="false" onclick="switchSecSubTab('backup')">
+              <i class="ti ti-shield-lock"></i> <span>Backup &amp; Pemulihan</span> <span class="sec-subtab-badge" id="secBadgeTrash">0</span>
+            </button>
+            <button type="button" role="tab" id="sectab-sesi" data-sectab="sesi" aria-selected="false" onclick="switchSecSubTab('sesi')">
+              <i class="ti ti-users"></i> <span>Sesi, Firewall &amp; Lockdown</span> <span class="sec-subtab-badge" id="secBadgeSess">0</span>
+            </button>
+            <button type="button" role="tab" id="sectab-audit" data-sectab="audit" aria-selected="false" onclick="switchSecSubTab('audit')">
+              <i class="ti ti-list-check"></i> <span>Jejak Audit Forensik</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 1: IKHTISAR & ANALITIK -->
+        <div role="tabpanel" id="secpanel-ikhtisar" aria-labelledby="sectab-ikhtisar">
+          <div class="sec-tabpanel-inner">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2><i class="ti ti-chart-bar"></i> Tren Aktivitas &amp; Ancaman (7 Hari)</h2>
+                  <div style="display:flex;gap:0.65rem;font-size:0.74rem;color:var(--text-secondary);">
+                    <span style="display:inline-flex;align-items:center;gap:0.3rem;"><span style="width:9px;height:9px;border-radius:2px;background:var(--primary-solid);display:inline-block;"></span> Normal</span>
+                    <span style="display:inline-flex;align-items:center;gap:0.3rem;"><span style="width:9px;height:9px;border-radius:2px;background:#dc2626;display:inline-block;"></span> Ancaman</span>
+                  </div>
+                </div>
+                <div class="sec-score-hero">
+                  <div class="sec-gauge-ring" id="secGaugeRing">
+                    <div class="sec-gauge-inner">
+                      <span class="sec-gauge-num" id="secGaugeNum">--%</span>
+                      <span class="sec-gauge-sub">Skor</span>
+                    </div>
+                  </div>
+                  <div style="flex:1;min-width:190px;">
+                    <div style="font-family:var(--font-heading);font-weight:700;font-size:0.98rem;color:var(--text-heading);" id="secGradeTitle">Menganalisis Postur Keamanan...</div>
+                    <p style="font-size:0.79rem;color:var(--text-secondary);margin:0.2rem 0 0.55rem;" id="secGradeDesc">Memeriksa 11 lapisan perlindungan data, enkripsi sesi, dan rantai hash audit.</p>
+                    <div style="font-size:0.74rem;font-family:var(--font-mono);color:var(--text-muted);" id="secMyIpLabel">IP Anda saat ini: -</div>
+                  </div>
+                </div>
+                <div class="sec-chart-bars" id="secTimelineChart" aria-label="Grafik aktivitas dan ancaman 7 hari terakhir"></div>
+                <div style="margin-top:1rem;">
+                  <div style="font-size:0.8rem;font-weight:700;color:var(--text-heading);margin-bottom:0.55rem;">Distribusi Aktivitas per Modul (7 Hari)</div>
+                  <div id="secTopModules"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2><i class="ti ti-shield-check"></i> Pemeriksaan Postur Keamanan (11 Pilar)</h2>
+                </div>
+                <div id="secChecklist" style="display:flex;flex-direction:column;gap:0.48rem;">
+                  <p style="font-size:0.84rem;color:var(--text-secondary);">Memuat status keamanan...</p>
+                </div>
+                <div style="margin-top:0.85rem;padding:0.75rem 0.9rem;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border-color);font-size:0.81rem;color:var(--text-secondary);" id="secWargaPinSummary">
+                  Memeriksa status keamanan password warga...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: BACKUP & PEMULIHAN -->
+        <div role="tabpanel" id="secpanel-backup" aria-labelledby="sectab-backup" hidden="until-found">
+          <div class="sec-tabpanel-inner">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2><i class="ti ti-shield-lock"></i> Cadangan Database Terenkripsi (AES-256-GCM)</h2>
+                </div>
+                <div style="padding:0.85rem;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border-color);margin-bottom:0.9rem;">
+                  <div id="secLastBackupInfo" style="font-size:0.79rem;color:var(--text-secondary);margin-bottom:0.65rem;">Memuat riwayat backup terakhir...</div>
+                  <label for="secEncPass" style="display:block;font-size:0.79rem;font-weight:600;color:var(--text-heading);margin-bottom:0.3rem;">Kata Sandi Enkripsi Backup (minimal 8 karakter) *</label>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.55rem;">
+                    <div class="sec-pwd-wrap">
+                      <input type="password" id="secEncPass" name="backup_passphrase" placeholder="Masukkan atau buat sandi kuat..." autocomplete="new-password" minlength="8" style="padding:0.45rem 0.68rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-heading);font-size:0.82rem;">
+                      <button type="button" class="sec-icon-btn" aria-pressed="false" aria-label="Tampilkan kata sandi enkripsi" onclick="togglePwdVisibility('secEncPass', this)" title="Tampilkan / Sembunyikan"><i class="ti ti-eye"></i></button>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="generateStrongBackupKey()" title="Buat kata sandi acak kriptografi"><i class="ti ti-sparkles"></i> Buat Sandi</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="copyBackupKey()" title="Salin kata sandi"><i class="ti ti-files"></i> Salin</button>
+                  </div>
+                  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="downloadEncryptedBackup()"><i class="ti ti-lock"></i> Unduh Terenkripsi (.desa.enc.json)</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="downloadVerifiedBackup()"><i class="ti ti-download"></i> Unduh JSON Standar (SHA-256)</button>
+                  </div>
+                </div>
+                <p style="font-size:0.76rem;color:var(--text-secondary);margin:0;">Enkripsi <strong>AES-256-GCM</strong> dengan <code>scrypt</code> menjaga kerahasiaan NIK &amp; KK warga sesuai UU Perlindungan Data Pribadi meskipun file cadangan disimpan di media eksternal/cloud.</p>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2><i class="ti ti-circle-check"></i> Verifikasi Integritas &amp; Pulihkan dari File Backup</h2>
+                </div>
+                <div class="sec-dropzone" id="secDropzone" onclick="document.getElementById('secBackupFile').click()"
+                  ondragover="event.preventDefault();this.classList.add('is-dragover')"
+                  ondragleave="this.classList.remove('is-dragover')"
+                  ondrop="handleBackupDrop(event)">
+                  <i class="ti ti-file-text" style="font-size:1.55rem;color:var(--primary);"></i>
+                  <div style="font-weight:700;font-size:0.85rem;color:var(--text-heading);margin-top:0.25rem;">Klik atau Seret File Backup ke Sini</div>
+                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:0.15rem;">Mendukung <code>.json</code> (SHA-256) maupun <code>.desa.enc.json</code> (AES-256-GCM)</div>
+                  <input type="file" id="secBackupFile" accept=".json,application/json" onchange="handleBackupFileSelected(this)" style="display:none;">
+                </div>
+
+                <div id="secDecryptPrompt" style="display:none;margin-top:0.65rem;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+                  <label for="secDecPass" class="inclusively-hidden">Kata sandi dekripsi file backup</label>
+                  <div class="sec-pwd-wrap">
+                    <input type="password" id="secDecPass" autocomplete="current-password" placeholder="Masukkan kata sandi file terenkripsi..." style="padding:0.44rem 0.65rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-heading);font-size:0.82rem;">
+                    <button type="button" class="sec-icon-btn" aria-pressed="false" aria-label="Tampilkan kata sandi dekripsi" onclick="togglePwdVisibility('secDecPass', this)"><i class="ti ti-eye"></i></button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="runEncryptedVerify()"><i class="ti ti-key"></i> Verifikasi &amp; Dekripsi</button>
+                </div>
+
+                <div id="secVerifyResult" style="margin-top:0.65rem;font-size:0.8rem;display:none;"></div>
+
+                <div id="secRestoreFromBackupBox" style="display:none;margin-top:0.75rem;padding:0.75rem;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border-color);">
+                  <label for="secRestoreTblSelect" style="display:block;font-size:0.79rem;font-weight:700;color:var(--text-heading);margin-bottom:0.35rem;">Pemulihan Aman (Non-Destruktif / INSERT IGNORE)</label>
+                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    <select id="secRestoreTblSelect" style="flex:1;min-width:180px;padding:0.42rem 0.65rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-heading);font-size:0.81rem;"></select>
+                    <button type="button" class="btn btn-success btn-sm" onclick="restoreFromVerifiedBackup()"><i class="ti ti-refresh"></i> Pulihkan Data Hilang</button>
+                  </div>
+                  <p style="font-size:0.73rem;color:var(--text-secondary);margin:0.35rem 0 0;">Hanya mengembalikan baris yang terhapus/hilang tanpa menimpa data aktif yang sedang berjalan.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Arsip Pemulihan Data Terhapus (Recycle Bin) -->
+            <div class="card">
+              <div class="card-head">
+                <h2><i class="ti ti-history"></i> Arsip Pemulihan Data Terhapus (Recycle Bin)</h2>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="loadSecurityTrash()"><i class="ti ti-refresh"></i> Muat Ulang</button>
+              </div>
+              <p style="font-size:0.82rem;color:var(--text-secondary);margin:0 0 0.85rem;">Setiap baris yang dihapus Admin otomatis disalin ke sini sebelum dihapus. Klik <strong>Detail</strong> untuk memeriksa seluruh kolom sebelum memulihkan.</p>
+              <div class="tbl-wrap" tabindex="0" role="region" aria-label="Arsip Pemulihan Data Terhapus">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Waktu Hapus</th>
+                      <th>Modul</th>
+                      <th>Ringkasan Data</th>
+                      <th>Dihapus Oleh</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbSecTrash"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: SESI, FIREWALL & LOCKDOWN -->
+        <div role="tabpanel" id="secpanel-sesi" aria-labelledby="sectab-sesi" hidden="until-found">
+          <div class="sec-tabpanel-inner">
+            <div class="grid-2">
+              <div class="card" id="secLockdownCard">
+                <div class="card-head">
+                  <h2><i class="ti ti-alert-triangle"></i> Mode Kunci Darurat (Read-Only Lockdown)</h2>
+                  <span class="badge b-green" id="secLockdownBadge">Operasi Normal</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--text-secondary);margin:0 0 0.85rem;">Saat diaktifkan, seluruh aksi tambah, ubah, dan hapus dari Operator maupun publik dibekukan seketika (`503`). Administrator Utama tetap memegang kendali penuh untuk investigasi.</p>
+                <button type="button" class="btn btn-danger btn-sm" id="btnToggleLockdown" onclick="toggleEmergencyLockdown()"><i class="ti ti-lock"></i> Aktifkan Mode Kunci Darurat</button>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2><i class="ti ti-clock"></i> Kunci Otomatis Sesi Tidak Aktif (Idle Guard)</h2>
+                </div>
+                <p style="font-size:0.81rem;color:var(--text-secondary);margin:0 0 0.75rem;">Menampilkan peringatan hitung mundur 60 detik lalu mengunci sesi secara otomatis apabila komputer kantor desa ditinggalkan tanpa aktivitas.</p>
+                <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                  <label for="secIdleSelect" class="inclusively-hidden">Durasi kunci otomatis sesi idle</label>
+                  <select id="secIdleSelect" onchange="changeIdleTimeout(this.value)" style="padding:0.45rem 0.7rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-page);color:var(--text-heading);font-size:0.83rem;">
+                    <option value="15">15 Menit (Ketat)</option>
+                    <option value="30">30 Menit (Standar)</option>
+                    <option value="60">60 Menit</option>
+                    <option value="0">Nonaktif</option>
+                  </select>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="window.DesaUI.lockSessionNow('manual')"><i class="ti ti-logout"></i> Kunci Sesi Sekarang</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2><i class="ti ti-users"></i> Sesi Login Staf Aktif &amp; Kontrol Perangkat</h2>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="loadSecuritySessions()"><i class="ti ti-refresh"></i> Muat Ulang</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="revokeAllOtherSessions()"><i class="ti ti-logout"></i> Paksa Keluar Semua Sesi Lain</button>
+                </div>
+              </div>
+              <div class="tbl-wrap" tabindex="0" role="region" aria-label="Sesi Login Staf Aktif">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Akun &amp; Role</th>
+                      <th>Alamat IP</th>
+                      <th>Perangkat &amp; Browser</th>
+                      <th>Login</th>
+                      <th>Aktivitas Terakhir</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbSecSessions"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2><i class="ti ti-shield-lock"></i> Firewall Blokir IP (IP Blocklist)</h2>
+                </div>
+                <form onsubmit="addBlockedIp(event)" style="margin-bottom:0.9rem;" aria-label="Form blokir alamat IP">
+                  <div class="form-grid security-form">
+                    <div class="fg"><label for="blkIp">Alamat IP *</label><input id="blkIp" name="ip_address" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Contoh: 203.0.113.45"></div>
+                    <div class="fg"><label for="blkAlasan">Alasan Blokir</label><input id="blkAlasan" name="alasan" placeholder="Contoh: Brute-force login"></div>
+                    <div class="fg"><label for="blkDurasi">Durasi</label>
+                      <select id="blkDurasi" name="duration_hours">
+                        <option value="24">24 Jam</option>
+                        <option value="168">7 Hari</option>
+                        <option value="0">Permanen</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-danger btn-sm"><i class="ti ti-lock"></i> Blokir Alamat IP</button>
+                </form>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead><tr><th>Alamat IP</th><th>Alasan</th><th>Berakhir</th><th>Aksi</th></tr></thead>
+                    <tbody id="tbSecBlockedIps"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2><i class="ti ti-key"></i> Akun Terkunci (Anti Brute-Force)</h2>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="loadAccessControls()"><i class="ti ti-refresh"></i> Muat Ulang</button>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-secondary);margin:0 0 0.75rem;">Akun yang salah memasukkan password 5 kali berturut-turut dikunci otomatis selama 15 menit.</p>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead><tr><th>Username / NIK</th><th>Gagal</th><th>Terkunci Sampai</th><th>Aksi</th></tr></thead>
+                    <tbody id="tbSecLockedAcc"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: JEJAK AUDIT FORENSIK (SHA-256 HASH CHAIN) -->
+        <div role="tabpanel" id="secpanel-audit" aria-labelledby="sectab-audit" hidden="until-found">
+          <div class="sec-tabpanel-inner">
+            <div class="card" style="margin-bottom:1rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem;color:var(--text-heading);display:flex;align-items:center;gap:0.45rem;">
+                    <i class="ti ti-shield-check" style="color:var(--primary);"></i> Rantai Integritas Kriptografi Log Audit (SHA-256 Hash Chain)
+                  </div>
+                  <div id="secAuditChainStatus" style="font-size:0.79rem;color:var(--text-secondary);margin-top:0.2rem;">Setiap baris log ditautkan ke hash baris sebelumnya sehingga manipulasi langsung di database dapat terdeteksi secara matematis.</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="verifyAuditChainNow()"><i class="ti ti-shield-check"></i> Verifikasi Rantai Hash Sekarang</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2><i class="ti ti-list-check"></i> Log Audit Keamanan &amp; Aktivitas Data</h2>
+                <search aria-label="Filter dan pencarian log audit" style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+                  <label for="filterAuditAksi" class="inclusively-hidden">Filter jenis aksi audit</label>
+                  <select id="filterAuditAksi" onchange="loadSecurityAudit()" style="padding:0.42rem 0.65rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-page);color:var(--text-heading);font-size:0.82rem;">
+                    <option value="">Semua Aksi</option>
+                    <option value="LOGIN_OK">Login Berhasil</option>
+                    <option value="LOGIN_FAIL">Login Gagal</option>
+                    <option value="ACCOUNT_LOCKED">Akun Terkunci</option>
+                    <option value="CSRF_BLOCKED">Serangan CSRF Diblokir</option>
+                    <option value="IP_BLOCKED">Akses IP Diblokir</option>
+                    <option value="MALICIOUS_UPLOAD">Upload Berbahaya Ditolak</option>
+                    <option value="LOCKDOWN_ON">Lockdown Aktif</option>
+                    <option value="SESSION_REVOKE">Sesi Dicabut</option>
+                    <option value="AUDIT_VERIFY">Verifikasi Rantai Audit</option>
+                    <option value="RESTORE_BACKUP">Restore File Backup</option>
+                    <option value="CREATE">Tambah Data</option>
+                    <option value="UPDATE">Ubah Data</option>
+                    <option value="DELETE">Hapus Data</option>
+                    <option value="EXPORT">Ekspor Data</option>
+                    <option value="BACKUP">Backup JSON</option>
+                    <option value="BACKUP_ENCRYPTED">Backup Terenkripsi</option>
+                    <option value="RESTORE">Pulihkan Recycle Bin</option>
+                    <option value="PASSWORD_CHANGE">Ubah Password</option>
+                    <option value="ACCESS_DENIED">Akses Ditolak</option>
+                  </select>
+                  <label for="filterAuditSearch" class="inclusively-hidden">Cari log audit</label>
+                  <input type="search" id="filterAuditSearch" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Cari pelaku, modul, IP, hash..." oninput="loadSecurityAudit()" style="padding:0.42rem 0.68rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-page);color:var(--text-heading);font-size:0.82rem;min-width:200px;">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="exportAuditCsv()"><i class="ti ti-download"></i> Export CSV</button>
+                </search>
+              </div>
+              <div class="tbl-wrap" tabindex="0" role="region" aria-label="Log Audit Keamanan">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Waktu</th>
+                      <th>Pelaku</th>
+                      <th>Aksi</th>
+                      <th>Modul</th>
+                      <th>Detail &amp; Segel Hash</th>
+                      <th>IP</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbSecAudit"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL INSPEKSI SNAPSHOT ARSIP PEMULIHAN -->
+  <dialog class="desa-dialog" id="modalTrashDetail" closedby="any" aria-labelledby="modalTrashDetailTitle">
+    <div class="desa-dialog-inner">
+      <div class="modal-head">
+        <h3 id="modalTrashDetailTitle"><i class="ti ti-eye"></i> Detail Snapshot Data Terhapus</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeM('modalTrashDetail')" aria-label="Tutup dialog"><i class="ti ti-x"></i></button>
+      </div>
+      <div id="trashDetailMeta" style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.75rem;"></div>
+      <div style="max-height:360px;overflow-y:auto;border:1px solid var(--border-color);border-radius:var(--radius-sm);">
+        <table class="sec-kv-table">
+          <tbody id="trashDetailFields"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1rem;">
+        <button type="button" class="btn btn-ghost" onclick="closeM('modalTrashDetail')">Tutup</button>
+        <button type="button" class="btn btn-success" id="btnModalRestoreSnap" style="display:none;"><i class="ti ti-refresh"></i> Pulihkan Data Ini</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL PROSES SURAT -->
+  <dialog class="desa-dialog" id="modalSurat" closedby="any" aria-labelledby="modalSuratTitle">
+    <div class="desa-dialog-inner">
+      <div class="modal-head">
+        <h3 id="modalSuratTitle"><i class="ti ti-mail-cog"></i> Proses Permohonan Surat</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeM('modalSurat')" aria-label="Tutup dialog"><i class="ti ti-x"></i></button>
+      </div>
+      <form onsubmit="saveSuratStatus(event)">
+        <input type="hidden" id="msId">
+        <div class="fg"><label for="msStatus">Status</label><select id="msStatus">
+            <option>Menunggu</option>
+            <option>Diproses</option>
+            <option>Selesai</option>
+            <option>Ditolak</option>
+          </select></div>
+        <div class="fg">
+          <label for="msNomor">Nomor Surat Resmi</label>
+          <div class="input-with-action">
+            <input id="msNomor" placeholder="Contoh: 470 / 012 / Ds.GW / XI / 2026">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="autoGenNomorSurat()" title="Buat nomor surat otomatis"><i class="ti ti-sparkles"></i> Auto Nomor</button>
+          </div>
+        </div>
+        <div class="fg"><label for="msCatatan">Catatan Admin / Keterangan</label><textarea id="msCatatan" rows="3"></textarea></div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" class="btn btn-ghost" onclick="closeM('modalSurat')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL BALAS PENGADUAN -->
+  <dialog class="desa-dialog" id="modalPgd" closedby="any" aria-labelledby="modalPgdTitle">
+    <div class="desa-dialog-inner">
+      <div class="modal-head">
+        <h3 id="modalPgdTitle"><i class="ti ti-message-reply"></i> Tanggapi Pengaduan</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeM('modalPgd')" aria-label="Tutup dialog"><i class="ti ti-x"></i></button>
+      </div>
+      <form onsubmit="savePgdStatus(event)">
+        <input type="hidden" id="mpId">
+        <div class="fg"><label for="mpStatus">Status Penanganan</label><select id="mpStatus">
+            <option>Dikirim</option>
+            <option>Diproses</option>
+            <option>Selesai</option>
+            <option>Ditolak</option>
+          </select></div>
+        <div class="fg"><label for="mpBalasan">Balasan Resmi Pemerintah Desa</label><textarea id="mpBalasan" rows="4"
+            placeholder="Tulis tindak lanjut atau tanggapan resmi..."></textarea></div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" class="btn btn-ghost" onclick="closeM('modalPgd')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Tanggapan</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL EDIT UMKM -->
+  <dialog class="desa-dialog" id="modalLapak" closedby="any" aria-labelledby="modalLapakTitle">
+    <div class="desa-dialog-inner">
+      <div class="modal-head">
+        <h3 id="modalLapakTitle"><i class="ti ti-edit"></i> Edit UMKM</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeM('modalLapak')" aria-label="Tutup dialog"><i class="ti ti-x"></i></button>
+      </div>
+      <form onsubmit="saveLapakEdit(event)">
+        <input type="hidden" id="elId">
+        <div class="fg"><label for="elPemilik">Nama Pemilik *</label><input id="elPemilik" required></div>
+        <div class="fg"><label for="elJenis">Jenis Usaha *</label><input id="elJenis" required></div>
+        <div class="fg"><label for="elNik">NIK</label><input id="elNik"></div>
+        <div class="fg"><label for="elNib">No. NIB</label><input id="elNib"></div>
+        <div class="fg"><label for="elHalal">Sertifikat Halal</label><input id="elHalal"></div>
+        <div class="fg"><label for="elPirt">PIRT</label><input id="elPirt"></div>
+        <div class="fg"><label for="elLokasi">Koordinat lokasi usaha</label><input id="elLokasi" placeholder="Lintang, bujur">
+          <details ontoggle="toggleLapakMap(this, 'elLokasi')"><summary>Pilih titik di peta</summary></details>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" class="btn btn-ghost" onclick="closeM('modalLapak')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    let currentUser = null;
+    let isAdmin = false;
+    let suratCache = [], pgdCache = [], lapakCache = [], bansosCache = [];
+
+    const esc = s => {
+      if (s === null || s === undefined) return '';
+      const d = document.createElement('div');
+      d.textContent = String(s);
+      return d.innerHTML;
+    };
+    const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const openM = id => window.DesaUI ? window.DesaUI.openDialog(id) : document.getElementById(id)?.showModal?.();
+    const closeM = id => window.DesaUI ? window.DesaUI.closeDialog(id) : document.getElementById(id)?.close?.();
+    const notify = (resOrMsg, type) => {
+      const msg = typeof resOrMsg === 'string' ? resOrMsg : (resOrMsg?.message || 'Selesai diproses.');
+      const t = type || (typeof resOrMsg === 'object' && resOrMsg?.status === 'error' ? 'error' : 'success');
+      if (window.DesaUI && window.DesaUI.toast) window.DesaUI.toast(msg, t);
+      else alert(msg);
+    };
+
+    async function api(url, method = 'GET', body = null) {
+      const opts = { method, headers: {} };
+      if (body && !(body instanceof FormData)) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      } else if (body instanceof FormData) {
+        opts.body = body;
+      }
+      const res = await fetch(url, opts);
+      return res.json();
+    }
+
+    function toggleAdminMenu(button) {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    }
+
+    function openSec(name) {
+      document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === name));
+      const active = document.querySelector('.side-btn.active');
+      const toggle = document.getElementById('sectionToggle');
+      if (active) {
+        const label = Array.from(active.childNodes).filter(node => node.nodeType === Node.TEXT_NODE)
+          .map(node => node.textContent.trim()).join(' ').replace(/\s+/g, ' ').trim();
+        document.getElementById('currentSection').textContent = label;
+      }
+      if (document.getElementById('adminSections').contains(document.activeElement) && toggle.offsetWidth) toggle.focus();
+      toggle.setAttribute('aria-expanded', 'false');
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + name));
+      if (name === 'surat') loadSurat();
+      if (name === 'pengaduan') loadPengaduan();
+      if (name === 'bansos') { loadBansosPrograms(); loadBansosPenerima(); }
+      if (name === 'bumdes') loadBumdes();
+      if (name === 'lapak') loadLapak();
+      if (name === 'keuangan') { loadAgenda(); loadPembangunan(); loadApbdes(); }
+      if (name === 'dokumen') { loadGaleri(); loadHukum(); loadInfo(); loadArsipReqs(); }
+      if (name === 'pengumuman') loadPengumuman();
+      if (name === 'akun' && isAdmin) loadUsers();
+      if (name === 'keamanan' && isAdmin) loadSecurityCenter();
+    }
+
+    async function init() {
+      const auth = await api('/api/auth/status');
+      if (!auth.loggedIn || !auth.user || (auth.user.role !== 'admin' && auth.user.role !== 'operator')) {
+        window.location.href = '/admin/login';
+        return;
+      }
+      currentUser = auth.user;
+      isAdmin = currentUser.role === 'admin';
+      document.getElementById('userBadge').textContent = `${currentUser.nama} (${currentUser.role})`;
+
+      const headingEl = document.getElementById('welcomeHeading');
+      if (headingEl) headingEl.textContent = `Selamat Datang, ${currentUser.nama}`;
+      const dateEl = document.getElementById('welcomeDate');
+      if (dateEl) {
+        const todayStr = new Intl.DateTimeFormat('id-ID', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date());
+        dateEl.textContent = `${todayStr} · Masuk sebagai ${currentUser.role === 'admin' ? 'Administrator Utama' : 'Operator Desa'}`;
+      }
+
+      if (isAdmin) {
+        document.querySelectorAll('.admin-only').forEach(el => {
+          if (el.classList.contains('side-btn') || el.classList.contains('module-card')) {
+            el.style.display = 'flex';
+          } else if (el.tagName === 'BUTTON' || el.tagName === 'A') {
+            el.style.display = 'inline-flex';
+          } else {
+            el.style.display = 'block';
+          }
+        });
+        api('/api/security/overview').then(r => {
+          if (r.status === 'success' && r.data && r.data.emergency_lockdown) {
+            const b = document.getElementById('lockdownAlertBanner');
+            if (b) b.style.display = 'flex';
+          }
+        }).catch(() => {});
+      }
+      loadSummary();
+    }
+
+    async function loadSummary() {
+      const res = await api('/api/admin/summary').catch(() => ({ status: 'error' }));
+      if (res.status !== 'success' || !res.data) return;
+
+      const d = res.data;
+      const pSurat = document.getElementById('pillSurat');
+      if (pSurat) {
+        pSurat.style.display = d.surat_menunggu > 0 ? 'inline' : 'none';
+        pSurat.textContent = d.surat_menunggu;
+      }
+      const pPgd = document.getElementById('pillPgd');
+      if (pPgd) {
+        pPgd.style.display = d.pengaduan_baru > 0 ? 'inline' : 'none';
+        pPgd.textContent = d.pengaduan_baru;
+      }
+
+      const cards = [
+        { label: 'Surat Menunggu', val: d.surat_menunggu || 0, sub: `${d.total_surat || 0} total permohonan`, bg: 'rgba(15,118,110,0.12)', fg: '#0f766e', ic: 'ti-mail', action: "openSec('surat')" },
+        { label: 'Pengaduan Baru', val: d.pengaduan_baru || 0, sub: `${d.total_pengaduan || 0} total laporan`, bg: 'rgba(220,38,38,0.12)', fg: '#dc2626', ic: 'ti-message-report', action: "openSec('pengaduan')" },
+        { label: 'Total Penduduk', val: Number(d.total_penduduk || 0).toLocaleString('id-ID'), sub: 'Database SIAK Desa', bg: 'rgba(22,101,52,0.12)', fg: 'var(--primary)', ic: 'ti-users', action: "window.location.href='/admin-penduduk'" },
+        { label: 'Penerima Bansos', val: Number(d.total_bansos_penerima || 0).toLocaleString('id-ID'), sub: 'Data penerima terdaftar', bg: 'rgba(5,150,105,0.12)', fg: '#059669', ic: 'ti-heart-handshake', action: "openSec('bansos')" },
+        { label: 'UMKM Terdaftar', val: Number(d.total_umkm || 0).toLocaleString('id-ID'), sub: 'Unit usaha warga desa', bg: 'rgba(217,119,6,0.12)', fg: '#d97706', ic: 'ti-building-store', action: "openSec('lapak')" },
+        { label: 'Permohonan Arsip', val: d.arsip_menunggu || 0, sub: `${d.total_berita || 0} berita terpublikasi`, bg: 'rgba(124,58,237,0.12)', fg: '#7c3aed', ic: 'ti-archive', action: "openSec('dokumen')" }
+      ];
+      document.getElementById('summaryCards').innerHTML = cards.map(c => `
+        <button type="button" class="stat-box" onclick="${c.action}">
+          <div class="stat-ic" style="background:${c.bg};color:${c.fg};"><i class="ti ${c.ic}"></i></div>
+          <div>
+            <div class="stat-val">${c.val}</div>
+            <div class="stat-lbl">${c.label}</div>
+            <div class="stat-sub">${c.sub}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // === SURAT ===
+    function getFilteredSurat() {
+      const q = (document.getElementById('filterSuratSearch')?.value || '').toLowerCase().trim();
+      const st = document.getElementById('filterSuratStatus')?.value || '';
+      return suratCache.filter(s => {
+        if (st && s.status !== st) return false;
+        if (!q) return true;
+        return `${s.id || ''} ${s.jenis || ''} ${s.pemohon || ''} ${s.nik || ''} ${s.keperluan || ''} ${s.nomor_surat || ''}`.toLowerCase().includes(q);
+      });
+    }
+    function renderSuratTable() {
+      const rows = getFilteredSurat();
+      document.getElementById('tbSurat').innerHTML = rows.map(s => {
+        const bc = s.status === 'Selesai' ? 'b-green' : s.status === 'Diproses' ? 'b-amber' : s.status === 'Ditolak' ? 'b-red' : 'b-blue';
+        return `<tr>
+          <td style="font-family:monospace;">${esc(s.id)}</td>
+          <td><strong>${esc(s.jenis)}</strong><div style="font-size:0.75rem;color:var(--text-secondary)">${esc(s.tanggal)}</div></td>
+          <td>${esc(s.pemohon)}<div style="font-size:0.75rem;font-family:monospace">${esc(s.nik)}</div></td>
+          <td>${esc(s.keperluan || '-')}</td>
+          <td>${esc(s.nomor_surat || '-')}</td>
+          <td><span class="badge ${bc}">${esc(s.status)}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-warn btn-sm" onclick="openSuratModal('${esc(s.id)}')"><i class="ti ti-edit"></i> Proses</button>
+            <a href="/cetak-surat?id=${encodeURIComponent(s.id)}" target="_blank" class="btn btn-primary btn-sm" title="Cetak Surat"><i class="ti ti-printer"></i></a>
+            ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delSurat('${esc(s.id)}')" title="Hapus"><i class="ti ti-trash"></i></button>` : ''}
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="7" style="text-align:center;">Tidak ada permohonan surat yang cocok.</td></tr>';
+    }
+    async function loadSurat() {
+      loadRatingSummary();
+      const res = await api('/api/surat');
+      suratCache = res.data || [];
+      renderSuratTable();
+    }
+    async function loadRatingSummary() {
+      const body = document.getElementById('ratingSummary');
+      try {
+        const res = await api('/api/admin/penilaian-surat');
+        if (res.status !== 'success') throw new Error();
+        body.innerHTML = res.data.map(row => `<tr><td>${esc(row.jenis)}</td><td>${Number(row.jumlah)}</td>
+          <td>${Number(row.rata).toLocaleString('id-ID', {maximumFractionDigits: 2})}</td></tr>`).join('')
+          || '<tr><td colspan="3">Belum ada penilaian untuk surat yang selesai.</td></tr>';
+      } catch {
+        body.innerHTML = '<tr><td colspan="3">Rekap gagal dimuat. Gunakan Muat Ulang untuk mencoba lagi.</td></tr>';
+      }
+    }
+    function exportSuratCsv() {
+      const rows = getFilteredSurat();
+      window.DesaUI.exportCSV(
+        `permohonan-surat-${new Date().toISOString().split('T')[0]}.csv`,
+        ['No Resi', 'Tanggal', 'Jenis Surat', 'Pemohon', 'NIK', 'Keperluan', 'Nomor Surat', 'Status'],
+        rows.map(s => [s.id, s.tanggal, s.jenis, s.pemohon, s.nik, s.keperluan || '', s.nomor_surat || '', s.status])
+      );
+    }
+    function autoGenNomorSurat() {
+      const id = document.getElementById('msId').value;
+      const s = suratCache.find(x => x.id === id);
+      const jenis = (s?.jenis || '').toLowerCase();
+      let kode = '470';
+      if (jenis.includes('tidak mampu') || jenis.includes('sktm')) kode = '401';
+      else if (jenis.includes('usaha') || jenis.includes('sku')) kode = '503';
+      else if (jenis.includes('pengantar')) kode = '474';
+      else if (jenis.includes('lahir')) kode = '472.11';
+      else if (jenis.includes('kematian') || jenis.includes('mati')) kode = '472.12';
+      else if (jenis.includes('pindah')) kode = '475';
+      const now = new Date();
+      const romawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][now.getMonth()];
+      const numMatch = String(id || '').match(/(\d+)$/);
+      const seq = String(numMatch ? parseInt(numMatch[1], 10) : (suratCache.length + 1)).padStart(3, '0');
+      document.getElementById('msNomor').value = `${kode} / ${seq} / Ds.GW / ${romawi} / ${now.getFullYear()}`;
+    }
+    function openSuratModal(id) {
+      const s = suratCache.find(x => x.id === id); if (!s) return;
+      document.getElementById('msId').value = s.id;
+      document.getElementById('msStatus').value = s.status;
+      document.getElementById('msNomor').value = s.nomor_surat || '';
+      document.getElementById('msCatatan').value = s.catatan_admin || '';
+      openM('modalSurat');
+    }
+    async function saveSuratStatus(e) {
+      e.preventDefault();
+      const id = document.getElementById('msId').value;
+      const statusVal = document.getElementById('msStatus').value;
+      const ok = await window.DesaUI.confirmUpdate(
+        `Status permohonan surat ini akan diperbarui menjadi "${statusVal}".`,
+        `Permohonan Surat ${id}`
+      );
+      if (!ok) return;
+      const res = await api(`/api/surat/${encodeURIComponent(id)}`, 'PUT', {
+        status: statusVal,
+        nomor_surat: document.getElementById('msNomor').value,
+        catatan_admin: document.getElementById('msCatatan').value
+      });
+      closeM('modalSurat'); notify(res); loadSurat(); loadSummary();
+    }
+    async function delSurat(id) {
+      const ok = await window.DesaUI.confirmDelete(
+        'Permohonan surat ini akan dihapus secara permanen dari sistem.',
+        `Permohonan Surat ${id}`
+      );
+      if (!ok) return;
+      const res = await api(`/api/surat/${encodeURIComponent(id)}`, 'DELETE');
+      notify(res); loadSurat(); loadSummary();
+    }
+
+    // === PENGADUAN ===
+    function getFilteredPgd() {
+      const q = (document.getElementById('filterPgdSearch')?.value || '').toLowerCase().trim();
+      const st = document.getElementById('filterPgdStatus')?.value || '';
+      return pgdCache.filter(p => {
+        if (st && p.status !== st) return false;
+        if (!q) return true;
+        return `${p.id || ''} ${p.nama || ''} ${p.kategori || ''} ${p.subjek || ''} ${p.isi || ''}`.toLowerCase().includes(q);
+      });
+    }
+    function renderPengaduanTable() {
+      const rows = getFilteredPgd();
+      document.getElementById('tbPengaduan').innerHTML = rows.map(p => {
+        const bc = p.status === 'Selesai' ? 'b-green' : p.status === 'Diproses' ? 'b-amber' : p.status === 'Ditolak' ? 'b-red' : 'b-blue';
+        return `<tr>
+          <td style="font-family:monospace;">${esc(p.id)}<div style="font-size:0.75rem">${esc(p.tanggal)}</div></td>
+          <td><strong>${esc(p.nama)}</strong><div style="font-size:0.75rem">${esc(p.kategori)}</div></td>
+          <td><strong>${esc(p.subjek)}</strong><div style="font-size:0.78rem;color:var(--text-secondary)">${esc(p.isi)}</div></td>
+          <td>${esc(p.balasan || '-')}</td>
+          <td><span class="badge ${bc}">${esc(p.status)}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-primary btn-sm" onclick="openPgdModal('${esc(p.id)}')"><i class="ti ti-message-reply"></i> Tanggapi</button>
+            ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delPgd('${esc(p.id)}')" title="Hapus"><i class="ti ti-trash"></i></button>` : ''}
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" style="text-align:center;">Tidak ada pengaduan yang cocok.</td></tr>';
+    }
+    async function loadPengaduan() {
+      const res = await api('/api/pengaduan');
+      pgdCache = res.data || [];
+      renderPengaduanTable();
+    }
+    function exportPgdCsv() {
+      const rows = getFilteredPgd();
+      window.DesaUI.exportCSV(
+        `pengaduan-warga-${new Date().toISOString().split('T')[0]}.csv`,
+        ['No Tiket', 'Tanggal', 'Pelapor', 'Kategori', 'Subjek', 'Isi', 'Balasan Desa', 'Status'],
+        rows.map(p => [p.id, p.tanggal, p.nama, p.kategori, p.subjek, p.isi, p.balasan || '', p.status])
+      );
+    }
+    function openPgdModal(id) {
+      const p = pgdCache.find(x => x.id === id); if (!p) return;
+      document.getElementById('mpId').value = p.id;
+      document.getElementById('mpStatus').value = p.status;
+      document.getElementById('mpBalasan').value = p.balasan || '';
+      openM('modalPgd');
+    }
+    async function savePgdStatus(e) {
+      e.preventDefault();
+      const id = document.getElementById('mpId').value;
+      const statusVal = document.getElementById('mpStatus').value;
+      const ok = await window.DesaUI.confirmUpdate(
+        `Status dan tanggapan pengaduan ini akan diperbarui menjadi "${statusVal}".`,
+        `Pengaduan ${id}`
+      );
+      if (!ok) return;
+      const res = await api(`/api/pengaduan/${encodeURIComponent(id)}`, 'PUT', {
+        status: statusVal,
+        balasan: document.getElementById('mpBalasan').value
+      });
+      closeM('modalPgd'); notify(res); loadPengaduan(); loadSummary();
+    }
+    async function delPgd(id) {
+      const ok = await window.DesaUI.confirmDelete(
+        'Laporan pengaduan warga ini akan dihapus secara permanen.',
+        `Pengaduan ${id}`
+      );
+      if (!ok) return;
+      const res = await api(`/api/pengaduan/${encodeURIComponent(id)}`, 'DELETE');
+      notify(res); loadPengaduan(); loadSummary();
+    }
+
+    // === BANSOS ===
+    async function loadBansosPrograms() {
+      const res = await api('/api/bansos/programs');
+      const progs = res.data || [];
+      const opts = progs.map(p => `<option value="${p.id}">${esc(p.singkatan || p.nama_program)}</option>`).join('');
+      document.getElementById('bnsProg').innerHTML = opts;
+      const cur = document.getElementById('filterBnsProg').value;
+      document.getElementById('filterBnsProg').innerHTML = '<option value="">Semua Program</option>' + opts;
+      if (cur) document.getElementById('filterBnsProg').value = cur;
+    }
+    async function loadBansosPenerima() {
+      const pid = document.getElementById('filterBnsProg').value;
+      const q = document.getElementById('filterBnsSearch').value;
+      const res = await api(`/api/bansos/penerima?program_id=${encodeURIComponent(pid)}&search=${encodeURIComponent(q)}`);
+      bansosCache = res.data || [];
+      document.getElementById('tbBansos').innerHTML = bansosCache.map(b => `
+        <tr>
+          <td><span class="badge b-blue">${esc(b.singkatan)}</span></td>
+          <td><strong>${esc(b.nama)}</strong><div style="font-size:0.75rem;font-family:monospace">${esc(b.nik)}</div></td>
+          <td>${esc(b.alamat || '-')} (RT ${esc(b.rt || '-')}/RW ${esc(b.rw || '-')})</td>
+          <td><span class="badge ${b.status_penyaluran === 'Sudah Disalurkan' ? 'b-green' : 'b-amber'}">${esc(b.status_penyaluran)}</span></td>
+          <td>
+            ${isAdmin ? `
+              <button class="btn btn-success btn-sm" onclick="toggleSalur(${b.id}, '${b.status_penyaluran === 'Sudah Disalurkan' ? 'Belum Disalurkan' : 'Sudah Disalurkan'}')">
+                ${b.status_penyaluran === 'Sudah Disalurkan' ? 'Batalkan Salur' : 'Tandai Salur'}
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="delBansos(${b.id})"><i class="ti ti-trash"></i></button>
+            ` : '-'}
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="text-align:center;">Tidak ada data.</td></tr>';
+    }
+    function exportBansosCsv() {
+      window.DesaUI.exportCSV(
+        `penerima-bansos-${new Date().toISOString().split('T')[0]}.csv`,
+        ['Program', 'Nama', 'NIK', 'Alamat', 'RT', 'RW', 'Periode', 'Status Penyaluran'],
+        bansosCache.map(b => [b.singkatan || b.nama_program, b.nama, b.nik, b.alamat || '', b.rt || '', b.rw || '', b.periode || '', b.status_penyaluran])
+      );
+    }
+    async function addBansosPenerima(e) {
+      e.preventDefault();
+      const res = await api('/api/bansos/penerima', 'POST', {
+        program_id: document.getElementById('bnsProg').value,
+        nik: document.getElementById('bnsNik').value,
+        nama: document.getElementById('bnsNama').value,
+        alamat: document.getElementById('bnsAlamat').value,
+        rt: document.getElementById('bnsRt').value,
+        rw: document.getElementById('bnsRw').value,
+        periode: document.getElementById('bnsPeriode').value,
+        status_penyaluran: document.getElementById('bnsStatus').value,
+        tanggal_penyaluran: document.getElementById('bnsStatus').value === 'Sudah Disalurkan' ? new Date().toISOString().split('T')[0] : null
+      });
+      notify(res); if (res.status === 'success') { e.target.reset(); loadBansosPenerima(); loadSummary(); }
+    }
+    async function toggleSalur(id, status_penyaluran) {
+      const b = bansosCache.find(x => x.id == id);
+      const ok = await window.DesaUI.confirmUpdate(
+        `Status penyaluran bansos akan diubah menjadi "${status_penyaluran}".`,
+        b ? `${b.nama} (${b.singkatan || 'Bansos'})` : `Penerima Bansos #${id}`
+      );
+      if (!ok) return;
+      const res = await api(`/api/bansos/penerima/${id}`, 'PUT', {
+        status_penyaluran,
+        tanggal_penyaluran: status_penyaluran === 'Sudah Disalurkan' ? new Date().toISOString().split('T')[0] : null
+      });
+      notify(res); loadBansosPenerima();
+    }
+    async function delBansos(id) {
+      const b = bansosCache.find(x => x.id == id);
+      const ok = await window.DesaUI.confirmDelete(
+        'Data penerima bantuan sosial ini akan dihapus secara permanen.',
+        b ? `${b.nama} (${b.nik || '-'})` : `Penerima Bansos #${id}`
+      );
+      if (!ok) return;
+      const res = await api(`/api/bansos/penerima/${id}`, 'DELETE');
+      notify(res); loadBansosPenerima(); loadSummary();
+    }
+    async function addBansosProgram(e) {
+      e.preventDefault();
+      const res = await api('/api/bansos/programs', 'POST', {
+        nama_program: document.getElementById('progNama').value,
+        singkatan: document.getElementById('progSingkat').value,
+        sumber_dana: document.getElementById('progSumber').value,
+        besaran: document.getElementById('progBesar').value,
+        periode: document.getElementById('progPeriode').value
+      });
+      notify(res); if (res.status === 'success') { e.target.reset(); loadBansosPrograms(); }
+    }
+
+    // === BUMDES ===
+    async function loadBumdes() {
+      const [pRes, dRes] = await Promise.all([api('/api/bumdes'), api('/api/bumdes/dokumen')]);
+      const b = pRes.data;
+      if (b) {
+        document.getElementById('bmNama').value = b.nama || '';
+        document.getElementById('bmAhu').value = b.nomor_ahu || '';
+        document.getElementById('bmTgl').value = b.tanggal_pendirian || '';
+        document.getElementById('bmStatus').value = b.status || 'Aktif';
+        document.getElementById('bmAlamat').value = b.alamat || '';
+        document.getElementById('bmVisi').value = b.visi || '';
+        document.getElementById('bmMisi').value = Array.isArray(b.misi) ? b.misi.join('\n') : '';
+
+        document.getElementById('listBmPengurus').innerHTML = (b.pengurus || []).map(p => `
+          <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border-color);">
+            <span><strong>${esc(p.nama)}</strong> — ${esc(p.jabatan)}</span>
+            <button class="btn btn-danger btn-sm" onclick="delBmPengurus(${p.id})"><i class="ti ti-trash"></i></button>
+          </div>
+        `).join('') || '<p style="font-size:0.8rem;color:var(--text-secondary)">Belum ada pengurus.</p>';
+
+        document.getElementById('listBmUnit').innerHTML = (b.unit_usaha || []).map(u => `
+          <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border-color);">
+            <span><strong>${esc(u.nama_unit)}</strong> (${esc(u.jenis)}) · ${rp(u.pendapatan)}</span>
+            <button class="btn btn-danger btn-sm" onclick="delBmUnit(${u.id})"><i class="ti ti-trash"></i></button>
+          </div>
+        `).join('') || '<p style="font-size:0.8rem;color:var(--text-secondary)">Belum ada unit usaha.</p>';
+      }
+      document.getElementById('listBmDok').innerHTML = (dRes.data || []).map(d => `
+        <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border-color);">
+          <span><strong>${esc(d.nama)}</strong> <span class="badge b-blue">${esc(d.jenis)}</span></span>
+          <button class="btn btn-danger btn-sm" onclick="delBmDok(${d.id})"><i class="ti ti-trash"></i></button>
+        </div>
+      `).join('');
+    }
+    async function saveBumdesProfil(e) {
+      e.preventDefault();
+      const ok = await window.DesaUI.confirmUpdate(
+        'Profil resmi BUMDes yang tampil di website publik akan diperbarui.',
+        document.getElementById('bmNama').value || 'Profil BUMDes'
+      );
+      if (!ok) return;
+      const misiArr = document.getElementById('bmMisi').value.split('\n').map(x => x.trim()).filter(Boolean);
+      const res = await api('/api/bumdes/profil', 'PUT', {
+        nama: document.getElementById('bmNama').value,
+        nomor_ahu: document.getElementById('bmAhu').value,
+        tanggal_pendirian: document.getElementById('bmTgl').value || null,
+        status: document.getElementById('bmStatus').value,
+        alamat: document.getElementById('bmAlamat').value,
+        visi: document.getElementById('bmVisi').value,
+        misi: misiArr
+      });
+      notify(res); loadBumdes();
+    }
+    async function addBumdesPengurus(e) {
+      e.preventDefault();
+      const res = await api('/api/bumdes/pengurus', 'POST', {
+        nama: document.getElementById('bpNama').value,
+        jabatan: document.getElementById('bpJabatan').value,
+        periode: document.getElementById('bpPeriode').value
+      });
+      notify(res); if (res.status === 'success') { e.target.reset(); loadBumdes(); }
+    }
+    async function delBmPengurus(id) {
+      const ok = await window.DesaUI.confirmDelete('Data pengurus BUMDes ini akan dihapus permanen.', `Pengurus BUMDes #${id}`);
+      if (!ok) return;
+      const res = await api('/api/bumdes/pengurus/' + id, 'DELETE'); notify(res); loadBumdes();
+    }
+    async function addBumdesUnit(e) {
+      e.preventDefault();
+      const res = await api('/api/bumdes/unit-usaha', 'POST', {
+        nama_unit: document.getElementById('buNama').value,
+        jenis: document.getElementById('buJenis').value,
+        modal: document.getElementById('buModal').value,
+        pendapatan: document.getElementById('buPendapatan').value,
+        deskripsi: document.getElementById('buDesc').value
+      });
+      notify(res); if (res.status === 'success') { e.target.reset(); loadBumdes(); }
+    }
+    async function delBmUnit(id) {
+      const ok = await window.DesaUI.confirmDelete('Unit usaha BUMDes ini akan dihapus permanen.', `Unit Usaha BUMDes #${id}`);
+      if (!ok) return;
+      const res = await api('/api/bumdes/unit-usaha/' + id, 'DELETE'); notify(res); loadBumdes();
+    }
+    async function addBumdesDok(e) {
+      e.preventDefault();
+      const fd = new FormData();
+      fd.append('file', document.getElementById('bdFile').files[0]);
+      const up = await api('/api/bumdes/dokumen/upload', 'POST', fd);
+      if (up.status !== 'success') return notify(up);
+      const res = await api('/api/bumdes/dokumen', 'POST', {
+        nama: document.getElementById('bdNama').value,
+        jenis: document.getElementById('bdJenis').value,
+        file_path: up.file_path
+      });
+      notify(res); e.target.reset(); loadBumdes();
+    }
+    async function delBmDok(id) {
+      const ok = await window.DesaUI.confirmDelete('Dokumen BUMDes ini akan dihapus permanen.', `Dokumen BUMDes #${id}`);
+      if (!ok) return;
+      const res = await api('/api/bumdes/dokumen/' + id, 'DELETE'); notify(res); loadBumdes();
+    }
+
+    // === LAPAK ===
+    function getFilteredLapak() {
+      const q = (document.getElementById('filterLapakSearch')?.value || '').toLowerCase().trim();
+      const leg = document.getElementById('filterLapakLegal')?.value || '';
+      return lapakCache.filter(l => {
+        if (leg === 'nib' && !l.nib) return false;
+        if (leg === 'halal' && !l.sertifikasi_halal) return false;
+        if (!q) return true;
+        return `${l.nama_pemilik || ''} ${l.jenis_usaha || ''} ${l.nib || ''} ${l.nik || ''}`.toLowerCase().includes(q);
+      });
+    }
+    function renderLapakTable() {
+      const rows = getFilteredLapak();
+      document.getElementById('tbLapak').innerHTML = rows.map(l => `
+        <tr>
+          <td><strong>${esc(l.nama_pemilik)}</strong><div style="font-size:0.75rem">${esc(l.nik || '-')}</div></td>
+          <td>${esc(l.jenis_usaha)}</td>
+          <td>${esc(l.nib || '-')}</td>
+          <td>${l.sertifikasi_halal ? `<span class="badge b-green">${esc(l.sertifikasi_halal)}</span>` : '-'} ${esc(l.pirt || '')}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-warn btn-sm" onclick="openLapakModal(${l.id})"><i class="ti ti-edit"></i></button>
+            ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delLapak(${l.id})"><i class="ti ti-trash"></i></button>` : ''}
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="text-align:center;">Tidak ada UMKM yang cocok.</td></tr>';
+    }
+    async function loadLapak() {
+      const res = await api('/api/lapak');
+      lapakCache = res.data || [];
+      renderLapakTable();
+    }
+    function exportLapakCsv() {
+      const rows = getFilteredLapak();
+      window.DesaUI.exportCSV(
+        `direktori-umkm-${new Date().toISOString().split('T')[0]}.csv`,
+        ['Nama Pemilik', 'NIK', 'Jenis Usaha', 'NIB', 'Sertifikasi Halal', 'PIRT'],
+        rows.map(l => [l.nama_pemilik, l.nik || '', l.jenis_usaha, l.nib || '', l.sertifikasi_halal || '', l.pirt || ''])
+      );
+    }
+    function toggleLapakMap(details, fieldId) {
+      details.querySelector('iframe')?.remove();
+      if (!details.open) return;
+      const frame = document.createElement('iframe');
+      frame.title = 'Klik peta untuk memilih lokasi UMKM';
+      frame.style.cssText = 'width:100%;height:250px;border:0';
+      frame.src = '/peta?pilih=umkm&titik=' + encodeURIComponent(document.getElementById(fieldId).value);
+      frame.dataset.locationField = fieldId;
+      details.append(frame);
+    }
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.data?.type !== 'lokasi-umkm') return;
+      const frame = Array.from(document.querySelectorAll('iframe[data-location-field]')).find(item => item.contentWindow === event.source);
+      if (!frame) return;
+      document.getElementById(frame.dataset.locationField).value = event.data.koordinat;
+      frame.parentElement.open = false;
+    });
+    async function addLapak(e) {
+      e.preventDefault();
+      const res = await api('/api/lapak', 'POST', {
+        nama_pemilik: document.getElementById('lpPemilik').value,
+        jenis_usaha: document.getElementById('lpJenis').value,
+        koordinat: document.getElementById('lpLokasi').value.trim(),
+        nik: document.getElementById('lpNik').value,
+        nib: document.getElementById('lpNib').value,
+        sertifikasi_halal: document.getElementById('lpHalal').value,
+        pirt: document.getElementById('lpPirt').value
+      });
+      notify(res); if (res.status === 'success') { e.target.reset(); loadLapak(); loadSummary(); }
+    }
+    function openLapakModal(id) {
+      const l = lapakCache.find(x => x.id == id); if (!l) return;
+      document.getElementById('elId').value = l.id;
+      document.getElementById('elPemilik').value = l.nama_pemilik || '';
+      document.getElementById('elJenis').value = l.jenis_usaha || '';
+      document.getElementById('elLokasi').value = l.koordinat || '';
+      document.getElementById('elLokasi').nextElementSibling.open = false;
+      document.getElementById('elNik').value = l.nik || '';
+      document.getElementById('elNib').value = l.nib || '';
+      document.getElementById('elHalal').value = l.sertifikasi_halal || '';
+      document.getElementById('elPirt').value = l.pirt || '';
+      openM('modalLapak');
+    }
+    async function saveLapakEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('elId').value;
+      const pemilik = document.getElementById('elPemilik').value;
+      const jenis = document.getElementById('elJenis').value;
+      const ok = await window.DesaUI.confirmUpdate(
+        'Perubahan data UMKM akan langsung diperbarui di direktori Lapak Desa.',
+        `${pemilik} — ${jenis}`
+      );
+      if (!ok) return;
+      const res = await api('/api/lapak/' + id, 'PUT', {
+        nama_pemilik: pemilik,
+        jenis_usaha: jenis,
+        koordinat: document.getElementById('elLokasi').value.trim(),
+        nik: document.getElementById('elNik').value,
+        nib: document.getElementById('elNib').value,
+        sertifikasi_halal: document.getElementById('elHalal').value,
+        pirt: document.getElementById('elPirt').value
+      });
+      closeM('modalLapak'); notify(res); loadLapak();
+    }
+    async function delLapak(id) {
+      const l = lapakCache.find(x => x.id == id);
+      const ok = await window.DesaUI.confirmDelete(
+        'Data UMKM ini akan dihapus permanen dari Lapak Desa.',
+        l ? `${l.nama_pemilik} — ${l.jenis_usaha}` : `UMKM #${id}`
+      );
+      if (!ok) return;
+      const res = await api('/api/lapak/' + id, 'DELETE');
+      notify(res); loadLapak(); loadSummary();
+    }
+
+    // === AGENDA, PEMBANGUNAN, APBDES, IDM ===
+    let agendaRows = [];
+    async function loadAgenda() {
+      const res = await api('/api/agenda');
+      agendaRows = res.source === 'contoh' ? [] : (res.data || []);
+      document.getElementById('tbAgenda').innerHTML = agendaRows.map(a => `
+        <tr><td>${esc(a.tanggal)}</td><td><strong>${esc(a.judul)}</strong></td><td>${esc(a.lokasi)}</td><td><span class="badge b-blue">${esc(a.kategori)}</span></td>
+        <td><button class="btn btn-sm" onclick="editAgenda(${Number(a.id)})">Edit</button>
+        ${isAdmin ? `<button class="btn btn-danger btn-sm" aria-label="Hapus agenda" onclick="delAgenda(${Number(a.id)})"><i class="ti ti-trash"></i></button>` : ''}</td></tr>
+      `).join('') || `<tr><td colspan="5">${res.source === 'contoh' ? 'Database agenda belum dapat diakses.' : 'Belum ada agenda.'}</td></tr>`;
+    }
+    function resetAgendaForm() {
+      const form = document.getElementById('agendaForm');
+      delete form.dataset.editId;
+      form.querySelector('option[data-extra]')?.remove();
+      form.reset();
+      document.getElementById('agSubmit').textContent = 'Tambah Agenda';
+      document.getElementById('agCancel').hidden = true;
+    }
+    function editAgenda(id) {
+      const a = agendaRows.find(row => Number(row.id) === id);
+      if (!a) return;
+      resetAgendaForm();
+      const form = document.getElementById('agendaForm');
+      form.dataset.editId = id;
+      const category = form.elements.agKat;
+      if (a.kategori && !Array.from(category.options).some(o => o.value === a.kategori)) {
+        const option = new Option(a.kategori, a.kategori);
+        option.dataset.extra = '';
+        category.add(option);
+      }
+      category.value = a.kategori || 'Kegiatan';
+      form.elements.agJudul.value = a.judul;
+      form.elements.agTgl.value = a.tanggal;
+      form.elements.agWaktu.value = a.waktu || '';
+      form.elements.agLokasi.value = a.lokasi || '';
+      form.elements.agDesc.value = a.deskripsi || '';
+      document.getElementById('agSubmit').textContent = 'Simpan Perubahan';
+      document.getElementById('agCancel').hidden = false;
+      form.elements.agJudul.focus();
+    }
+    async function saveAgenda(e) {
+      e.preventDefault();
+      const form = e.target;
+      const id = form.dataset.editId;
+      const submit = document.getElementById('agSubmit');
+      if (submit.disabled) return;
+      submit.disabled = true;
+      try {
+        const res = await api(id ? '/api/agenda/' + id : '/api/agenda', id ? 'PUT' : 'POST', {
+          judul: form.elements.agJudul.value, tanggal: form.elements.agTgl.value,
+          waktu: form.elements.agWaktu.value, lokasi: form.elements.agLokasi.value,
+          kategori: form.elements.agKat.value, deskripsi: form.elements.agDesc.value
+        });
+        notify(res);
+        if (res.status === 'success') {
+          if (form.dataset.editId === id) resetAgendaForm();
+          await loadAgenda();
+        }
+      } catch {
+        notify('Koneksi terputus. Periksa daftar agenda sebelum mencoba lagi.', 'error');
+      } finally {
+        submit.disabled = false;
+      }
+    }
+    async function delAgenda(id) {
+      const ok = await window.DesaUI.confirmDelete('Agenda kegiatan desa ini akan dihapus permanen.', `Agenda #${id}`);
+      if (!ok) return;
+      const res = await api('/api/agenda/' + id, 'DELETE');
+      if (res.status === 'success' && document.getElementById('agendaForm').dataset.editId === String(id)) resetAgendaForm();
+      notify(res); loadAgenda();
+    }
+
+    async function loadPembangunan() {
+      const res = await api('/api/pembangunan');
+      document.getElementById('tbPembangunan').innerHTML = (res.data || []).map(p => `
+        <tr><td><strong>${esc(p.nama)}</strong></td><td>${esc(p.lokasi)} (${esc(p.sumber_dana)})</td><td>${rp(p.anggaran)}</td>
+        <td><input type="number" min="0" max="100" value="${p.progres}" data-prev="${p.progres}" style="width:65px;padding:0.25rem;" onchange="updProg(${p.id}, this)">%</td>
+        <td>${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delPmb(${p.id})"><i class="ti ti-trash"></i></button>` : '-'}</td></tr>
+      `).join('');
+    }
+    async function addPembangunan(e) {
+      e.preventDefault();
+      const res = await api('/api/pembangunan', 'POST', {
+        nama: document.getElementById('pmNama').value, lokasi: document.getElementById('pmLokasi').value,
+        sumber_dana: document.getElementById('pmSumber').value, anggaran: document.getElementById('pmAngg').value,
+        progres: document.getElementById('pmProg').value, tahun: document.getElementById('pmTahun').value
+      });
+      notify(res); if (res.status === 'success') { e.target.reset(); loadPembangunan(); }
+    }
+    async function updProg(id, inputEl) {
+      const progres = inputEl.value;
+      const prev = inputEl.dataset.prev || '0';
+      const ok = await window.DesaUI.confirmUpdate(
+        `Progres proyek pembangunan akan diubah dari ${prev}% menjadi ${progres}%.`,
+        `Proyek Pembangunan #${id}`
+      );
+      if (!ok) {
+        inputEl.value = prev;
+        return;
+      }
+      const res = await api('/api/pembangunan/' + id, 'PUT', { progres });
+      if (res.status === 'success') inputEl.dataset.prev = progres;
+      else inputEl.value = prev;
+      notify(res);
+    }
+    async function delPmb(id) {
+      const ok = await window.DesaUI.confirmDelete('Data proyek pembangunan ini akan dihapus permanen.', `Proyek Pembangunan #${id}`);
+      if (!ok) return;
+      const res = await api('/api/pembangunan/' + id, 'DELETE'); notify(res); loadPembangunan();
+    }
+
+    async function loadApbdes() {
+      const res = await api('/api/apbdes');
+      if (!res.data) return;
+      const rows = [
+        ...(res.data.pendapatan || []).map(i => ({ ...i, tipe: 'Pendapatan', nama: i.sumber })),
+        ...(res.data.belanja || []).map(i => ({ ...i, tipe: 'Belanja', nama: i.bidang }))
+      ];
+      document.getElementById('tbApbdes').innerHTML = rows.map(r => `
+        <tr><td><span class="badge ${r.tipe === 'Pendapatan' ? 'b-green' : 'b-red'}">${r.tipe}</span></td><td>${esc(r.nama)}</td><td>${rp(r.anggaran)}</td><td>${rp(r.realisasi)}</td>
+        <td>${r.id && isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delApb(${r.id})"><i class="ti ti-trash"></i></button>` : '-'}</td></tr>
+      `).join('');
+    }
+    async function addApbdesItem(e) {
+      e.preventDefault();
+      const res = await api('/api/apbdes/item', 'POST', {
+        tahun: 2026, tipe: document.getElementById('apbTipe').value,
+        nama: document.getElementById('apbNama').value, anggaran: document.getElementById('apbAngg').value, realisasi: document.getElementById('apbReal').value
+      });
+      alert(res.message); if (res.status === 'success') { e.target.reset(); loadApbdes(); }
+    }
+    async function delApb(id) {
+      const ok = await window.DesaUI.confirmDelete('Item anggaran APBDes ini akan dihapus permanen.', `Item APBDes #${id}`);
+      if (!ok) return;
+      const res = await api('/api/apbdes/item/' + id, 'DELETE'); notify(res); loadApbdes();
+    }
+
+    async function saveIdm(e) {
+      e.preventDefault();
+      const tahun = document.getElementById('idmTahun').value;
+      const ok = await window.DesaUI.confirmUpdate(
+        `Data Indeks Desa Membangun (IDM) tahun ${tahun} akan disimpan / diperbarui.`,
+        `IDM Tahun ${tahun}`
+      );
+      if (!ok) return;
+      const res = await api('/api/idm', 'POST', {
+        tahun, skor_idm: document.getElementById('idmSkor').value,
+        status_desa: document.getElementById('idmStatus').value, iks: document.getElementById('idmIks').value,
+        ike: document.getElementById('idmIke').value, ikl: document.getElementById('idmIkl').value
+      });
+      notify(res);
+    }
+
+    // === GALERI, HUKUM, INFO, ARSIP ===
+    async function loadGaleri() {
+      const res = await api('/api/galeri');
+      document.getElementById('tbGaleri').innerHTML = (res.data || []).map(g => `
+        <tr><td>${esc(g.judul)}</td><td>${esc(g.kategori)}</td><td><code>${esc(g.gambar)}</code></td>
+        <td>${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delGaleri(${g.id})"><i class="ti ti-trash"></i></button>` : '-'}</td></tr>
+      `).join('');
+    }
+    async function addGaleri(e) {
+      e.preventDefault();
+      const fd = new FormData(); fd.append('gambar', document.getElementById('glFile').files[0]);
+      const up = await api('/api/galeri/upload', 'POST', fd);
+      if (up.status !== 'success') return notify(up);
+      const res = await api('/api/galeri', 'POST', { judul: document.getElementById('glJudul').value, kategori: document.getElementById('glKat').value, gambar: up.url });
+      notify(res); e.target.reset(); loadGaleri();
+    }
+    async function delGaleri(id) {
+      const ok = await window.DesaUI.confirmDelete('Foto galeri ini akan dihapus permanen.', `Galeri #${id}`);
+      if (!ok) return;
+      const res = await api('/api/galeri/' + id, 'DELETE'); notify(res); loadGaleri();
+    }
+
+    async function loadHukum() {
+      const res = await api('/api/hukum');
+      document.getElementById('tbHukum').innerHTML = (res.data || []).map(h => `
+        <tr><td>${esc(h.jenis)}</td><td>${esc(h.nomor)}</td><td>${esc(h.tentang)}</td>
+        <td>${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delHukum(${h.id})"><i class="ti ti-trash"></i></button>` : '-'}</td></tr>
+      `).join('');
+    }
+    async function addHukum(e) {
+      e.preventDefault();
+      let fileUrl = '#';
+      const f = document.getElementById('hkFile').files[0];
+      if (f) {
+        const fd = new FormData(); fd.append('file', f);
+        const up = await api('/api/dokumen/upload', 'POST', fd);
+        if (up.status !== 'success') return notify(up);
+        fileUrl = up.url;
+      }
+      const res = await api('/api/hukum', 'POST', {
+        jenis: document.getElementById('hkJenis').value, nomor: document.getElementById('hkNomor').value,
+        tentang: document.getElementById('hkTentang').value, tanggal: document.getElementById('hkTgl').value || null, file: fileUrl
+      });
+      notify(res); e.target.reset(); loadHukum();
+    }
+    async function delHukum(id) {
+      const ok = await window.DesaUI.confirmDelete('Produk hukum desa ini akan dihapus permanen.', `Produk Hukum #${id}`);
+      if (!ok) return;
+      const res = await api('/api/hukum/' + id, 'DELETE'); notify(res); loadHukum();
+    }
+
+    async function loadInfo() {
+      const res = await api('/api/info');
+      document.getElementById('tbInfo').innerHTML = (res.data || []).map(i => `
+        <tr><td>${esc(i.judul)}</td><td>${esc(i.kategori)}</td><td>${esc(i.tahun)}</td>
+        <td>${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delInfo(${i.id})"><i class="ti ti-trash"></i></button>` : '-'}</td></tr>
+      `).join('');
+    }
+    async function addInfo(e) {
+      e.preventDefault();
+      let fileUrl = '#';
+      const f = document.getElementById('inFile').files[0];
+      if (f) {
+        const fd = new FormData(); fd.append('file', f);
+        const up = await api('/api/dokumen/upload', 'POST', fd);
+        if (up.status !== 'success') return notify(up);
+        fileUrl = up.url;
+      }
+      const res = await api('/api/info', 'POST', {
+        judul: document.getElementById('inJudul').value, kategori: document.getElementById('inKat').value,
+        tahun: document.getElementById('inTahun').value, file: fileUrl
+      });
+      notify(res); e.target.reset(); loadInfo();
+    }
+    async function delInfo(id) {
+      const ok = await window.DesaUI.confirmDelete('Dokumen informasi publik ini akan dihapus permanen.', `Informasi Publik #${id}`);
+      if (!ok) return;
+      const res = await api('/api/info/' + id, 'DELETE'); notify(res); loadInfo();
+    }
+
+    async function addArsip(e) {
+      e.preventDefault();
+      const res = await api('/api/arsip', 'POST', {
+        nama: document.getElementById('arNama').value, jenis: document.getElementById('arJenis').value, tahun: document.getElementById('arTahun').value
+      });
+      notify(res); if (res.status === 'success') e.target.reset();
+    }
+    async function loadArsipReqs() {
+      const res = await api('/api/arsip/requests');
+      document.getElementById('tbArsipReq').innerHTML = (res.data || []).map(r => `
+        <tr>
+          <td>${esc(r.arsip_nama || 'Arsip #' + r.arsip_id)}</td>
+          <td><strong>${esc(r.nama_pemohon)}</strong><div style="font-size:0.75rem;font-family:monospace">${esc(r.nik)}</div></td>
+          <td>${esc(r.keperluan)}</td>
+          <td><span class="badge ${r.status === 'Disetujui' ? 'b-green' : r.status === 'Ditolak' ? 'b-red' : 'b-amber'}">${esc(r.status)}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-success btn-sm" onclick="updArsipReq(${r.id}, 'Disetujui')">Setujui</button>
+            <button class="btn btn-danger btn-sm" onclick="updArsipReq(${r.id}, 'Ditolak')">Tolak</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="text-align:center;">Belum ada permohonan akses arsip.</td></tr>';
+    }
+    async function updArsipReq(id, status) {
+      const ok = await window.DesaUI.confirmUpdate(
+        `Status permohonan akses arsip ini akan diubah menjadi "${status}".`,
+        `Permohonan Arsip #${id} → ${status}`
+      );
+      if (!ok) return;
+      const res = await api('/api/arsip/requests/' + id, 'PUT', { status });
+      notify(res); loadArsipReqs(); loadSummary();
+    }
+
+    // === PENGUMUMAN DESA ===
+    async function loadPengumuman() {
+      const res = await api('/api/pengumuman');
+      document.getElementById('tbPengumuman').innerHTML = (res.data || []).map(p => {
+        const prioCls = p.prioritas === 'Darurat' ? 'b-red' : p.prioritas === 'Penting' ? 'b-amber' : 'b-blue';
+        return `<tr>
+          <td style="white-space:nowrap;">${esc(p.tanggal)}</td>
+          <td><strong>${esc(p.judul)}</strong><div style="font-size:0.78rem;color:var(--text-secondary)">${esc(p.isi)}</div></td>
+          <td><span class="badge ${prioCls}">${esc(p.prioritas)}</span></td>
+          <td><span class="badge ${p.aktif ? 'b-green' : 'b-red'}">${p.aktif ? 'Aktif' : 'Nonaktif'}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-ghost btn-sm" onclick="togglePengumuman(${p.id}, ${p.aktif ? 'false' : 'true'})">${p.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+            ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="delPengumuman(${p.id})"><i class="ti ti-trash"></i></button>` : ''}
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="5" style="text-align:center;">Belum ada pengumuman desa.</td></tr>';
+    }
+    async function addPengumuman(e) {
+      e.preventDefault();
+      const res = await api('/api/pengumuman', 'POST', {
+        judul: document.getElementById('pmgJudul').value,
+        isi: document.getElementById('pmgIsi').value,
+        prioritas: document.getElementById('pmgPrio').value,
+        tautan: document.getElementById('pmgTautan').value
+      });
+      notify(res);
+      if (res.status === 'success') { e.target.reset(); loadPengumuman(); }
+    }
+    async function togglePengumuman(id, aktif) {
+      const ok = await window.DesaUI.confirmUpdate(
+        `Status pengumuman ini akan diubah menjadi ${aktif ? 'Aktif (tampil ke warga)' : 'Nonaktif (disembunyikan)'}.`,
+        `Pengumuman #${id}`
+      );
+      if (!ok) return;
+      const res = await api('/api/pengumuman/' + id, 'PUT', { aktif });
+      notify(res); loadPengumuman();
+    }
+    async function delPengumuman(id) {
+      const ok = await window.DesaUI.confirmDelete('Pengumuman desa ini akan dihapus permanen.', `Pengumuman #${id}`);
+      if (!ok) return;
+      const res = await api('/api/pengumuman/' + id, 'DELETE');
+      notify(res); loadPengumuman();
+    }
+
+    // === AKUN & PIN ===
+    async function resetPinWarga(e) {
+      e.preventDefault();
+      const nik = document.getElementById('rstNik').value;
+      const ok = await window.DesaUI.confirmUpdate(
+        'Password / PIN Layanan Mandiri warga ini akan direset.',
+        `NIK ${nik}`
+      );
+      if (!ok) return;
+      const res = await api('/api/warga/reset-pin', 'POST', {
+        nik,
+        new_pin: document.getElementById('rstPin').value
+      });
+      notify(res);
+      if (res.status === 'success') e.target.reset();
+    }
+
+    async function loadUsers() {
+      const res = await api('/api/users');
+      document.getElementById('tbUsers').innerHTML = (res.data || []).map(u => `
+        <tr>
+          <td><strong>${esc(u.username)}</strong></td>
+          <td>${esc(u.nama)}</td>
+          <td><span class="badge ${u.role === 'admin' ? 'b-green' : 'b-amber'}">${esc(u.role)}</span></td>
+          <td>
+            ${currentUser && String(currentUser.id) !== String(u.id)
+          ? `<button class="btn btn-danger btn-sm" onclick="delUser(${u.id})"><i class="ti ti-trash"></i> Hapus</button>`
+          : '<span style="font-size:0.75rem;color:var(--text-muted);">Akun aktif</span>'}
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="text-align:center;">Tidak ada data akun.</td></tr>';
+    }
+
+    async function addUser(e) {
+      e.preventDefault();
+      const res = await api('/api/users', 'POST', {
+        username: document.getElementById('uUser').value,
+        nama: document.getElementById('uNama').value,
+        password: document.getElementById('uPass').value,
+        role: document.getElementById('uRole').value
+      });
+      notify(res);
+      if (res.status === 'success') {
+        e.target.reset();
+        loadUsers();
+      }
+    }
+
+    async function delUser(id) {
+      const ok = await window.DesaUI.confirmDelete(
+        'Akun admin/operator ini akan dihapus secara permanen dan tidak bisa login lagi.',
+        `Akun Pengguna #${id}`
+      );
+      if (!ok) return;
+      const res = await api('/api/users/' + id, 'DELETE');
+      notify(res);
+      if (res.status === 'success') loadUsers();
+    }
+
+    async function changeMyPassword(e) {
+      e.preventDefault();
+      const ok = await window.DesaUI.confirmUpdate(
+        'Password akun Anda saat ini akan diganti dengan password baru.',
+        currentUser ? `${currentUser.nama} (${currentUser.role})` : 'Akun Saya'
+      );
+      if (!ok) return;
+      const res = await api('/api/change-password', 'POST', {
+        oldPassword: document.getElementById('myOldPwd').value,
+        newPassword: document.getElementById('myNewPwd').value
+      });
+      notify(res);
+      if (res.status === 'success') e.target.reset();
+    }
+
+    // === PASSWORD STRENGTH METER ===
+    function renderPwdStrength(val) {
+      const box = document.getElementById('pwdStrengthBox');
+      const bar = document.getElementById('pwdStrengthBar');
+      const txt = document.getElementById('pwdStrengthText');
+      if (!box || !bar || !txt) return;
+      if (!val) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      let pts = 0;
+      if (val.length >= 8) pts++;
+      if (val.length >= 12) pts++;
+      if (/[a-z]/.test(val) && /[A-Z]/.test(val)) pts++;
+      if (/[0-9]/.test(val)) pts++;
+      if (/[^A-Za-z0-9]/.test(val)) pts++;
+      const levels = [
+        { w: '22%', c: '#dc2626', lbl: 'Lemah — gunakan minimal 8 karakter dengan huruf besar, angka & simbol' },
+        { w: '45%', c: '#ea580c', lbl: 'Cukup — tambahkan huruf besar, angka atau simbol agar lebih aman' },
+        { w: '72%', c: '#d97706', lbl: 'Kuat — kombinasi karakter sudah baik' },
+        { w: '100%', c: '#16a34a', lbl: 'Sangat Kuat — memenuhi standar keamanan tinggi' }
+      ];
+      const idx = pts <= 1 ? 0 : pts === 2 ? 1 : pts === 3 ? 2 : 3;
+      bar.style.width = levels[idx].w;
+      bar.style.background = levels[idx].c;
+      txt.textContent = levels[idx].lbl;
+      txt.style.color = levels[idx].c;
+    }
+
+    // === KEAMANAN DATA LENGKAP (COMMAND CENTER, ANALITIK, HASH CHAIN, AES-256-GCM, RESTORE) ===
+    let secAuditCache = [];
+    let secTrashCache = [];
+    let secOverviewCache = null;
+    let secAnalyticsCache = null;
+    let secLockdownState = false;
+    let secCurrentIp = '';
+    let secPendingEncBackup = null;
+    let secVerifiedPlainBackup = null;
+    let secVerifiedEncPassphrase = '';
+    let secLiveTimer = null;
+
+    function fmtTs(ts) {
+      if (!ts) return '-';
+      try {
+        return new Intl.DateTimeFormat('id-ID', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        }).format(new Date(ts));
+      } catch (_) { return String(ts); }
+    }
+
+    function parseDeviceUA(ua) {
+      if (!ua) return 'Tidak diketahui';
+      const s = String(ua);
+      let browser = 'Browser';
+      if (/Edg\//i.test(s)) browser = 'Edge';
+      else if (/OPR\/|Opera/i.test(s)) browser = 'Opera';
+      else if (/Chrome\//i.test(s)) browser = 'Chrome';
+      else if (/Firefox\//i.test(s)) browser = 'Firefox';
+      else if (/Safari\//i.test(s)) browser = 'Safari';
+      else if (/curl|superagent|node|postman/i.test(s)) browser = 'API / CLI';
+
+      let os = 'Desktop';
+      if (/Windows NT/i.test(s)) os = 'Windows';
+      else if (/Android/i.test(s)) os = 'Android';
+      else if (/iPhone|iPad|iOS/i.test(s)) os = 'iOS';
+      else if (/Mac OS X/i.test(s)) os = 'macOS';
+      else if (/Linux/i.test(s)) os = 'Linux';
+      return `${browser} · ${os}`;
+    }
+
+    function switchSecSubTab(tabKey, focusTab) {
+      const tablist = document.getElementById('secSubTablist');
+      if (!tablist) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      tabs.forEach(btn => {
+        const isSel = btn.dataset.sectab === tabKey;
+        btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        btn.toggleAttribute('focusgroupstart', isSel);
+        if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+          btn.tabIndex = isSel ? 0 : -1;
+        }
+        const panel = document.getElementById('secpanel-' + btn.dataset.sectab);
+        if (panel) {
+          if (isSel) panel.removeAttribute('hidden');
+          else panel.setAttribute('hidden', 'until-found');
+        }
+        if (isSel) {
+          try { btn.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' }); }
+          catch (_) { btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+          if (focusTab) btn.focus();
+        }
+      });
+    }
+
+    // Inisialisasi keyboard arrow roving fallback & beforematch find-in-page sync
+    (function initSecuritySubTabs() {
+      const secRoot = document.getElementById('sec-keamanan');
+      const tablist = document.getElementById('secSubTablist');
+      if (!secRoot || !tablist) return;
+
+      if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+        const initTabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        initTabs.forEach(b => { b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+        tablist.addEventListener('keydown', (ev) => {
+          const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+          const curIdx = tabs.indexOf(document.activeElement);
+          if (curIdx < 0) return;
+          let nextIdx = -1;
+          if (ev.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabs.length;
+          else if (ev.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabs.length) % tabs.length;
+          else if (ev.key === 'Home') nextIdx = 0;
+          else if (ev.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx >= 0) {
+            ev.preventDefault();
+            switchSecSubTab(tabs[nextIdx].dataset.sectab, true);
+          }
+        });
+      }
+
+      secRoot.addEventListener('beforematch', (ev) => {
+        const panel = ev.target.closest('[role="tabpanel"]');
+        if (panel && panel.id.startsWith('secpanel-')) {
+          switchSecSubTab(panel.id.replace('secpanel-', ''), false);
+        }
+      });
+    })();
+
+    function toggleSecLiveMonitor(on) {
+      if (secLiveTimer) { clearInterval(secLiveTimer); secLiveTimer = null; }
+      if (on) {
+        window.DesaUI.toast('Pemantauan keamanan real-time (setiap 15 detik) diaktifkan.', 'success');
+        secLiveTimer = setInterval(() => {
+          const secEl = document.getElementById('sec-keamanan');
+          if (document.visibilityState === 'visible' && secEl && secEl.classList.contains('active')) {
+            loadSecurityCenter();
+          }
+        }, 15000);
+      }
+    }
+
+    function togglePwdVisibility(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      if (!inp || !btnEl) return;
+      const nowShown = inp.type === 'password';
+      inp.type = nowShown ? 'text' : 'password';
+      btnEl.setAttribute('aria-pressed', nowShown ? 'true' : 'false');
+    }
+
+    function generateStrongBackupKey() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+      const arr = new Uint32Array(18);
+      window.crypto.getRandomValues(arr);
+      const pwd = Array.from(arr).map(n => chars[n % chars.length]).join('');
+      const inp = document.getElementById('secEncPass');
+      if (inp) {
+        inp.value = pwd;
+        inp.type = 'text';
+        const toggleBtn = inp.parentElement?.querySelector('.sec-icon-btn');
+        if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'true');
+      }
+      window.DesaUI.toast('Kata sandi acak 18 karakter berhasil dibuat. Simpan di tempat aman!', 'success');
+    }
+
+    async function copyBackupKey() {
+      const val = document.getElementById('secEncPass')?.value || '';
+      if (!val) {
+        window.DesaUI.toast('Belum ada kata sandi untuk disalin.', 'warn');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(val);
+        window.DesaUI.toast('Kata sandi backup berhasil disalin ke clipboard.', 'success');
+      } catch (_) {
+        window.DesaUI.toast('Gagal menyalin otomatis — silakan blok dan salin manual.', 'warn');
+      }
+    }
+
+    async function loadSecurityCenter() {
+      const idleSel = document.getElementById('secIdleSelect');
+      if (idleSel && window.DesaUI && window.DesaUI.getIdleTimeout) {
+        idleSel.value = String(window.DesaUI.getIdleTimeout());
+      }
+      await Promise.all([
+        loadSecurityOverview(),
+        loadSecurityAnalytics(),
+        loadSecuritySessions(),
+        loadAccessControls(),
+        loadSecurityTrash(),
+        loadSecurityAudit()
+      ]);
+    }
+
+    function syncLockdownUi(enabled) {
+      secLockdownState = Boolean(enabled);
+      const banner = document.getElementById('lockdownAlertBanner');
+      if (banner) banner.style.display = secLockdownState ? 'flex' : 'none';
+      const kpi = document.getElementById('secLockdownVal');
+      if (kpi) kpi.textContent = secLockdownState ? 'AKTIF' : 'Normal';
+      const badge = document.getElementById('secLockdownBadge');
+      if (badge) {
+        badge.className = 'badge ' + (secLockdownState ? 'b-red' : 'b-green');
+        badge.textContent = secLockdownState ? 'LOCKDOWN AKTIF' : 'Operasi Normal';
+      }
+      const btn = document.getElementById('btnToggleLockdown');
+      if (btn) {
+        btn.className = secLockdownState ? 'btn btn-success btn-sm' : 'btn btn-danger btn-sm';
+        btn.innerHTML = secLockdownState
+          ? '<i class="ti ti-shield-check"></i> Nonaktifkan Mode Kunci Darurat'
+          : '<i class="ti ti-lock"></i> Aktifkan Mode Kunci Darurat';
+      }
+    }
+
+    async function loadSecurityOverview() {
+      const res = await api('/api/security/overview').catch(() => ({ status: 'error' }));
+      if (res.status !== 'success' || !res.data) return;
+      const d = res.data;
+      secOverviewCache = d;
+      secCurrentIp = d.current_ip || '';
+      syncLockdownUi(d.emergency_lockdown);
+
+      document.getElementById('secScoreVal').textContent = `${d.score}%`;
+      document.getElementById('secPillarsSub').textContent = `${d.pillars_ok || 0}/${d.pillars_total || 11} pilar optimal`;
+      document.getElementById('secAudit24Val').textContent = Number(d.audit_24h || 0).toLocaleString('id-ID');
+      document.getElementById('secAuditTotalSub').textContent = `${Number(d.audit_total || 0).toLocaleString('id-ID')} total tercatat`;
+      document.getElementById('secFail24Val').textContent = Number((d.threat_24h ?? d.login_fail_24h) || 0).toLocaleString('id-ID');
+      document.getElementById('secLockAccSub').textContent = `${Number(d.locked_accounts_count || 0)} akun terkunci`;
+      document.getElementById('secSessVal').textContent = Number(d.active_sessions_count || 0).toLocaleString('id-ID');
+      document.getElementById('secIpBlockSub').textContent = `${Number(d.blocked_ips_count || 0)} IP diblokir`;
+      document.getElementById('secTrashVal').textContent = Number(d.trash_active || 0).toLocaleString('id-ID');
+
+      const bTrash = document.getElementById('secBadgeTrash');
+      if (bTrash) bTrash.textContent = String(d.trash_active || 0);
+      const bSess = document.getElementById('secBadgeSess');
+      if (bSess) bSess.textContent = String(d.active_sessions_count || 0);
+
+      // Update Radial Gauge
+      const ring = document.getElementById('secGaugeRing');
+      const gNum = document.getElementById('secGaugeNum');
+      const gTitle = document.getElementById('secGradeTitle');
+      const gDesc = document.getElementById('secGradeDesc');
+      const ipLbl = document.getElementById('secMyIpLabel');
+      const ringColor = d.score >= 85 ? '#16a34a' : d.score >= 65 ? '#166534' : '#d97706';
+      if (ring) {
+        ring.style.setProperty('--score-pct', `${d.score}%`);
+        ring.style.setProperty('--score-color', ringColor);
+      }
+      if (gNum) gNum.textContent = `${d.score}%`;
+      if (gTitle) {
+        gTitle.textContent = d.score >= 85
+          ? 'Postur Keamanan Sangat Tangguh'
+          : d.score >= 65
+            ? 'Postur Keamanan Baik & Terlindungi'
+            : 'Perlu Peningkatan Konfigurasi Keamanan';
+      }
+      if (gDesc) {
+        gDesc.textContent = `${d.pillars_ok || 0} dari ${d.pillars_total || 11} pilar keamanan berstatus optimal. Rantai Hash Audit: ${d.chain?.valid ? 'UTUH (TERVERIFIKASI)' : 'PERLU DIPERIKSA'}.`;
+      }
+      if (ipLbl) ipLbl.textContent = `IP sesi Anda: ${secCurrentIp || 'lokal'} · Head Hash: ${String(d.chain?.head_hash || '-').slice(0, 14)}...`;
+
+      const chSub = document.getElementById('secChainShortSub');
+      if (chSub) chSub.textContent = d.chain?.valid ? 'Rantai SHA-256 utuh' : 'Rantai bermasalah!';
+      const chStat = document.getElementById('secAuditChainStatus');
+      if (chStat && d.chain) {
+        chStat.innerHTML = d.chain.valid
+          ? `<span class="badge b-green">TERVERIFIKASI UTUH</span> ${Number(d.chain.total_checked || 0).toLocaleString('id-ID')} entri log tersegel · Head SHA-256: <code style="font-size:0.74rem;">${esc(String(d.chain.head_hash || '').slice(0, 24))}...</code>`
+          : `<span class="badge b-red">TERDETEKSI PERUBAHAN!</span> Rantai terputus pada entri log ID #${esc(d.chain.broken_at_id)}`;
+      }
+
+      document.getElementById('secChecklist').innerHTML = (d.checks || []).map(c => {
+        const badgeCls = c.status === 'ok' ? 'b-green' : c.status === 'danger' ? 'b-red' : 'b-amber';
+        const badgeTxt = c.status === 'ok' ? 'Aman' : c.status === 'danger' ? 'Waspada' : 'Perhatian';
+        return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;padding:0.48rem 0.68rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-page);">
+          <div>
+            <div style="font-size:0.81rem;font-weight:600;color:var(--text-heading);">${esc(c.label)}</div>
+            <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:0.08rem;">${esc(c.detail)}</div>
+          </div>
+          <span class="badge ${badgeCls}" style="flex-shrink:0;">${badgeTxt}</span>
+        </div>`;
+      }).join('');
+
+      const pctCustom = d.warga_total > 0 ? ((d.warga_custom_pin / d.warga_total) * 100).toFixed(1) : '0.0';
+      document.getElementById('secWargaPinSummary').innerHTML =
+        `<strong>Status Password Warga:</strong> ${Number(d.warga_custom_pin).toLocaleString('id-ID')} dari ${Number(d.warga_total).toLocaleString('id-ID')} warga (${pctCustom}%) telah mengganti password bawaan <code>12345678</code>.`;
+
+      document.getElementById('secLastBackupInfo').innerHTML = d.last_backup
+        ? `Backup terakhir (<strong>${esc(d.last_backup.aksi || 'BACKUP')}</strong>): <strong>${esc(fmtTs(d.last_backup.waktu))}</strong> oleh <strong>${esc(d.last_backup.actor)}</strong><div style="font-family:monospace;font-size:0.72rem;margin-top:0.18rem;">${esc(d.last_backup.detail)}</div>`
+        : 'Belum ada backup yang diunduh. Buat kata sandi kuat di bawah lalu unduh backup terenkripsi AES-256-GCM.';
+    }
+
+    async function loadSecurityAnalytics() {
+      const res = await api('/api/security/analytics').catch(() => ({ status: 'error' }));
+      if (res.status !== 'success' || !res.data) return;
+      secAnalyticsCache = res.data;
+      const tl = res.data.timeline || [];
+      const maxVal = Math.max(1, ...tl.map(x => Math.max(x.normal || 0, x.threat || 0)));
+
+      document.getElementById('secTimelineChart').innerHTML = tl.map(day => {
+        const nH = Math.max(3, Math.round(((day.normal || 0) / maxVal) * 116));
+        const tH = day.threat > 0 ? Math.max(6, Math.round((day.threat / maxVal) * 116)) : 3;
+        return `<div class="sec-bar-col" title="${esc(day.label)}: ${day.normal} normal, ${day.threat} ancaman">
+          <div style="font-size:0.67rem;font-family:var(--font-mono);color:var(--text-muted);">${day.total}</div>
+          <div class="sec-bar-pair">
+            <div class="sec-bar-seg sec-bar-seg--normal" style="height:${nH}px;"></div>
+            <div class="sec-bar-seg sec-bar-seg--threat" style="height:${tH}px;opacity:${day.threat > 0 ? '1' : '0.22'};"></div>
+          </div>
+          <div class="sec-bar-lbl">${esc(day.label)}</div>
+        </div>`;
+      }).join('');
+
+      const mods = res.data.top_modules || [];
+      const maxMod = Math.max(1, ...(mods.map(m => m.jumlah)));
+      document.getElementById('secTopModules').innerHTML = mods.length
+        ? mods.map(m => `<div class="sec-mod-row">
+            <div style="display:flex;justify-content:space-between;font-size:0.77rem;">
+              <span style="font-weight:600;color:var(--text-heading);">${esc(m.modul)}</span>
+              <span style="font-family:var(--font-mono);color:var(--text-secondary);">${m.jumlah} aktivitas</span>
+            </div>
+            <div class="sec-mod-track"><div class="sec-mod-fill" style="width:${Math.max(4, Math.round((m.jumlah / maxMod) * 100))}%;"></div></div>
+          </div>`).join('')
+        : '<p style="font-size:0.78rem;color:var(--text-secondary);margin:0;">Belum ada aktivitas tercatat dalam 7 hari terakhir.</p>';
+    }
+
+    async function verifyAuditChainNow() {
+      const res = await api('/api/security/verify-audit-chain', 'POST');
+      if (res.status === 'success') {
+        window.DesaUI.toast(res.message, res.valid ? 'success' : 'error', { duration: 6000 });
+        loadSecurityOverview();
+        loadSecurityAudit();
+      } else {
+        notify(res);
+      }
+    }
+
+    async function toggleEmergencyLockdown() {
+      const next = !secLockdownState;
+      const ok = await window.DesaUI.confirmUpdate(
+        next
+          ? 'Seluruh aksi ubah, tambah, dan hapus data dari Operator & warga/publik akan langsung dibekukan sampai Lockdown dimatikan.'
+          : 'Layanan tulis & pengajuan data oleh Operator dan warga akan dibuka kembali secara normal.',
+        next ? 'AKTIFKAN Mode Kunci Darurat (Read-Only)' : 'NONAKTIFKAN Mode Kunci Darurat'
+      );
+      if (!ok) return;
+      const res = await api('/api/security/lockdown', 'POST', { enabled: next });
+      notify(res);
+      if (res.status === 'success') {
+        syncLockdownUi(res.emergency_lockdown);
+        loadSecurityAudit();
+      }
+    }
+
+    async function loadSecuritySessions() {
+      const res = await api('/api/security/sessions').catch(() => ({ status: 'error' }));
+      const rows = res.data || [];
+      document.getElementById('tbSecSessions').innerHTML = rows.map(s => `
+        <tr>
+          <td><strong>${esc(s.nama || s.username)}</strong> <span class="badge ${s.role === 'admin' ? 'b-green' : 'b-amber'}">${esc(s.role)}</span><div style="font-size:0.73rem;color:var(--text-secondary);">@${esc(s.username)}</div></td>
+          <td style="font-family:monospace;font-size:0.78rem;">${esc(s.ip_address || '-')}</td>
+          <td style="font-size:0.78rem;" title="${esc(s.user_agent || '')}"><strong>${esc(parseDeviceUA(s.user_agent))}</strong><div style="font-size:0.7rem;color:var(--text-muted);max-width:210px;overflow:hidden;text-overflow:ellipsis;">${esc((s.user_agent || '').slice(0, 52))}</div></td>
+          <td style="white-space:nowrap;font-size:0.76rem;">${esc(fmtTs(s.login_at))}</td>
+          <td style="white-space:nowrap;font-size:0.76rem;">${esc(fmtTs(s.last_seen_at))}</td>
+          <td style="white-space:nowrap;">
+            ${s.is_current
+              ? '<span class="badge b-green">Perangkat Ini</span>'
+              : `<button type="button" class="btn btn-danger btn-sm" onclick="revokeOneSession('${esc(s.session_id)}','${esc(s.username)}')"><i class="ti ti-logout"></i> Cabut</button>`}
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;">Tidak ada sesi aktif tercatat.</td></tr>';
+    }
+
+    async function revokeOneSession(sid, uname) {
+      const ok = await window.DesaUI.confirmUpdate('Perangkat tersebut akan langsung dikeluarkan (logout paksa) pada permintaan berikutnya.', `Sesi @${uname}`);
+      if (!ok) return;
+      const res = await api('/api/security/sessions/' + encodeURIComponent(sid) + '/revoke', 'POST');
+      notify(res);
+      if (res.status === 'success') loadSecurityCenter();
+    }
+
+    async function revokeAllOtherSessions() {
+      const ok = await window.DesaUI.confirmUpdate(
+        'Seluruh perangkat Admin & Operator lain yang sedang login akan dipaksa logout segera. Hanya sesi Anda saat ini yang tetap aktif.',
+        'Cabut Semua Sesi Perangkat Lain'
+      );
+      if (!ok) return;
+      const res = await api('/api/security/sessions/revoke-others', 'POST');
+      notify(res);
+      if (res.status === 'success') loadSecurityCenter();
+    }
+
+    async function loadAccessControls() {
+      const res = await api('/api/security/access-controls').catch(() => ({ status: 'error' }));
+      const data = res.data || { blocked_ips: [], locked_accounts: [] };
+      document.getElementById('tbSecBlockedIps').innerHTML = (data.blocked_ips || []).map(b => `
+        <tr>
+          <td style="font-family:monospace;font-weight:600;">${esc(b.ip_address)}</td>
+          <td style="font-size:0.78rem;">${esc(b.alasan || '-')}</td>
+          <td style="font-size:0.76rem;white-space:nowrap;">${b.expires_at ? esc(fmtTs(b.expires_at)) : '<span class="badge b-red">Permanen</span>'}</td>
+          <td><button type="button" class="btn btn-ghost btn-sm" onclick="unblockIp(${b.id},'${esc(b.ip_address)}')">Buka</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="text-align:center;">Belum ada IP yang diblokir.</td></tr>';
+
+      document.getElementById('tbSecLockedAcc').innerHTML = (data.locked_accounts || []).map(a => `
+        <tr>
+          <td><strong>${esc(a.username)}</strong><div style="font-size:0.72rem;font-family:monospace;color:var(--text-secondary);">IP: ${esc(a.last_ip || '-')}</div></td>
+          <td><span class="badge b-red">${a.failed_attempts}x</span></td>
+          <td style="font-size:0.76rem;white-space:nowrap;">${esc(fmtTs(a.locked_until))}</td>
+          <td><button type="button" class="btn btn-success btn-sm" onclick="unlockAccount('${esc(a.username)}')"><i class="ti ti-key"></i> Buka Kunci</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="text-align:center;">Tidak ada akun yang terkunci saat ini.</td></tr>';
+    }
+
+    async function addBlockedIp(e) {
+      e.preventDefault();
+      const ip = document.getElementById('blkIp').value.trim();
+      const alasan = document.getElementById('blkAlasan').value.trim() || 'Aktivitas mencurigakan';
+      const dur = document.getElementById('blkDurasi').value;
+      const ok = await window.DesaUI.confirmUpdate(`Seluruh permintaan API dari IP ${ip} akan ditolak (403 Forbidden).`, `Blokir IP ${ip}`);
+      if (!ok) return;
+      const res = await api('/api/security/blocked-ips', 'POST', { ip_address: ip, alasan, duration_hours: dur });
+      notify(res);
+      if (res.status === 'success') { e.target.reset(); loadSecurityCenter(); }
+    }
+
+    async function quickBlockIp(ip) {
+      const ok = await window.DesaUI.confirmUpdate(`Blokir cepat alamat IP ${ip} selama 24 jam karena aktivitas mencurigakan di Log Audit?`, `Blokir IP ${ip}`);
+      if (!ok) return;
+      const res = await api('/api/security/blocked-ips', 'POST', { ip_address: ip, alasan: 'Diblokir dari Log Audit', duration_hours: 24 });
+      notify(res);
+      if (res.status === 'success') loadSecurityCenter();
+    }
+
+    async function unblockIp(id, ip) {
+      const ok = await window.DesaUI.confirmUpdate(`Buka blokir akses untuk alamat IP ${ip}?`, `Buka Blokir ${ip}`);
+      if (!ok) return;
+      const res = await api('/api/security/blocked-ips/' + id, 'DELETE');
+      notify(res);
+      if (res.status === 'success') loadSecurityCenter();
+    }
+
+    async function unlockAccount(username) {
+      const ok = await window.DesaUI.confirmUpdate(`Buka kunci sementara untuk akun "${username}" agar dapat login kembali?`, `Akun ${username}`);
+      if (!ok) return;
+      const res = await api('/api/security/unlock-account', 'POST', { username });
+      notify(res);
+      if (res.status === 'success') loadSecurityCenter();
+    }
+
+    async function loadSecurityTrash() {
+      const res = await api('/api/security/trash').catch(() => ({ status: 'error' }));
+      secTrashCache = res.data || [];
+      document.getElementById('tbSecTrash').innerHTML = secTrashCache.map(t => `
+        <tr>
+          <td style="white-space:nowrap;font-size:0.78rem;">${esc(fmtTs(t.deleted_at))}</td>
+          <td><span class="badge b-blue">${esc(t.modul)}</span></td>
+          <td><strong>${esc(t.ringkasan)}</strong><div style="font-size:0.73rem;font-family:monospace;color:var(--text-secondary);">ID: ${esc(t.record_id)} (${esc(t.tabel)})</div></td>
+          <td>${esc(t.deleted_by || '-')}</td>
+          <td>${t.restored_at
+            ? `<span class="badge b-green">Dipulihkan</span><div style="font-size:0.72rem;color:var(--text-secondary);">${esc(fmtTs(t.restored_at))}</div>`
+            : '<span class="badge b-amber">Tersimpan di Vault</span>'}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="inspectTrashItem(${t.id})" title="Lihat seluruh kolom data"><i class="ti ti-eye"></i> Detail</button>
+            ${!t.restored_at ? `<button type="button" class="btn btn-success btn-sm" onclick="restoreTrashItem(${t.id})"><i class="ti ti-refresh"></i> Pulihkan</button>` : ''}
+            <button type="button" class="btn btn-danger btn-sm" onclick="purgeTrashItem(${t.id})" title="Hapus permanen dari arsip"><i class="ti ti-trash"></i></button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;">Arsip pemulihan kosong — belum ada data yang dihapus.</td></tr>';
+    }
+
+    async function inspectTrashItem(id) {
+      const res = await api('/api/security/trash/' + id);
+      if (res.status !== 'success' || !res.data) return notify(res);
+      const d = res.data;
+      document.getElementById('trashDetailMeta').innerHTML =
+        `Modul: <strong>${esc(d.modul)}</strong> (<code>${esc(d.tabel)}</code>) · Dihapus oleh <strong>${esc(d.deleted_by)}</strong> pada ${esc(fmtTs(d.deleted_at))}`;
+      const entries = Object.entries(d.fields || {});
+      document.getElementById('trashDetailFields').innerHTML = entries.map(([k, v]) => `
+        <tr><th>${esc(k)}</th><td>${esc(v === null || v === undefined ? '-' : String(v))}</td></tr>
+      `).join('') || '<tr><td colspan="2">Tidak ada rincian kolom.</td></tr>';
+
+      const btnRest = document.getElementById('btnModalRestoreSnap');
+      if (btnRest) {
+        if (!d.restored_at) {
+          btnRest.style.display = 'inline-flex';
+          btnRest.onclick = () => { closeM('modalTrashDetail'); restoreTrashItem(d.id); };
+        } else {
+          btnRest.style.display = 'none';
+        }
+      }
+      openM('modalTrashDetail');
+    }
+
+    async function restoreTrashItem(id) {
+      const t = secTrashCache.find(x => x.id == id);
+      const ok = await window.DesaUI.confirmUpdate(
+        'Data ini akan dikembalikan ke tabel aktif database desa.',
+        t ? `[${t.modul}] ${t.ringkasan}` : `Arsip #${id}`
+      );
+      if (!ok) return;
+      const res = await api('/api/security/trash/' + id + '/restore', 'POST');
+      notify(res);
+      if (res.status === 'success') {
+        loadSecurityCenter();
+        loadSummary();
+      }
+    }
+
+    async function purgeTrashItem(id) {
+      const t = secTrashCache.find(x => x.id == id);
+      const ok = await window.DesaUI.confirmDelete(
+        'Snapshot ini akan dihapus permanen dari Arsip Pemulihan dan tidak dapat dipulihkan lagi.',
+        t ? `[${t.modul}] ${t.ringkasan}` : `Arsip #${id}`
+      );
+      if (!ok) return;
+      const res = await api('/api/security/trash/' + id, 'DELETE');
+      notify(res);
+      if (res.status === 'success') loadSecurityCenter();
+    }
+
+    async function loadSecurityAudit() {
+      const aksi = document.getElementById('filterAuditAksi')?.value || '';
+      const q = document.getElementById('filterAuditSearch')?.value || '';
+      const res = await api(`/api/security/audit?aksi=${encodeURIComponent(aksi)}&search=${encodeURIComponent(q)}&limit=120`).catch(() => ({ status: 'error' }));
+      secAuditCache = res.data || [];
+      const aksiColor = {
+        LOGIN_OK: 'b-green', BACKUP: 'b-green', BACKUP_ENCRYPTED: 'b-green', RESTORE: 'b-green', RESTORE_BACKUP: 'b-green', AUDIT_VERIFY: 'b-green', LOCKDOWN_OFF: 'b-green', ACCOUNT_UNLOCK: 'b-green', IP_UNBLOCK: 'b-green',
+        CREATE: 'b-blue', EXPORT: 'b-blue', LOGOUT: 'b-blue',
+        UPDATE: 'b-amber', PASSWORD_CHANGE: 'b-amber', SESSION_REVOKE: 'b-amber', SESSION_REVOKE_ALL: 'b-amber',
+        DELETE: 'b-red', LOGIN_FAIL: 'b-red', ACCESS_DENIED: 'b-red', ACCOUNT_LOCKED: 'b-red', CSRF_BLOCKED: 'b-red', IP_BLOCKED: 'b-red', IP_BLOCK: 'b-red', MALICIOUS_UPLOAD: 'b-red', LOCKDOWN_ON: 'b-red', LOCKDOWN_BLOCKED: 'b-red'
+      };
+      document.getElementById('tbSecAudit').innerHTML = secAuditCache.map(a => {
+        const ip = a.ip_address || '';
+        const canQuickBlock = ip && ip !== '127.0.0.1' && ip !== '::1' && ip !== secCurrentIp && ['LOGIN_FAIL', 'ACCESS_DENIED', 'CSRF_BLOCKED', 'MALICIOUS_UPLOAD'].includes(a.aksi);
+        const hashTag = a.row_hash ? `<div style="font-family:var(--font-mono);font-size:0.69rem;color:var(--text-muted);margin-top:0.14rem;" title="SHA-256: ${esc(a.row_hash)}">#${a.id} · sha256:${esc(a.row_hash.slice(0, 12))}...</div>` : '';
+        return `<tr>
+          <td style="white-space:nowrap;font-size:0.78rem;">${esc(fmtTs(a.waktu))}</td>
+          <td><strong>${esc(a.actor_username)}</strong><div style="font-size:0.72rem;color:var(--text-secondary);">${esc(a.actor_role)}</div></td>
+          <td><span class="badge ${aksiColor[a.aksi] || 'b-blue'}">${esc(a.aksi)}</span></td>
+          <td>${esc(a.modul)}</td>
+          <td style="max-width:340px;white-space:normal;word-break:break-word;font-size:0.8rem;">${esc(a.detail)}${hashTag}</td>
+          <td style="font-family:monospace;font-size:0.76rem;white-space:nowrap;">${esc(ip || '-')} ${canQuickBlock ? `<button type="button" class="btn btn-danger btn-sm" style="padding:0.15rem 0.4rem;font-size:0.7rem;margin-left:0.25rem;" onclick="quickBlockIp('${esc(ip)}')" title="Blokir IP ini">Blokir</button>` : ''}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" style="text-align:center;">Belum ada catatan log audit yang cocok.</td></tr>';
+    }
+
+    function exportAuditCsv() {
+      window.DesaUI.exportCSV(
+        `audit-keamanan-desa-${new Date().toISOString().split('T')[0]}.csv`,
+        ['ID', 'Waktu', 'Username', 'Nama', 'Role', 'Aksi', 'Modul', 'Target', 'Detail', 'IP', 'HTTP Status', 'Row Hash SHA-256'],
+        secAuditCache.map(a => [a.id, a.waktu, a.actor_username, a.actor_nama, a.actor_role, a.aksi, a.modul, a.target_id || '', a.detail || '', a.ip_address || '', a.status_code, a.row_hash || ''])
+      );
+    }
+
+    async function downloadVerifiedBackup() {
+      try {
+        window.DesaUI.toast('Menyiapkan cadangan database + checksum SHA-256...', 'success');
+        const res = await fetch('/api/security/backup');
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({ message: 'Gagal mengunduh backup.' }));
+          window.DesaUI.toast(errData.message || 'Gagal mengunduh backup.', 'error');
+          return;
+        }
+        const checksum = res.headers.get('X-Backup-Checksum') || '';
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `backup-desa-gunungwangi-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        window.DesaUI.toast(`Backup JSON berhasil diunduh! SHA-256: ${checksum.slice(0, 16)}...`, 'success', { duration: 6000 });
+        loadSecurityCenter();
+      } catch (_) {
+        window.DesaUI.toast('Gagal menghubungi server saat membuat backup.', 'error');
+      }
+    }
+
+    async function downloadEncryptedBackup() {
+      const passEl = document.getElementById('secEncPass');
+      const passphrase = passEl ? passEl.value : '';
+      if (passphrase.length < 8) {
+        window.DesaUI.toast('Masukkan kata sandi enkripsi backup minimal 8 karakter.', 'warn');
+        if (passEl) passEl.focus();
+        return;
+      }
+      try {
+        window.DesaUI.toast('Mengenkripsi seluruh database dengan AES-256-GCM...', 'success');
+        const res = await fetch('/api/security/backup-encrypted', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passphrase })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({ message: 'Gagal membuat backup terenkripsi.' }));
+          window.DesaUI.toast(errData.message || 'Gagal membuat backup terenkripsi.', 'error');
+          return;
+        }
+        const checksum = res.headers.get('X-Backup-Checksum') || '';
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `backup-terenkripsi-desa-gunungwangi-${new Date().toISOString().slice(0, 10)}.desa.enc.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        window.DesaUI.toast(`Backup terenkripsi AES-256-GCM berhasil diunduh! SHA-256: ${checksum.slice(0, 14)}...`, 'success', { duration: 6500 });
+        loadSecurityCenter();
+      } catch (_) {
+        window.DesaUI.toast('Gagal menghubungi server saat enkripsi backup.', 'error');
+      }
+    }
+
+    function showVerifyBox(ok, html) {
+      const box = document.getElementById('secVerifyResult');
+      box.style.display = 'block';
+      box.style.padding = '0.65rem 0.75rem';
+      box.style.borderRadius = 'var(--radius-sm)';
+      box.style.background = ok ? 'rgba(22, 163, 74, 0.12)' : 'rgba(220, 38, 38, 0.12)';
+      box.style.border = ok ? '1px solid rgba(22, 163, 74, 0.35)' : '1px solid rgba(220, 38, 38, 0.35)';
+      box.style.color = 'var(--text-heading)';
+      box.innerHTML = html;
+    }
+
+    function populateBackupRestoreChoices(rowCounts) {
+      const box = document.getElementById('secRestoreFromBackupBox');
+      const sel = document.getElementById('secRestoreTblSelect');
+      if (!box || !sel || !rowCounts) return;
+      const entries = Object.entries(rowCounts);
+      const totalRows = entries.reduce((acc, [, n]) => acc + Number(n || 0), 0);
+      sel.innerHTML = `<option value="__ALL__">Semua Tabel Terverifikasi (${entries.length} tabel · ${totalRows.toLocaleString('id-ID')} baris)</option>` +
+        entries.map(([tbl, cnt]) => `<option value="${esc(tbl)}">${esc(tbl)} (${Number(cnt || 0).toLocaleString('id-ID')} baris)</option>`).join('');
+      box.style.display = 'block';
+    }
+
+    function handleBackupDrop(ev) {
+      ev.preventDefault();
+      document.getElementById('secDropzone')?.classList.remove('is-dragover');
+      const f = ev.dataTransfer?.files?.[0];
+      if (!f) return;
+      processBackupFileObject(f);
+    }
+
+    async function handleBackupFileSelected(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (file) await processBackupFileObject(file);
+    }
+
+    async function processBackupFileObject(file) {
+      const decPrompt = document.getElementById('secDecryptPrompt');
+      const box = document.getElementById('secVerifyResult');
+      const restoreBox = document.getElementById('secRestoreFromBackupBox');
+      secPendingEncBackup = null;
+      secVerifiedPlainBackup = null;
+      secVerifiedEncPassphrase = '';
+      decPrompt.style.display = 'none';
+      box.style.display = 'none';
+      if (restoreBox) restoreBox.style.display = 'none';
+
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.format === 'DESA-GW-ENC-V1') {
+          secPendingEncBackup = parsed;
+          decPrompt.style.display = 'flex';
+          document.getElementById('secDecPass').value = '';
+          document.getElementById('secDecPass').focus();
+          showVerifyBox(true, `<strong><i class="ti ti-lock"></i> File Backup Terenkripsi AES-256-GCM Terdeteksi</strong><br>Dibuat: ${esc(fmtTs(parsed.meta_public?.dibuat_pada))} · ${esc(parsed.meta_public?.jumlah_tabel || 0)} tabel (${Number(parsed.meta_public?.total_baris || 0).toLocaleString('id-ID')} baris). Masukkan kata sandi untuk memverifikasi &amp; membuka opsi pemulihan.`);
+          return;
+        }
+        if (!parsed.meta || !parsed.tables || !parsed.checksum_sha256) {
+          throw new Error('Struktur JSON bukan file backup terverifikasi Desa Gunungwangi.');
+        }
+        let isValid = false;
+        let computedHex = '';
+        const canonical = JSON.stringify({ meta: parsed.meta, row_counts: parsed.row_counts, tables: parsed.tables });
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
+          computedHex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          isValid = computedHex === String(parsed.checksum_sha256).trim().toLowerCase();
+        } else {
+          const res = await api('/api/security/verify-backup', 'POST', parsed);
+          isValid = Boolean(res.valid);
+          computedHex = res.computed_sha256 || '';
+        }
+        if (isValid) {
+          secVerifiedPlainBackup = parsed;
+          showVerifyBox(true, `<strong><i class="ti ti-circle-check"></i> INTEGRITAS VALID (ASLI)</strong><br>Dibuat: ${esc(fmtTs(parsed.meta.dibuat_pada))} · ${esc(parsed.meta.jumlah_tabel)} tabel (${Number(parsed.meta.total_baris || 0).toLocaleString('id-ID')} baris)<br><code style="font-size:0.71rem;word-break:break-all;">SHA-256: ${esc(computedHex)}</code>`);
+          populateBackupRestoreChoices(parsed.row_counts);
+        } else {
+          showVerifyBox(false, '<strong><i class="ti ti-alert-triangle"></i> INTEGRITAS TIDAK COCOK!</strong><br>Checksum SHA-256 tidak sesuai — file backup mungkin telah diubah atau rusak.');
+        }
+      } catch (err) {
+        showVerifyBox(false, esc('Gagal membaca file backup: ' + (err.message || 'JSON tidak valid.')));
+      }
+    }
+
+    async function runEncryptedVerify() {
+      const passphrase = document.getElementById('secDecPass')?.value || '';
+      const restoreBox = document.getElementById('secRestoreFromBackupBox');
+      if (restoreBox) restoreBox.style.display = 'none';
+      if (!secPendingEncBackup || !passphrase) {
+        window.DesaUI.toast('Masukkan kata sandi dekripsi terlebih dahulu.', 'warn');
+        return;
+      }
+      const res = await api('/api/security/decrypt-backup', 'POST', { encrypted_backup: secPendingEncBackup, passphrase });
+      if (res.status === 'success' && res.valid) {
+        secVerifiedEncPassphrase = passphrase;
+        showVerifyBox(true, `<strong><i class="ti ti-circle-check"></i> DEKRIPSI AES-256-GCM &amp; SHA-256 VALID!</strong><br>Dibuat: ${esc(fmtTs(res.meta?.dibuat_pada))} oleh ${esc(res.meta?.dibuat_oleh || '-')} · ${esc(res.meta?.jumlah_tabel)} tabel (${Number(res.meta?.total_baris || 0).toLocaleString('id-ID')} baris)<br><code style="font-size:0.71rem;word-break:break-all;">SHA-256: ${esc(res.checksum_sha256)}</code>`);
+        populateBackupRestoreChoices(res.row_counts);
+      } else {
+        secVerifiedEncPassphrase = '';
+        showVerifyBox(false, `<strong><i class="ti ti-alert-triangle"></i> VERIFIKASI GAGAL</strong><br>${esc(res.message || 'Kata sandi salah atau file telah dimodifikasi.')}`);
+      }
+    }
+
+    async function restoreFromVerifiedBackup() {
+      const selVal = document.getElementById('secRestoreTblSelect')?.value || '__ALL__';
+      const selectedTables = selVal === '__ALL__' ? [] : [selVal];
+      const targetLabel = selVal === '__ALL__' ? 'Seluruh Tabel Backup' : `Tabel ${selVal}`;
+
+      const ok = await window.DesaUI.confirmUpdate(
+        'Baris data yang hilang/terhapus akan dikembalikan dari file backup terverifikasi tanpa menimpa data aktif yang sudah ada (INSERT IGNORE).',
+        `Pulihkan dari Backup: ${targetLabel}`
+      );
+      if (!ok) return;
+
+      const body = secVerifiedPlainBackup
+        ? { backup_data: secVerifiedPlainBackup, selected_tables: selectedTables }
+        : { encrypted_backup: secPendingEncBackup, passphrase: secVerifiedEncPassphrase, selected_tables: selectedTables };
+
+      const res = await api('/api/security/restore-backup', 'POST', body);
+      notify(res);
+      if (res.status === 'success') {
+        loadSecurityCenter();
+        loadSummary();
+      }
+    }
+
+    function printSecurityReport() {
+      if (!secOverviewCache) {
+        window.DesaUI.toast('Memuat data keamanan terlebih dahulu...', 'warn');
+        loadSecurityCenter();
+        return;
+      }
+      const d = secOverviewCache;
+      const nowStr = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeStyle: 'short' }).format(new Date());
+      const checksRows = (d.checks || []).map((c, idx) => `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td><strong>${esc(c.label)}</strong><br><span style="font-size:11px;color:#555;">${esc(c.detail)}</span></td>
+          <td style="text-align:center;font-weight:700;">${c.status === 'ok' ? 'AMAN' : c.status === 'danger' ? 'WASPADA' : 'PERHATIAN'}</td>
+        </tr>`).join('');
+      const auditRows = (secAuditCache || []).slice(0, 15).map(a => `
+        <tr>
+          <td>${esc(fmtTs(a.waktu))}</td>
+          <td>${esc(a.actor_username)} (${esc(a.actor_role)})</td>
+          <td>${esc(a.aksi)}</td>
+          <td>${esc(a.modul)}</td>
+          <td>${esc(a.detail)}</td>
+        </tr>`).join('');
+
+      const win = window.open('', '_blank', 'width=920,height=720');
+      if (!win) {
+        window.DesaUI.toast('Izinkan pop-up browser untuk mencetak laporan audit.', 'warn');
+        return;
+      }
+      win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Laporan Audit Keamanan - Desa Gunungwangi</title>
+        <style>
+          body{font-family:Arial,sans-serif;color:#111;padding:24px 32px;line-height:1.45;font-size:12px}
+          .kop{text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:16px}
+          .kop h2,.kop h3,.kop p{margin:2px 0}
+          .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}
+          .kpi div{border:1px solid #888;padding:8px 10px;border-radius:4px}
+          table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:11.5px}
+          th,td{border:1px solid #444;padding:6px 8px;text-align:left;vertical-align:top}
+          th{background:#eaeaea}
+          .ttd{display:flex;justify-content:flex-end;margin-top:28px}
+          .ttd-box{text-align:center;width:240px}
+          @media print { @page { size: A4 portrait; margin: 1.4cm; } }
+        </style></head><body>
+        <div class="kop">
+          <h3>PEMERINTAH KABUPATEN MAJALENGKA · KECAMATAN ARGAPURA</h3>
+          <h2>PEMERINTAH DESA GUNUNGWANGI</h2>
+          <p>Laporan Resmi Audit Postur Keamanan &amp; Integritas Data Sistem Informasi Desa</p>
+        </div>
+        <p><strong>Waktu Cetak:</strong> ${esc(nowStr)} &nbsp;|&nbsp; <strong>Dicetak Oleh:</strong> ${esc(currentUser?.nama || 'Administrator')} &nbsp;|&nbsp; <strong>Status Rantai SHA-256:</strong> ${d.chain?.valid ? 'UTUH (' + d.chain.total_checked + ' log)' : 'PERINGATAN'}</p>
+        <div class="kpi">
+          <div><strong>Skor Keamanan</strong><br><span style="font-size:18px;font-weight:700;">${d.score}%</span> (${d.pillars_ok}/${d.pillars_total} Pilar)</div>
+          <div><strong>Log Audit (24 Jam)</strong><br><span style="font-size:18px;font-weight:700;">${d.audit_24h}</span> (${d.audit_total} total)</div>
+          <div><strong>Insiden / Gagal Login</strong><br><span style="font-size:18px;font-weight:700;">${d.threat_24h ?? d.login_fail_24h}</span> (${d.blocked_ips_count} IP diblokir)</div>
+          <div><strong>Arsip Vault &amp; Sesi</strong><br><span style="font-size:18px;font-weight:700;">${d.trash_active}</span> arsip · ${d.active_sessions_count} sesi</div>
+        </div>
+        <h4>A. Evaluasi 11 Pilar Keamanan Sistem &amp; Perlindungan Data</h4>
+        <table><thead><tr><th style="width:36px;">No</th><th>Pilar Kontrol Keamanan</th><th style="width:95px;">Status</th></tr></thead><tbody>${checksRows}</tbody></table>
+        <h4>B. 15 Catatan Jejak Audit Terakhir (Head Hash: <code>${esc(String(d.chain?.head_hash || '-').slice(0, 28))}...</code>)</h4>
+        <table><thead><tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Modul</th><th>Detail</th></tr></thead><tbody>${auditRows}</tbody></table>
+        <div class="ttd"><div class="ttd-box"><p>Gunungwangi, ${esc(new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()))}<br>Administrator Sistem Desa</p><br><br><br><p><strong><u>${esc(currentUser?.nama || 'Administrator Desa')}</u></strong></p></div></div>
+        <script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    function changeIdleTimeout(val) {
+      const saved = window.DesaUI.setIdleTimeout(val);
+      window.DesaUI.toast(
+        saved > 0 ? `Auto-lock sesi diatur ke ${saved} menit tidak aktif.` : 'Auto-lock sesi idle dinonaktifkan.',
+        'success'
+      );
+    }
+
+    async function doLogout() {
+      try { sessionStorage.removeItem('desa_staff_badge'); sessionStorage.removeItem('desa_staff_role'); } catch (_) { }
+      await api('/api/logout', 'POST').catch(() => { });
+      window.location.href = '/admin/login';
+    }
+
+    init();
+  </script>
+</body>
+
+</html>

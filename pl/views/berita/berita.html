@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem('theme');if(m&&t)m.content=t;var d=t||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(_){}</script>
+  <title>Berita & Kegiatan - Desa Gunungwangi</title>
+  <meta name="description" content="Berita dan kegiatan terbaru dari Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg-page); color: var(--text-primary); font-family: var(--font-body); }
+
+    /* ===== Topbar ===== */
+    .topbar {
+      background: var(--bg-surface-header);
+      padding: 0.9rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar a { color: #fff; text-decoration: none; font-family: var(--font-heading); font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s; }
+    .topbar a:hover { opacity: 0.85; }
+    .topbar-title { font-size: 1.05rem; font-weight: 700; color: #fff; font-family: var(--font-heading); }
+
+    /* ===== Hero Banner ===== */
+    .berita-hero {
+      background: var(--bg-surface-header);
+      padding: 2.75rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .berita-hero h1 {
+      font-family: var(--font-heading);
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #fff;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+    .berita-hero p {
+      color: rgba(255,255,255,0.86);
+      font-size: 0.98rem;
+      position: relative;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ===== Filter & Search Bar ===== */
+    .filter-bar {
+      max-width: 1100px;
+      margin: -1.5rem auto 0;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+    .filter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .filter-tab {
+      padding: 0.48rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .filter-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-tab.active {
+      background: var(--primary-solid);
+      color: #fff;
+      border-color: var(--primary-solid);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      gap: 0.5rem;
+      min-width: 220px;
+    }
+    .search-box i { color: var(--text-secondary); font-size: 1.1rem; }
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    /* ===== Berita Grid ===== */
+    .berita-page-container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .berita-count {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .berita-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 1.5rem;
+    }
+    .berita-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .berita-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary);
+    }
+    .berita-item-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .berita-item:hover .berita-item-img {
+      transform: scale(1.05);
+    }
+    .berita-item-img-wrapper {
+      overflow: hidden;
+      position: relative;
+    }
+    .berita-item-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .berita-item-body {
+      padding: 1.25rem;
+    }
+    .berita-item-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .berita-item-excerpt {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .berita-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .berita-item-meta span {
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+
+    /* ===== Empty State ===== */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      grid-column: 1 / -1;
+    }
+    .empty-state i {
+      font-size: 4rem;
+      color: var(--text-secondary);
+      opacity: 0.4;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    /* ===== Loading ===== */
+    .loading-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      grid-column: 1 / -1;
+    }
+    .loading-state i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      animation: spin 1s linear infinite;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== DETAIL VIEW ===== */
+    .detail-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      transition: gap 0.3s;
+    }
+    .detail-back:hover { gap: 0.75rem; }
+    .detail-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .detail-hero-img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+    }
+    .detail-body {
+      padding: 2rem;
+    }
+    .detail-category {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    .detail-title {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.35;
+      margin-bottom: 1rem;
+    }
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .detail-meta span {
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .detail-content {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-primary);
+    }
+    .detail-content p { margin-bottom: 1.2rem; }
+    .detail-content img {
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      margin: 1.5rem 0;
+      box-shadow: var(--shadow-md);
+    }
+    .detail-content strong { color: var(--text-heading); }
+
+    /* ===== Berita Lainnya ===== */
+    .related-section {
+      max-width: 800px;
+      margin: 2.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .related-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+    }
+    .related-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .related-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .related-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+    .related-card-body {
+      padding: 0.75rem;
+    }
+    .related-card-title {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ===== Footer ===== */
+    .page-footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 2rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.4s ease forwards; }
+
+    @media (max-width: 768px) {
+      .berita-hero h1 { font-size: 1.6rem; }
+      .filter-card { flex-direction: column; align-items: stretch; }
+      .search-box { min-width: unset; }
+      .berita-grid { grid-template-columns: 1fr; }
+      .detail-title { font-size: 1.5rem; }
+      .detail-body { padding: 1.25rem; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <script src="/js/svg-icons.js" defer></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a>
+    <span class="topbar-title"><i class="ti ti-news"></i> Berita & Kegiatan</span>
+  </div>
+
+  <!-- ===== LISTING VIEW ===== -->
+  <div id="listingView">
+    <!-- Hero -->
+    <div class="berita-hero">
+      <h1><i class="ti ti-news" style="margin-right:0.5rem;"></i> Berita & Kegiatan Desa</h1>
+      <p>Informasi terbaru seputar kegiatan, program, dan berita dari Desa Gunungwangi</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-card">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-kategori=""><i class="ti ti-list"></i> Semua</button>
+          <button class="filter-tab" data-kategori="Berita Desa"><i class="ti ti-building-community"></i> Berita Desa</button>
+          <button class="filter-tab" data-kategori="Kegiatan"><i class="ti ti-calendar-event"></i> Kegiatan</button>
+          <button class="filter-tab" data-kategori="Pengumuman"><i class="ti ti-speakerphone"></i> Pengumuman</button>
+        </div>
+        <div class="search-box">
+          <i class="ti ti-search"></i>
+          <input type="text" id="searchInput" placeholder="Cari berita...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Berita Grid -->
+    <div class="berita-page-container">
+      <div class="berita-count" id="beritaCount"></div>
+      <div class="berita-grid" id="beritaGrid">
+        <div class="loading-state">
+          <i class="ti ti-loader"></i>
+          <p style="color: var(--text-secondary);">Memuat berita...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DETAIL VIEW ===== -->
+  <div id="detailView" style="display: none;">
+    <div class="detail-container" id="detailContainer">
+      <div class="loading-state">
+        <i class="ti ti-loader"></i>
+        <p style="color: var(--text-secondary);">Memuat berita...</p>
+      </div>
+    </div>
+    <div class="related-section" id="relatedSection" style="display:none;"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    &copy; 2026 Desa Gunungwangi &mdash; Kecamatan Argapura, Kabupaten Majalengka
+  </div>
+
+  <script>
+    let allBerita = [];
+    let currentKategori = '';
+    let currentSearch = '';
+
+    // ===== INIT =====
+    async function init() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+
+      if (id) {
+        showDetailView(id);
+      } else {
+        showListingView();
+      }
+    }
+
+    // ===== LISTING VIEW =====
+    async function showListingView() {
+      document.getElementById('listingView').style.display = 'block';
+      document.getElementById('detailView').style.display = 'none';
+      document.title = 'Berita & Kegiatan - Desa Gunungwangi';
+
+      try {
+        const res = await fetch('/api/berita');
+        const json = await res.json();
+        if (json.status === 'success') {
+          allBerita = json.data;
+          renderGrid(allBerita);
+        }
+      } catch (err) {
+        document.getElementById('beritaGrid').innerHTML = `
+          <div class="empty-state">
+            <i class="ti ti-wifi-off"></i>
+            <p>Gagal memuat berita. Silakan coba lagi.</p>
+          </div>`;
+      }
+
+      // Setup filter tabs
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentKategori = tab.dataset.kategori;
+          applyFilters();
+        });
+      });
+
+      // Setup search
+      const searchInput = document.getElementById('searchInput');
+      let searchTimeout;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          currentSearch = searchInput.value.trim().toLowerCase();
+          applyFilters();
+        }, 300);
+      });
+    }
+
+    function applyFilters() {
+      let filtered = allBerita;
+      if (currentKategori) {
+        filtered = filtered.filter(b => b.kategori === currentKategori);
+      }
+      if (currentSearch) {
+        filtered = filtered.filter(b =>
+          b.judul.toLowerCase().includes(currentSearch) ||
+          (b.konten && b.konten.toLowerCase().includes(currentSearch))
+        );
+      }
+      renderGrid(filtered);
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '-';
+      try {
+        const d = new Date(dateStr);
+        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function renderGrid(data) {
+      const grid = document.getElementById('beritaGrid');
+      const countEl = document.getElementById('beritaCount');
+
+      countEl.innerHTML = `<i class="ti ti-news"></i> Menampilkan <strong>${data.length}</strong> berita`;
+
+      if (data.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <i class="ti ti-mood-empty"></i>
+            <p>Tidak ada berita ditemukan.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = data.map((b, i) => {
+        const excerpt = stripHtml(b.konten).substring(0, 120) + '...';
+        const gambar = b.gambar || 'images/hero-bg.png';
+        return `
+          <article class="berita-item fade-in" style="animation-delay: ${i * 0.05}s;" onclick="navigateToDetail(${b.id})">
+            <div class="berita-item-img-wrapper">
+              <img src="${gambar}" alt="${b.judul}" class="berita-item-img" loading="lazy" onerror="this.src='images/hero-bg.png'">
+              <span class="berita-item-badge">${b.kategori}</span>
+            </div>
+            <div class="berita-item-body">
+              <h3 class="berita-item-title">${b.judul}</h3>
+              <p class="berita-item-excerpt">${excerpt}</p>
+              <div class="berita-item-meta">
+                <span><i class="ti ti-calendar"></i> ${formatDate(b.tanggal)}</span>
+                <span><i class="ti ti-user"></i> ${b.penulis}</span>
+                <span><i class="ti ti-eye"></i> ${b.views || 0}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function navigateToDetail(id) {
+      window.location.href = '/berita?id=' + id;
+    }
+
+    // ===== DETAIL VIEW =====
+    async function showDetailView(id) {
+      document.getElementById('listingView').style.display = 'none';
+      document.getElementById('detailView').style.display = 'block';
+
+      const container = document.getElementById('detailContainer');
+
+      try {
+        const res = await fetch('/api/berita/' + id);
+        const json = await res.json();
+
+        if (json.status === 'success') {
+          const b = json.data;
+          document.title = b.judul + ' - Desa Gunungwangi';
+
+          let heroImg = '';
+          let konten = b.konten || '';
+
+          // Fungsi untuk membersihkan konten dari duplikat
+          function cleanKonten(html, gambar, judul) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+
+            // 1. Hapus judul duplikat di awal konten (biasanya <p><strong>judul</strong></p>)
+            const allP = tmp.querySelectorAll('p');
+            for (const p of allP) {
+              const strong = p.querySelector('strong');
+              if (strong && !p.querySelector('img')) {
+                const strongText = strong.textContent.trim();
+                if (strongText === judul.trim() || judul.trim().includes(strongText)) {
+                  p.remove();
+                  break; // hanya hapus yang pertama
+                }
+              }
+            }
+
+            // 2. Hapus gambar pertama jika sama dengan hero image
+            if (gambar && gambar !== 'images/hero-bg.png') {
+              const heroSrc = gambar.replace(/^\//, '');
+              const imgs = tmp.querySelectorAll('img');
+              for (const img of imgs) {
+                const src = (img.getAttribute('src') || '').replace(/^\//, '');
+                if (src === heroSrc) {
+                  img.remove();
+                  break; // hanya hapus yang pertama cocok
+                }
+              }
+            }
+
+            // 3. Bersihkan <p> kosong yang tersisa
+            tmp.querySelectorAll('p').forEach(p => {
+              if (p.innerHTML.trim() === '') p.remove();
+            });
+
+            return tmp.innerHTML;
+          }
+
+          if (b.gambar && b.gambar !== 'images/hero-bg.png') {
+            heroImg = `<img src="${b.gambar}" alt="${b.judul}" class="detail-hero-img">`;
+          }
+
+          konten = cleanKonten(konten, b.gambar, b.judul);
+
+          container.innerHTML = `
+            <a href="/berita" class="detail-back"><i class="ti ti-arrow-left"></i> Kembali ke Daftar Berita</a>
+            <div class="detail-card fade-in">
+              ${heroImg}
+              <div class="detail-body">
+                <span class="detail-category">${b.kategori}</span>
+                <h1 class="detail-title">${b.judul}</h1>
+                <div class="detail-meta">
+                  <span><i class="ti ti-calendar"></i> ${formatDate(b.tanggal)}</span>
+                  <span><i class="ti ti-user"></i> ${b.penulis}</span>
+                  <span><i class="ti ti-eye"></i> ${b.views} dilihat</span>
+                </div>
+                <div class="detail-content">
+                  ${konten}
+                </div>
+              </div>
+            </div>
+          `;
+
+          // Load related berita
+          loadRelated(b.id, b.kategori);
+        } else {
+          container.innerHTML = `
+            <a href="/berita" class="detail-back"><i class="ti ti-arrow-left"></i> Kembali ke Daftar Berita</a>
+            <div class="empty-state">
+              <i class="ti ti-alert-circle"></i>
+              <p>${json.message || 'Berita tidak ditemukan.'}</p>
+            </div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `
+          <a href="/berita" class="detail-back"><i class="ti ti-arrow-left"></i> Kembali ke Daftar Berita</a>
+          <div class="empty-state">
+            <i class="ti ti-wifi-off"></i>
+            <p>Gagal terhubung ke server.</p>
+          </div>`;
+      }
+    }
+
+    async function loadRelated(currentId, kategori) {
+      try {
+        const res = await fetch('/api/berita');
+        const json = await res.json();
+        if (json.status === 'success') {
+          const related = json.data.filter(b => b.id !== currentId).slice(0, 4);
+          if (related.length > 0) {
+            const section = document.getElementById('relatedSection');
+            section.style.display = 'block';
+            section.innerHTML = `
+              <h3 class="related-title"><i class="ti ti-news"></i> Berita Lainnya</h3>
+              <div class="related-grid">
+                ${related.map(b => `
+                  <div class="related-card" onclick="window.location.href='/berita?id=${b.id}'">
+                    <img src="${b.gambar || 'images/hero-bg.png'}" alt="${b.judul}" loading="lazy" onerror="this.src='images/hero-bg.png'">
+                    <div class="related-card-body">
+                      <p class="related-card-title">${b.judul}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        }
+      } catch (e) { /* silent fail */ }
+    }
+
+    init();
+  </script>
+</body>
+</html>
