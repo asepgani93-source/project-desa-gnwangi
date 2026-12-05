@@ -1,93 +1,125 @@
-# 🏡 Website Resmi Desa Gunungwangi
+<div align="center">
+  <img src="public/images/lambang.png" alt="Lambang Desa Gunungwangi" width="88" />
 
-Sistem Informasi dan Website Profil Desa Terintegrasi untuk Desa Gunungwangi. Proyek ini dibangun untuk mendigitalisasi layanan administrasi desa, transparansi informasi, serta memfasilitasi pemberdayaan masyarakat seperti pengelolaan Bank Sampah dan pameran produk UMKM (Lapak Desa).
+  # Website Desa Gunungwangi
 
----
+  **Portal informasi, layanan warga, dan pengelolaan data Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka.**
 
-## ✨ Fitur Utama
+  ![Node.js](https://img.shields.io/badge/Node.js-Express-17613A?style=flat-square&logo=nodedotjs&logoColor=white)
+  ![MySQL](https://img.shields.io/badge/Database-MySQL-17613A?style=flat-square&logo=mysql&logoColor=white)
+  ![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-17613A?style=flat-square)
 
-Sistem ini memiliki berbagai modul fungsional yang dirancang khusus untuk kebutuhan Pemerintah Desa dan Warga:
+  [Fitur](#fitur-utama) · [Menjalankan proyek](#menjalankan-di-komputer-lokal) · [Deployment](#deployment) · [Struktur proyek](#struktur-proyek)
+</div>
 
-- **🌍 Profil & Informasi Desa:** Halaman beranda interaktif, sejarah desa, visi-misi, peta wilayah, dan profil pemerintahan.
-- **♻️ Bank Sampah Terintegrasi:** Sistem pencatatan setoran sampah warga, manajemen data nasabah, kategori sampah, serta riwayat dan saldo transaksi.
-- **👥 Administrasi Penduduk (Sistem Adminduk):** Pengelolaan data demografi, statistik kependudukan, dan layanan publik.
-- **📰 Portal Berita & Agenda:** Publikasi kegiatan desa, berita terbaru, dan jadwal agenda penting.
-- **📊 Transparansi & Pembangunan:** Laporan APBDes, Indeks Desa Membangun (IDM), dan rekam jejak pembangunan desa.
-- **🛍️ Lapak Desa (UMKM):** Promosi produk-produk lokal unggulan karya warga desa.
-- **⚖️ Produk Hukum & Arsip:** Dokumentasi Perdes, Perkades, dan surat-menyurat resmi.
-- **📸 Galeri & Pengaduan:** Dokumentasi foto kegiatan desa serta sistem aspirasi/pengaduan masyarakat.
+<br />
 
----
+![Pemandangan Desa Gunungwangi](public/images/hero-bg.png)
 
-## 🛠️ Teknologi yang Digunakan
+## Tentang proyek
 
-Proyek ini dibangun menggunakan *stack* teknologi yang ringan, modern, dan mudah dipelihara:
+Website ini menggabungkan profil desa, informasi publik, statistik kependudukan, dan layanan administrasi dalam satu tempat. Aplikasi aslinya berjalan dengan **Node.js/Express dan MySQL**, dengan antarmuka HTML, CSS, dan JavaScript.
 
-### Backend
-- **Node.js** & **Express.js** (Server-side API dan perutean)
-- **MySQL2** (Koneksi & Query Database)
-- **Bcrypt.js** (Keamanan password)
-- **Express-Session** (Manajemen sesi pengguna/login)
+## Fitur utama
 
-### Frontend & UI/UX
-- **HTML5, CSS3, & Vanilla JavaScript** (Tanpa framework frontend berat)
-- **Modern UI Design** (Glassmorphism, CSS Gradients, Flexbox/Grid)
-- **Tabler Icons** (Ikon antarmuka yang elegan)
-- **Google Fonts** (Kombinasi font *Poppins* untuk heading dan *Inter* untuk body)
-- **TomSelect** (Untuk *combobox* pencarian dinamis)
+| Untuk warga | Untuk pengelola desa |
+| --- | --- |
+| Profil desa, peta, berita, agenda, dan galeri | Panel admin dan pengelolaan konten |
+| Informasi APBDes, pembangunan, IDM, dan produk hukum | Data penduduk dan statistik |
+| Permohonan surat dan pengaduan | Tindak lanjut surat dan pengaduan |
+| Informasi bank sampah, bantuan sosial, dan UMKM | Pencatatan bank sampah dan layanan desa |
 
----
+Fitur lain mencakup arsip desa, BUMDes, musyawarah desa, dan layanan mandiri warga. Beberapa halaman dan tindakan memerlukan login sesuai peran pengguna.
 
-## 🚀 Cara Instalasi & Menjalankan di Lokal (Development)
+## Teknologi
 
-Ikuti langkah-langkah berikut untuk menjalankan sistem ini di komputer Anda:
+- **Backend:** Node.js, Express, MySQL2, Express Session.
+- **Frontend:** HTML, CSS, JavaScript, Tabler Icons.
+- **Keamanan:** bcryptjs, Helmet, pembatasan permintaan, serta pemeriksaan peran pada API.
+- **Pengujian:** Jest dan Supertest.
 
-### 1. Persiapan Kebutuhan Sistem
-Pastikan Anda sudah menginstal:
-- **Node.js** (Versi 16 atau lebih baru)
-- **MySQL Server** (XAMPP, Laragon, atau MySQL native)
-- **Git** (Opsional, jika ingin *clone* repository)
+## Menjalankan di komputer lokal
 
-### 2. Instalasi Dependensi
-Buka terminal/Command Prompt di dalam folder proyek, lalu jalankan perintah:
+### 1. Siapkan kebutuhan
+
+Instal **Node.js versi LTS**, **MySQL atau MariaDB**, dan **Git**. Pastikan server database aktif sebelum menjalankan aplikasi.
+
+### 2. Unduh dan instal dependensi
+
+Jika repositori GitHub menempatkan aplikasi di folder `pl`, masuk ke folder itu setelah melakukan clone.
+
 ```bash
-npm install
+git clone https://github.com/asepgani93-source/project-desa-gnwangi.git
+cd project-desa-gnwangi/pl
+npm ci
 ```
 
-### 3. Konfigurasi Database
-- Buat database baru di MySQL (misal: `db_desa_gunungwangi`).
-- _Import_ file skema database SQL ke dalam database tersebut (jika disediakan).
-- Sesuaikan konfigurasi koneksi database Anda pada *source code* (misalnya di dalam file `db.js`) dengan kredensial server MySQL lokal Anda.
+Jika folder ini menjadi akar repositori, jalankan `npm ci` langsung di akar repositori. Perintah `npm ci` memakai versi dependensi pada `package-lock.json`.
 
-### 4. Menjalankan Server
-Untuk mode pengembangan (*development*) yang akan _restart_ otomatis saat ada perubahan file (menggunakan Nodemon):
+### 3. Siapkan database dan environment
+
+Salin `.env.example` menjadi `.env`, lalu isi sesuai server MySQL Anda:
+
+```dotenv
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=nama_pengguna_db
+DB_PASSWORD=kata_sandi_db
+DB_NAME=nama_database
+PORT=3000
+SESSION_SECRET=isi_dengan_nilai_acak_yang_panjang
+```
+
+**Skema dan isi database utama tidak disertakan di repositori.** Siapkan database MySQL, lalu impor cadangan SQL yang sah secara terpisah sebelum memakai fitur berbasis data. `db_migrations.js` menyiapkan tabel tambahan, tetapi tidak menggantikan data utama desa. Jangan unggah `.env`, cadangan SQL, atau data pribadi warga ke GitHub.
+
+### 4. Jalankan aplikasi
+
 ```bash
 npm run dev
 ```
 
-Untuk mode produksi (*production*):
+Buka **http://localhost:3000**. Untuk menjalankan tanpa pemantau perubahan file, gunakan `npm start`.
+
+### 5. Jalankan pengujian
+
 ```bash
-npm start
+npm test
 ```
 
-### 5. Akses Website
-Buka web browser dan akses tautan berikut:
-**👉 http://localhost:3000**
+Pengujian tertentu membutuhkan database dan data uji yang sesuai. Lihat skrip pengujian lain pada `package.json`.
+
+## Deployment
+
+**GitHub menyimpan kode; aplikasi Express dan MySQL tetap membutuhkan server.** Untuk deployment, Anda dapat mengambil repositori ini ke VM yang mendukung Node.js dan MySQL, misalnya Oracle Cloud Always Free.
+
+1. Siapkan VM, Node.js, MySQL, dan akses HTTPS.
+2. Clone repositori dan instal dependensi dengan `npm ci`.
+3. Impor database melalui jalur aman, lalu atur environment di server.
+4. Jalankan aplikasi dengan pengelola proses dan arahkan domain melalui reverse proxy.
+5. Uji login, API, unggahan, dan halaman publik sebelum membuka akses umum.
+
+GitHub Pages hanya dapat menyajikan situs statis dan **tidak menjalankan server Express atau MySQL**. Kredensial produksi harus disimpan di server atau pengelola secret, bukan di repository.
+
+## Struktur proyek
+
+```text
+pl/
+├── server.js          # Server Express dan konfigurasi middleware
+├── db.js              # Koneksi MySQL
+├── db_migrations.js   # Tabel dan perubahan database tambahan
+├── routes/            # API dan rute halaman
+├── views/             # Halaman HTML
+├── public/            # CSS, JavaScript, gambar, dan aset statis
+├── tests/             # Pengujian aplikasi
+├── .env.example       # Nama environment variable yang diperlukan
+└── package.json       # Dependensi dan perintah npm
+```
+
+> Folder `sites/` berisi pekerjaan migrasi terpisah untuk ChatGPT Sites. Panduan ini menjelaskan aplikasi **Express + MySQL** di akar folder `pl`.
 
 ---
 
-## 📁 Struktur Direktori Utama
+<div align="center">
+  Dibuat untuk mendukung layanan dan keterbukaan informasi Desa Gunungwangi.
+</div>
 
-- `/views` : Kumpulan file antar muka pengguna (HTML) yang dikirim ke browser.
-- `/public` : (Jika ada) Penyimpanan file aset statis seperti CSS tambahan, gambar, logo, dan file unggahan.
-- `server.js` : File utama (*entry-point*) untuk menjalankan server Express dan routing.
-- `db.js` : File konfigurasi koneksi ke MySQL.
-- `package.json` : Informasi proyek, *scripts*, dan daftar dependensi pustaka.
-
----
-
-## 📝 Lisensi
-Proyek ini dilisensikan di bawah lisensi **ISC**. (Lihat keterangan pada `package.json`)
-
----
-*Dibuat untuk memajukan sistem informasi dan digitalisasi Desa Gunungwangi.* 🚀
