@@ -1,15 +1,13 @@
 <div align="center">
   <img src="public/images/lambang.png" alt="Lambang Desa Gunungwangi" width="88" />
-
-  # Website Desa Gunungwangi
-
-  **Portal informasi, layanan warga, dan pengelolaan data Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka.**
-
-  ![Node.js](https://img.shields.io/badge/Node.js-Express-17613A?style=flat-square&logo=nodedotjs&logoColor=white)
-  ![MySQL](https://img.shields.io/badge/Database-MySQL-17613A?style=flat-square&logo=mysql&logoColor=white)
-  ![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-17613A?style=flat-square)
-
-  [Fitur](#fitur-utama) · [Menjalankan proyek](#menjalankan-di-komputer-lokal) · [Deployment](#deployment) · [Struktur proyek](#struktur-proyek)
+  <h1>Website Desa Gunungwangi</h1>
+  <p>Portal informasi, layanan warga, dan pengelolaan data Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Node.js-Express-17613A?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js dan Express" />
+    <img src="https://img.shields.io/badge/Database-MySQL-17613A?style=flat-square&amp;logo=mysql&amp;logoColor=white" alt="MySQL" />
+    <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-17613A?style=flat-square" alt="HTML, CSS, dan JavaScript" />
+  </p>
+  <p><a href="#fitur-utama">Fitur</a> · <a href="#menjalankan-di-komputer-lokal">Menjalankan proyek</a> · <a href="#deployment">Deployment</a> · <a href="#struktur-proyek">Struktur proyek</a></p>
 </div>
 
 <br />
